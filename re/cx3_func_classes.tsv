@@ -1,0 +1,579 @@
+address	name	size	class	subsystem	described_in_reports
+00000100	CyU3PUartIntHandler	32	SDK	ISR/vectors (I-TCM)	yes
+00000120	CyU3PI2cIntHandler	1	SDK	ISR/vectors (I-TCM)	n/a
+00000140	CyU3PI2sIntHandler	32	SDK	ISR/vectors (I-TCM)	n/a
+00000160	CyU3PGpioCoreIntHandler	24	SDK	ISR/vectors (I-TCM)	n/a
+00000178	CyU3PSpiIntHandler	32	SDK	ISR/vectors (I-TCM)	n/a
+000001a0	CyU3PPmmcIntHandler	664	SDK	ISR/vectors (I-TCM)	n/a
+00000438	CyU3PPibMsgSend	64	SDK	ISR/vectors (I-TCM)	n/a
+00000478	CyU3PGpifIntHandler	896	SDK	ISR/vectors (I-TCM)	n/a
+000007f8	CyU3PPibIntHandler	272	SDK	ISR/vectors (I-TCM)	n/a
+0000092c	CyU3PGctlCoreIntHandler	108	SDK	ISR/vectors (I-TCM)	n/a
+00000998	CyU3PSwiIntHandler	16	SDK	ISR/vectors (I-TCM)	n/a
+000009b4	CyU3PUibIntHandler	2844	SDK	ISR/vectors (I-TCM)	n/a
+00001568	CyU3PGctlPowerIntHandler	88	SDK	ISR/vectors (I-TCM)	n/a
+000015c4	CyU3PWDTIntHandler	52	SDK	ISR/vectors (I-TCM)	n/a
+00001600	__CyU3PGCTLCoreIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001648	__CyU3PSWIIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001690	__CyU3PGCTLPowerIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+000016d8	__CyU3PWDTIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001720	__CyU3PPportDmaIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001768	__CyU3PPportCoreIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+000017b0	__CyU3PPportCoreIntrHP	40	SDK	ISR/vectors (I-TCM)	n/a
+000017d8	__CyU3PUsbCoreIntr	40	SDK	ISR/vectors (I-TCM)	n/a
+00001800	__CyU3PUsbDmaIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001848	__CyU3PSibDmaIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001890	__CyU3PS0CoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+000018cc	__CyU3PS1CoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+00001908	__CyU3PI2CCoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+00001944	__CyU3PI2SCoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+00001980	__CyU3PSpiCoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+000019bc	__CyU3PUartCoreIntr	60	SDK	ISR/vectors (I-TCM)	n/a
+000019f8	__CyU3PGpioCoreIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001a40	__CyU3PLppDmaIntr	72	SDK	ISR/vectors (I-TCM)	n/a
+00001a88	__CyU3PDummyIsr	4	SDK	ISR/vectors (I-TCM)	n/a
+00001a8c	CyU3PVicSetupIntVectors	192	SDK	ISR/vectors (I-TCM)	n/a
+00001ba4	CyU3PSib0IntHandler	32	SDK	ISR/vectors (I-TCM)	n/a
+00001bc4	CyU3PSib1IntHandler	32	SDK	ISR/vectors (I-TCM)	n/a
+00001be8	CyU3PLppDmaIntHandler	264	SDK	ISR/vectors (I-TCM)	n/a
+00001cf0	CyU3PPportDmaIntHandler	524	SDK	ISR/vectors (I-TCM)	n/a
+00001efc	CyU3PSibDmaIntHandler	264	SDK	ISR/vectors (I-TCM)	n/a
+00002004	CyU3PUsbDmaIntHandler	532	SDK	ISR/vectors (I-TCM)	n/a
+00002238	_tx_thread_irq_nesting_end	36	ThreadX	ISR/vectors (I-TCM)	n/a
+0000225c	_tx_thread_irq_nesting_start	36	ThreadX	ISR/vectors (I-TCM)	n/a
+00002280	_tx_thread_context_restore	260	ThreadX	ISR/vectors (I-TCM)	n/a
+00002398	_tx_thread_vectored_context_save	76	ThreadX	ISR/vectors (I-TCM)	n/a
+00002430	_txe_queue_send	4	ThreadX	ISR/vectors (I-TCM)	n/a
+00002440	_txe_queue_front_send	4	ThreadX	ISR/vectors (I-TCM)	n/a
+00002448	_tx_thread_schedule	4	ThreadX	ISR/vectors (I-TCM)	n/a
+40003000	Cx3Config_EraseProfileSector	76	APP	flash	yes
+40003054	Cx3Config_WriteProfileToFlash	192	APP	flash	yes
+40003144	Cx3Config_SetTransferModeAndSave	44	APP	settings/profile	yes
+40003178	Cx3_SetStreamingActive	48	APP	UVC VS probe/commit/format	yes
+400031b0	Cx3_GetStreamingActive	12	APP	UVC VS probe/commit/format	yes
+400031c0	Cx3_GetStreamedOnceFlag	12	APP	UVC VS probe/commit/format	yes
+400031d0	Cx3_GetCurrentModeIndex	196	APP	UVC VS probe/commit/format	yes
+400032a4	Cx3_GetCurrentResolution	156	APP	UVC VS probe/commit/format	yes
+40003348	Cx3_GetCurrentFourcc	188	APP	UVC VS probe/commit/format	yes
+40003420	Cx3_GetCurrentFps	52	APP	UVC VS probe/commit/format	yes
+40003460	Cx3_GetCurrentModeAePriority	116	APP	UVC VS probe/commit/format	yes
+4000350c	Cx3Config_GetCodecTable	76	APP	settings/profile	yes
+4000355c	Cx3Config_SetCodecTable	76	APP	settings/profile	yes
+400035ac	Cx3Config_GetAePriorityTable	136	APP	settings/profile	yes
+4000363c	Cx3Config_SetAePriorityAndSave	112	APP	settings/profile	yes
+400036b4	Cx3Config_ApplyAePriorityToFrameTables	172	APP	settings/profile	yes
+40003768	Cx3Config_LoadSettingsFromFlash	660	APP	settings/profile	yes
+40003a44	Cx3Config_InitTransferMode	64	APP	settings/profile	yes
+40003a90	Cfg_GetPlfMode	12	APP	settings/profile	yes
+40003aa0	Cfg_SetPlfMode	16	APP	settings/profile	yes
+40003ab4	Cfg_GetAeSpeed	12	APP	settings/profile	yes
+40003ac4	Cfg_SetAeSpeed	16	APP	settings/profile	yes
+40003ad8	SpiFlash_EraseBlockOrReadStatus	256	APP	flash	yes
+40003bd8	SpiFlash_EraseBlockOrReadStatus2	24	APP	flash	yes
+40003bf0	SpiFlash_Erase4kWrite2Verify	492	APP	flash	yes
+40003df8	SpiFlash_WaitReady	196	APP	flash	yes
+40003ec8	SpiFlash_WritePages	228	APP	flash	yes
+40003fb0	Hid_ClassRequestHandler	964	APP	HID	yes
+400043f8	SpiFlash_ReadPages	232	APP	flash	yes
+400044e8	SpiFlash_Write	20	APP	flash	yes
+400044fc	SpiFlash_Read	20	APP	flash	yes
+40004510	Isp_SpiWriteData	40	APP	ISP interface	yes
+4000453c	Cx3Profile_CaptureCurrentState	284	APP	settings/profile	yes
+40004698	CyCx3_HandleUVCExtensionHIDRequests	5184	APP	HID	yes
+40005d58	CyCx3UvcAppLPMRqtCB	8	APP	USB setup/events/suspend/LPM	yes
+40005d60	CyCx3UvcAppProgressTimer	44	APP	UVC VS streaming/DMA	yes
+40005d98	Gpio_IntrCallback_IspIntr	24	APP	ISP interface	yes
+40005db4	HidOutChannel_DmaCallback	24	APP	HID	yes
+40005dd0	CyCx3UvcAppFrameStartTimer	56	APP	UVC VS streaming/DMA	yes
+40005e14	CyCx3UvcAppGpifCB	104	APP	UVC VS streaming/DMA	yes
+40005e88	CyCx3UvcAppDmaCallback	708	APP	UVC VS streaming/DMA	yes
+400061b4	CyU3PMipicsiGpifLoad	172	APP	UVC VS probe/commit/format	yes
+40006278	Cx3SetFwVersionInfo	44	APP	boot/init	yes
+400062a8	Cx3SpiInit	132	APP	boot/init	yes
+40006334	CyCx3AppErrorHandler	32	APP	error handling	yes
+40006358	CyCx3UvcApplnStart	908	APP	UVC VS streaming/DMA	yes
+40006754	CyCx3UvcApplnStop	404	APP	UVC VS streaming/DMA	yes
+40006928	CyCx3UvcAppUSBEventCB	628	APP	USB setup/events/suspend/LPM	yes
+40006c4c	CyCx3UvcAppUSBSetupCB	2080	APP	USB setup/events/suspend/LPM	yes
+40007540	Cx3SetGpifBusWidth	284	APP	UVC VS probe/commit/format	yes
+4000767c	CyCx3IspSensorResetRelease	88	APP	ISP interface	yes
+400076e0	Cx3SetUsbDescriptorsAndDma	2672	APP	USB descriptors	yes
+40008264	Cx3GpifLoadAndRegisterCB	104	APP	UVC VS probe/commit/format	yes
+400082e0	Cx3UpdateUsbDescriptors	184	APP	USB descriptors	yes
+400083b8	CyCx3UvcAppInit	1340	APP	boot/init	yes
+40008988	CyCx3UvcAppDebugInit	116	APP	debug UART	yes
+40008a00	CyCx3HandleDmaReset	712	APP	UVC VS streaming/DMA	yes
+40008d3c	Cx3LedStateApply	120	APP	LED	yes
+40008dc0	CyCx3UvcAppThreadEntry	1772	APP	boot/init	yes
+400095c4	CyFxApplicationDefine	192	APP	boot/init	yes
+400096a0	CyFxMain	164	APP	boot/init	yes
+40009744	Cx3AddUncompressedFrameDescs	464	APP	USB descriptors	yes
+40009930	Cx3AddMjpegFrameDescs	464	APP	USB descriptors	yes
+40009b1c	Cx3SetFrameSlot	120	APP	USB descriptors	yes
+40009bcc	Cx3CalcConfigDescLength	280	APP	USB descriptors	yes
+40009ce4	Cx3BuildSsConfigDesc	716	APP	USB descriptors	yes
+40009ffc	CyCx3RetainUvcControls	236	APP	UVC VC (CT/PU/dispatch)	yes
+4000a124	UvcReapplyControlsOnStream	80	APP	UVC VC (CT/PU/dispatch)	yes
+4000a17c	UvcVc_RequestErrorCodeCtrl	80	APP	UVC VC (CT/PU/dispatch)	yes
+4000a1d8	UvcXu06_JpegQuality	444	APP	UVC XU	yes
+4000a3b4	UvcXu08_AeMeteringMode	488	APP	UVC XU	yes
+4000a5d4	UvcXu07_FlickerDetectMode	520	APP	UVC XU	yes
+4000a818	UvcXu09_AwbLock	520	APP	UVC XU	yes
+4000aa5c	UvcXu10_CafScanRange	520	APP	UVC XU	yes
+4000aca0	UvcXu11_MfPresetLensPos	588	APP	UVC XU	yes
+4000af34	UvcXu03_Roi	1828	APP	UVC XU	yes
+4000b700	UvcXu12_AfModeSel	520	APP	UVC XU	yes
+4000b944	UvcXu13_AwbPreset	428	APP	UVC XU	yes
+4000bb18	UvcXu14_CafLock	476	APP	UVC XU	yes
+4000bd30	UvcXu15_LedFlash	528	APP	UVC XU	yes
+4000bf80	UvcXu16_FwVersion	388	APP	UVC XU	yes
+4000c150	UvcXu19_ServiceMode	528	APP	UVC XU	yes
+4000c398	UvcXu18_NoiseReduction	516	APP	UVC XU	yes
+4000c5d4	UvcXu25_AeLock	536	APP	UVC XU	yes
+4000c828	UvcCt_AeMode	476	APP	UVC VC (CT/PU/dispatch)	yes
+4000ca1c	UvcCt_ExposureTimeAbs	608	APP	UVC VC (CT/PU/dispatch)	yes
+4000cca8	UvcXu21_AeSpeed	468	APP	UVC XU	yes
+4000ce98	UvcXu26_AeCurrentValue	304	APP	UVC XU	yes
+4000cfe4	UvcXu27_AeTargetValue	304	APP	UVC XU	yes
+4000d130	UvcXu28_PlfMode	368	APP	UVC XU	yes
+4000d2bc	UvcCt_FocusAbs	532	APP	UVC VC (CT/PU/dispatch)	yes
+4000d4f0	UvcCt_FocusAuto	504	APP	UVC VC (CT/PU/dispatch)	yes
+4000d710	UvcCt_RegionOfInterest	884	APP	UVC VC (CT/PU/dispatch)	yes
+4000dae8	UvcPu_BacklightComp	576	APP	UVC VC (CT/PU/dispatch)	yes
+4000dd64	UvcPu_Brightness	540	APP	UVC VC (CT/PU/dispatch)	yes
+4000dfa4	UvcPu_Contrast	500	APP	UVC VC (CT/PU/dispatch)	yes
+4000e1b8	UvcPu_PowerLineFreq	536	APP	UVC VC (CT/PU/dispatch)	yes
+4000e3ec	UvcPu_Saturation	524	APP	UVC VC (CT/PU/dispatch)	yes
+4000e618	UvcPu_Sharpness	592	APP	UVC VC (CT/PU/dispatch)	yes
+4000e8a4	UvcCt_ZoomAbs	592	APP	UVC VC (CT/PU/dispatch)	yes
+4000eb34	UvcCt_RollAbs	592	APP	UVC VC (CT/PU/dispatch)	yes
+4000edc0	UvcPu_WbTempAuto	524	APP	UVC VC (CT/PU/dispatch)	yes
+4000f00c	UvcPu_WbTemperature	720	APP	UVC VC (CT/PU/dispatch)	yes
+4000f320	UvcVc_RequestDispatch	1016	APP	UVC VC (CT/PU/dispatch)	yes
+4000f810	Cx3GetResConfig	576	APP	UVC VS probe/commit/format	yes
+4000fa94	Cx3UvcFillProbeCtrl	140	APP	UVC VS probe/commit/format	yes
+4000fb34	Cx3SetStillResolution	232	APP	still capture	yes
+4000fc40	Cx3SetVideoResolution	584	APP	UVC VS probe/commit/format	yes
+4000fef8	CyU3PToolChainInit	28	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+4000ff20	FUN_4000ff20	152	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+4000ffbc	CyU3PUndefinedHandler	20	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+4000ffd8	CyU3PAbortHandler	20	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+4000fff4	CyU3PMemInit	60	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+4001003c	CyU3PMemAlloc	180	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+40010108	CyU3PMemFree	180	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+400101d8	CyU3PMemSet	76	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+40010224	CyU3PMemCopy	312	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+4001035c	CyU3PDmaBufferInit	140	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+400103f0	CyU3PDmaBufferDeInit	108	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+4001046c	CyU3PDmaBufferAlloc	428	SDK	cyfxtx.c memory/DMA-buffer helpers	yes
+40010630	CyU3PDmaBufferFree	356	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+400107b4	CyU3PFreeHeaps	56	SDK	cyfxtx.c memory/DMA-buffer helpers	n/a
+40010800	Isp_GetIntrEvent	36	APP	ISP interface	yes
+40010828	Isp_WaitInterrupt	84	APP	ISP interface	yes
+40010880	CyCx3_Isp_CategoryReg_I2c_Read	228	APP	ISP interface	yes
+40010970	Isp_WaitIntrCheckFactor	56	APP	ISP interface	yes
+400109ac	Isp_WaitIntrRetryCheckFactor	144	APP	ISP interface	yes
+40010a44	CyCx3_Isp_CategoryReg_I2c_Write	212	APP	ISP interface	yes
+40010b24	Isp_WriteCat0DTableReg	48	APP	ISP interface	yes
+40010b58	Isp_I2cMemoryWrite	212	APP	ISP interface	yes
+40010c34	Isp_I2cMemoryRead	280	APP	ISP interface	yes
+40010d58	CyCx3_Isp_SetResolution	424	APP	ISP interface	yes
+40010f34	Isp_StillCaptureStart	96	APP	still capture	yes
+40010f9c	Isp_StillCaptureFinish	84	APP	still capture	yes
+40010ffc	Isp_StillCaptureSetup	176	APP	still capture	yes
+400110cc	Isp_EnterParameterMode	80	APP	ISP interface	yes
+40011128	Isp_EnterMonitorMode	80	APP	ISP interface	yes
+40011184	CyCx3_Isp_AEModeControl	212	APP	ISP interface	yes
+4001126c	CyCx3_Isp_ManualExposureControl	180	APP	ISP interface	yes
+40011334	CyCx3_Isp_AECheckStatus	136	APP	ISP interface	yes
+400113c0	CyCx3_Isp_AwbModeControl	212	APP	ISP interface	yes
+400114a4	CyCx3_Isp_MWBTempValue	224	APP	ISP interface	yes
+400115a0	CyCx3_Isp_AwbCheckStatus	136	APP	ISP interface	yes
+4001162c	Isp_WaitIntrFactorAndAck	216	APP	ISP interface	yes
+40011710	Isp_FocusAbs_Stub	8	APP	ISP interface	yes
+40011718	Isp_FocusAuto_Stub	8	APP	ISP interface	yes
+40011720	Isp_Roi_Stub1	8	APP	ISP interface	yes
+40011728	Isp_Roi_Stub2	8	APP	ISP interface	yes
+40011730	CyCx3_Isp_ZoomControl	100	APP	ISP interface	yes
+400117a0	Isp_Roll_Stub	8	APP	ISP interface	yes
+400117a8	CyCx3_Isp_BrightnessControl	168	APP	ISP interface	yes
+40011864	CyCx3_Isp_ContrastControl	100	APP	ISP interface	yes
+400118d4	CyCx3_Isp_PowerLineFreqControl	84	APP	ISP interface	yes
+40011930	CyCx3_Isp_SaturationControl	100	APP	ISP interface	yes
+400119a0	CyCx3_Isp_AESpeedControl	100	APP	ISP interface	yes
+40011a10	Isp_GetAeCurrentValue	128	APP	ISP interface	yes
+40011aa0	Isp_GetAeTargetValue	128	APP	ISP interface	yes
+40011b30	CyCx3_Isp_SharpnessControl	100	APP	ISP interface	yes
+40011ba0	Isp_Backlight_Stub	8	APP	ISP interface	yes
+40011ba8	CyCx3_Isp_GetFirmwareVersion	140	APP	ISP interface	yes
+40011c44	CyCx3_Isp_Camera_Firmware_Start	164	APP	ISP interface	yes
+40011cf8	CyCx3_ISP_Micro_Code_Init	292	APP	ISP interface	yes
+40011e30	CyCx3_Isp_DisplaySensorColourBars	136	APP	ISP interface	yes
+40011ec4	CyCx3_Isp_DisplayIspColourBars	140	APP	ISP interface	yes
+40011f5c	Isp_SetCat00Reg15Data	20	APP	ISP interface	yes
+40011f74	Isp_AeLockControl	76	APP	ISP interface	yes
+40011fc8	Isp_JpegQuality_Stub	8	APP	ISP interface	yes
+40011fd0	CyCx3_Isp_XUAEMeteringModeCtrl	116	APP	ISP interface	yes
+40012054	CyCx3_Isp_XUNoiseReductionCtrl	120	APP	ISP interface	yes
+400120d8	Isp_XuFlicker_Stub	8	APP	ISP interface	yes
+400120e0	Isp_AwbLock_Stub	8	APP	ISP interface	yes
+400120e8	Isp_CafScanRange_Stub	8	APP	ISP interface	yes
+400120f0	Isp_MfPreset_Stub	8	APP	ISP interface	yes
+400120f8	Isp_XuRoi_Stub	8	APP	ISP interface	yes
+40012100	Isp_AfMode_Stub	8	APP	ISP interface	yes
+40012108	Isp_AwbPreset_Stub	8	APP	ISP interface	yes
+40012110	Isp_CafLock_Stub	8	APP	ISP interface	yes
+40012118	CyCx3_Isp_LedFlashControl	68	APP	ISP interface	yes
+40012160	Isp_CheckFlashFwVersionNeedsOta	440	APP	ISP interface	yes
+40012338	CyCx3_ISP_Micro_Code_boot	408	APP	ISP interface	yes
+400124fc	SpiFlash_WaitReady2	196	APP	flash	yes
+400125cc	Isp_WriteOtaFlag	180	APP	ISP interface	yes
+40012688	Isp_Download2MFirmware	664	APP	ISP interface	yes
+40012968	_tx_thread_system_return	72	ThreadX	runtime	yes
+400129b8	_tx_thread_schedule	104	ThreadX	runtime	n/a
+40012a2c	_tx_timer_interrupt	160	ThreadX	runtime	n/a
+40012acc	_tx_timer_interrupt_process	52	ThreadX	runtime	n/a
+40012b1c	_tx_initialize_low_level	32	ThreadX	runtime	n/a
+40012b58	_tx_thread_stack_build	120	ThreadX	runtime	n/a
+40012bd0	memcpy	240	libc/libgcc	runtime	yes
+40012cc0	memset	244	libc/libgcc	runtime	yes
+40012db4	strcpy	240	libc/libgcc	runtime	yes
+40012ea4	strlen	96	libc/libgcc	runtime	yes
+40012f04	__udivsi3	244	libc/libgcc	runtime	yes
+40012ff8	__aeabi_uidivmod	32	libc/libgcc	runtime	n/a
+40013018	__aeabi_idiv0	4	libc/libgcc	runtime	n/a
+400183e0	CyU3PSysDisableDCache	24	SDK	FX3 SDK 1.3.4 library	yes
+400183f8	CyU3PSysDisableCacheMMU	44	SDK	FX3 SDK 1.3.4 library	n/a
+40018424	CyU3PSysCleanDCache	12	SDK	FX3 SDK 1.3.4 library	n/a
+40018430	CyU3PSysClearDCache	12	SDK	FX3 SDK 1.3.4 library	n/a
+4001843c	CyU3PSysFlushIRegion	56	SDK	FX3 SDK 1.3.4 library	n/a
+40018474	CyU3PSysClearDRegion	56	SDK	FX3 SDK 1.3.4 library	n/a
+400184ac	CyU3PSysCleanDRegion	56	SDK	FX3 SDK 1.3.4 library	n/a
+400184e4	CyU3PSysFlushDRegion	56	SDK	FX3 SDK 1.3.4 library	n/a
+4001851c	CyU3PSysCacheIRegion	164	SDK	FX3 SDK 1.3.4 library	n/a
+400185c0	CyU3PSysCacheDRegion	160	SDK	FX3 SDK 1.3.4 library	n/a
+40018660	CyU3PSysUnlockICache	16	SDK	FX3 SDK 1.3.4 library	n/a
+40018670	CyU3PSysUnlockDCache	16	SDK	FX3 SDK 1.3.4 library	n/a
+400186a0	__CyU3PSWIHandler	4	SDK	FX3 SDK 1.3.4 library	n/a
+400186a4	__CyU3PReservedHandler	4	SDK	FX3 SDK 1.3.4 library	n/a
+400186a8	__CyU3PFiqHandler	4	SDK	FX3 SDK 1.3.4 library	n/a
+400186cc	CyU3PCx3DeviceReset	232	SDK	FX3 SDK 1.3.4 library	yes
+400187d8	CyU3PMipicsiInit	204	SDK	FX3 SDK 1.3.4 library	yes
+400188a8	CyU3PMipicsiInitializeI2c	128	SDK	FX3 SDK 1.3.4 library	yes
+40018930	CyU3PMipicsiInitializePIB	56	SDK	FX3 SDK 1.3.4 library	yes
+40018968	CyU3PMipicsiRegisterRead	132	SDK	FX3 SDK 1.3.4 library	n/a
+400189ec	CyU3PMipicsiRegisterWrite	120	SDK	FX3 SDK 1.3.4 library	n/a
+40018a64	CyU3PMipicsiReset	352	SDK	FX3 SDK 1.3.4 library	n/a
+40018bd0	CyU3PMipicsiSetIntfParams	1056	SDK	FX3 SDK 1.3.4 library	yes
+40019014	CyU3PMipicsiSetPhyTimeDelay	128	SDK	FX3 SDK 1.3.4 library	yes
+40019098	CyU3PMipicsiSetSensorControl	180	SDK	FX3 SDK 1.3.4 library	yes
+40019150	CyU3PMipicsiSleep	168	SDK	FX3 SDK 1.3.4 library	yes
+400191fc	CyU3PMipicsiWakeup	116	SDK	FX3 SDK 1.3.4 library	yes
+40019274	CyU3PGpioInit	256	SDK	FX3 SDK 1.3.4 library	yes
+40019380	CyU3PGpioInt_Handler	336	SDK	FX3 SDK 1.3.4 library	n/a
+400194d8	CyU3PGpioSetSimpleConfig	196	SDK	FX3 SDK 1.3.4 library	n/a
+400195a4	CyU3PGpioSetValue	156	SDK	FX3 SDK 1.3.4 library	n/a
+4001964c	CyU3PUartInit	164	SDK	FX3 SDK 1.3.4 library	n/a
+400196fc	CyU3PUartInt_ThreadHandler	236	SDK	FX3 SDK 1.3.4 library	n/a
+400197f0	CyU3PUartSetConfig	404	SDK	FX3 SDK 1.3.4 library	n/a
+4001999c	CyU3PUartTxSetBlockXfer	120	SDK	FX3 SDK 1.3.4 library	n/a
+40019a1c	CyU3PI2cErrorRecovery	416	SDK	FX3 SDK 1.3.4 library	n/a
+40019bc0	CyU3PI2cInit	324	SDK	FX3 SDK 1.3.4 library	n/a
+40019d18	CyU3PI2cInt_ThreadHandler	260	SDK	FX3 SDK 1.3.4 library	n/a
+40019e24	CyU3PI2cReceiveBytes	436	SDK	FX3 SDK 1.3.4 library	n/a
+40019fe0	CyU3PI2cSetConfig	416	SDK	FX3 SDK 1.3.4 library	n/a
+4001a194	CyU3PI2cTransmitBytes	544	SDK	FX3 SDK 1.3.4 library	n/a
+4001a3bc	MyI2cSendCommand	228	SDK	FX3 SDK 1.3.4 library	n/a
+4001a4a4	CyU3PSpiInit	176	SDK	FX3 SDK 1.3.4 library	n/a
+4001a568	CyU3PSpiInt_ThreadHandler	212	SDK	FX3 SDK 1.3.4 library	n/a
+4001a644	CyU3PSpiReceiveWords	520	SDK	FX3 SDK 1.3.4 library	n/a
+4001a854	CyU3PSpiResetFifo	152	SDK	FX3 SDK 1.3.4 library	n/a
+4001a8ec	CyU3PSpiSetConfig	540	SDK	FX3 SDK 1.3.4 library	n/a
+4001ab18	CyU3PSpiSetSsnLine	164	SDK	FX3 SDK 1.3.4 library	n/a
+4001abc4	CyU3PSpiTransmitWords	532	SDK	FX3 SDK 1.3.4 library	yes
+4001ade0	CyU3PDmaChannelAcquireLock	84	SDK	FX3 SDK 1.3.4 library	n/a
+4001ae3c	CyU3PDmaChannelCacheControl	64	SDK	FX3 SDK 1.3.4 library	n/a
+4001ae7c	CyU3PDmaChannelCommitBuffer	636	SDK	FX3 SDK 1.3.4 library	n/a
+4001b0fc	CyU3PDmaChannelCreate	1596	SDK	FX3 SDK 1.3.4 library	yes
+4001b76c	CyU3PDmaChannelDestroy	632	SDK	FX3 SDK 1.3.4 library	n/a
+4001ba00	CyU3PDmaChannelDiscardBuffer	712	SDK	FX3 SDK 1.3.4 library	n/a
+4001bccc	CyU3PDmaChannelGetBuffer	672	SDK	FX3 SDK 1.3.4 library	n/a
+4001bf70	CyU3PDmaChannelReset	800	SDK	FX3 SDK 1.3.4 library	n/a
+4001c2a8	CyU3PDmaChannelResumeUsbConsumer	88	SDK	FX3 SDK 1.3.4 library	n/a
+4001c300	CyU3PDmaChannelSendData	372	SDK	FX3 SDK 1.3.4 library	n/a
+4001c47c	CyU3PDmaChannelSetXfer	776	SDK	FX3 SDK 1.3.4 library	n/a
+4001c798	CyU3PDmaChannelSetupRecvBuffer	448	SDK	FX3 SDK 1.3.4 library	n/a
+4001c960	CyU3PDmaChannelSuspendUsbConsumer	200	SDK	FX3 SDK 1.3.4 library	n/a
+4001ca28	CyU3PDmaChannelWaitForCompletion	248	SDK	FX3 SDK 1.3.4 library	n/a
+4001cb20	CyU3PDmaChannelWaitForRecvBuffer	364	SDK	FX3 SDK 1.3.4 library	n/a
+4001cc8c	CyU3PDmaConfigureSockets_TypeManual	240	SDK	FX3 SDK 1.3.4 library	n/a
+4001cd7c	CyU3PDebugApplicationDefine	184	SDK	FX3 SDK 1.3.4 library	n/a
+4001ce58	CyU3PDebugInit	316	SDK	FX3 SDK 1.3.4 library	yes
+4001cfac	CyU3PUsbSetOTGIntHandler	12	SDK	FX3 SDK 1.3.4 library	n/a
+4001cfbc	CyU3PDebugPrint	528	SDK	FX3 SDK 1.3.4 library	n/a
+4001d1dc	CyU3PDebugThreadEntry	200	SDK	FX3 SDK 1.3.4 library	n/a
+4001d2b8	MyDebugSNPrint	544	SDK	FX3 SDK 1.3.4 library	n/a
+4001d4ec	CyU3PDmaDscrGetConfig	88	SDK	FX3 SDK 1.3.4 library	n/a
+4001d548	CyU3PDmaDscrSetConfig	104	SDK	FX3 SDK 1.3.4 library	n/a
+4001d5b8	CyU3PDeviceCacheControl	124	SDK	FX3 SDK 1.3.4 library	n/a
+4001d638	CyU3PDeviceInit	1092	SDK	FX3 SDK 1.3.4 library	yes
+4001dae4	CyU3PDeviceReset	92	SDK	FX3 SDK 1.3.4 library	n/a
+4001db48	CyU3PSysSetupMMU	44	SDK	FX3 SDK 1.3.4 library	n/a
+4001db74	CyU3PDmaApplicationDefine	272	SDK	FX3 SDK 1.3.4 library	n/a
+4001dcc0	CyU3PDmaMsgSend	24	SDK	FX3 SDK 1.3.4 library	n/a
+4001dcdc	CyU3PDmaMultiChannelHandleError	228	SDK	FX3 SDK 1.3.4 library	n/a
+4001ddc0	CyU3PDmaSetUsbSocketMult	648	SDK	FX3 SDK 1.3.4 library	n/a
+4001e068	CyU3PDmaThreadEntry	5184	SDK	FX3 SDK 1.3.4 library	n/a
+4001f4e4	CyU3PDmaUsbInEpGetChannel	80	SDK	FX3 SDK 1.3.4 library	n/a
+4001f540	CyU3PDmaUsbInEpGetMultiChannel	80	SDK	FX3 SDK 1.3.4 library	n/a
+4001f59c	CyU3PDmaUsbSockSetAvlEn	108	SDK	FX3 SDK 1.3.4 library	n/a
+4001f60c	CyU3PDmaDscrChainCreate	616	SDK	FX3 SDK 1.3.4 library	n/a
+4001f87c	CyU3PDmaDscrChainDestroy	204	SDK	FX3 SDK 1.3.4 library	n/a
+4001f94c	CyU3PDmaDscrGet	180	SDK	FX3 SDK 1.3.4 library	n/a
+4001fa04	CyU3PDmaDscrGetFreeCount	12	SDK	FX3 SDK 1.3.4 library	n/a
+4001fa14	CyU3PDmaDscrListCreate	68	SDK	FX3 SDK 1.3.4 library	n/a
+4001fa5c	CyU3PDmaDscrPut	104	SDK	FX3 SDK 1.3.4 library	n/a
+4001fac8	CyU3PSetupStackPtrs	188	SDK	FX3 SDK 1.3.4 library	n/a
+4001fb84	CyU3PFirmwareEntry	60	SDK	FX3 SDK 1.3.4 library	yes
+4001fbc8	CyU3PGpifControlSWInput	28	SDK	FX3 SDK 1.3.4 library	yes
+4001fbe8	CyU3PGpifDisable	204	SDK	FX3 SDK 1.3.4 library	n/a
+4001fcc4	CyU3PGpifLoad	620	SDK	FX3 SDK 1.3.4 library	n/a
+4001ff3c	CyU3PDmaSocketRegisterCallback	12	SDK	FX3 SDK 1.3.4 library	yes
+4001ff4c	CyU3PGpifSMSwitch	260	SDK	FX3 SDK 1.3.4 library	yes
+40020058	CyU3PDeviceConfigureIOMatrix	36	SDK	FX3 SDK 1.3.4 library	n/a
+4002007c	CyU3PDeviceGpioOverride	36	SDK	FX3 SDK 1.3.4 library	n/a
+400200a0	CyU3PDeviceGpioRestore	36	SDK	FX3 SDK 1.3.4 library	n/a
+400200c4	CyU3PIsGpioComplexIOConfigured	8	SDK	FX3 SDK 1.3.4 library	n/a
+400200cc	CyU3PIsGpioSimpleIOConfigured	8	SDK	FX3 SDK 1.3.4 library	n/a
+400200d4	CyU3PIsGpioValid	16	SDK	FX3 SDK 1.3.4 library	n/a
+400200e4	CyU3PIsLppIOConfigured	40	SDK	FX3 SDK 1.3.4 library	n/a
+4002010c	CyU3PGpioSetClock	172	SDK	FX3 SDK 1.3.4 library	n/a
+400201bc	CyU3PI2cSetClock	136	SDK	FX3 SDK 1.3.4 library	n/a
+40020250	CyU3PLppApplicationDefine	120	SDK	FX3 SDK 1.3.4 library	n/a
+400202e4	CyU3PLppGpioBlockIsOn	12	SDK	FX3 SDK 1.3.4 library	n/a
+400202f4	CyU3PLppInit	364	SDK	FX3 SDK 1.3.4 library	n/a
+4002048c	CyU3PLppRestoreState	236	SDK	FX3 SDK 1.3.4 library	n/a
+40020588	CyU3PLppThreadEntry	212	SDK	FX3 SDK 1.3.4 library	n/a
+40020668	CyU3PSpiSetClock	136	SDK	FX3 SDK 1.3.4 library	n/a
+400206fc	CyU3PUartSetClock	152	SDK	FX3 SDK 1.3.4 library	n/a
+400207a4	CyU3PSysBarrierSync	12	SDK	FX3 SDK 1.3.4 library	n/a
+400207b0	CyU3PSysDisableICache	16	SDK	FX3 SDK 1.3.4 library	n/a
+400207c0	CyU3PSysEnableDCache	16	SDK	FX3 SDK 1.3.4 library	n/a
+400207d0	CyU3PSysEnableICache	20	SDK	FX3 SDK 1.3.4 library	n/a
+400207e4	CyU3PSysEnableMMU	16	SDK	FX3 SDK 1.3.4 library	n/a
+400207f4	CyU3PSysFlushICache	12	SDK	FX3 SDK 1.3.4 library	n/a
+40020800	CyU3PSysInitTCMs	20	SDK	FX3 SDK 1.3.4 library	n/a
+40020814	CyU3PSysLoadTLB	164	SDK	FX3 SDK 1.3.4 library	n/a
+400208b8	CyU3PSysLockTLBEntry	32	SDK	FX3 SDK 1.3.4 library	n/a
+400208dc	CyU3PDmaMultiChannelAcquireLock	84	SDK	FX3 SDK 1.3.4 library	n/a
+40020938	CyU3PDmaMultiChannelCommitBuffer	736	SDK	FX3 SDK 1.3.4 library	n/a
+40020c1c	CyU3PDmaMultiChannelCreate	2588	SDK	FX3 SDK 1.3.4 library	n/a
+40021668	CyU3PDmaMultiChannelDestroy	904	SDK	FX3 SDK 1.3.4 library	n/a
+40021a10	CyU3PDmaMultiChannelGetBuffer	480	SDK	FX3 SDK 1.3.4 library	n/a
+40021bf4	CyU3PDmaMultiChannelReset	844	SDK	FX3 SDK 1.3.4 library	n/a
+40021f5c	CyU3PDmaMultiChannelSetXfer	1148	SDK	FX3 SDK 1.3.4 library	n/a
+400223f0	CyU3PDmaMultiConfigureSockets_TypeManyToOne	304	SDK	FX3 SDK 1.3.4 library	n/a
+40022520	CyU3PDmaMultiConfigureSockets_TypeOneToMany	312	SDK	FX3 SDK 1.3.4 library	n/a
+40022658	CyU3PDmaMultiChannelResumeUsbConsumer	88	SDK	FX3 SDK 1.3.4 library	n/a
+400226b0	CyU3PDmaMultiChannelSetWrapUp	128	SDK	FX3 SDK 1.3.4 library	yes
+40022730	CyU3PDmaMultiChannelSuspendUsbConsumer	224	SDK	FX3 SDK 1.3.4 library	n/a
+40022810	CyU3PPibApplicationDefine	224	SDK	FX3 SDK 1.3.4 library	n/a
+40022918	CyU3PPibDeInit	84	SDK	FX3 SDK 1.3.4 library	n/a
+40022974	CyU3PPibInit	388	SDK	FX3 SDK 1.3.4 library	n/a
+40022b10	CyU3PPibThreadEntry	500	SDK	FX3 SDK 1.3.4 library	n/a
+40022d14	CyU3PPmmcInit	256	SDK	FX3 SDK 1.3.4 library	n/a
+40022e4c	CyU3PDmaSocketDisable	80	SDK	FX3 SDK 1.3.4 library	n/a
+40022ea0	CyU3PDmaSocketGetConfig	160	SDK	FX3 SDK 1.3.4 library	n/a
+40022f44	CyU3PDmaSocketIsValidConsumer	104	SDK	FX3 SDK 1.3.4 library	n/a
+40022fbc	CyU3PDmaSocketIsValidProducer	128	SDK	FX3 SDK 1.3.4 library	n/a
+4002304c	CyU3PDmaSocketSendEvent	44	SDK	FX3 SDK 1.3.4 library	n/a
+4002307c	CyU3PDmaSocketSetConfig	156	SDK	FX3 SDK 1.3.4 library	n/a
+4002311c	CyU3PDmaSocketSetWrapUp	48	SDK	FX3 SDK 1.3.4 library	n/a
+40023150	CyU3PDmaUpdateSocketResume	200	SDK	FX3 SDK 1.3.4 library	n/a
+4002321c	CyU3PDmaUpdateSocketSuspendOption	380	SDK	FX3 SDK 1.3.4 library	n/a
+4002339c	CyU3PApplicationDefine	160	SDK	FX3 SDK 1.3.4 library	n/a
+40023464	CyU3PSysCheckBootState	108	SDK	FX3 SDK 1.3.4 library	n/a
+400234e0	CyU3PSysCheckSuspendParams	484	SDK	FX3 SDK 1.3.4 library	n/a
+400236dc	CyU3PSysEnterSuspendMode	356	SDK	FX3 SDK 1.3.4 library	yes
+40023854	CyU3PSysGetRegBkpAddr	12	SDK	FX3 SDK 1.3.4 library	n/a
+40023864	CyU3PSysModuleInitCompleteEvt	20	SDK	FX3 SDK 1.3.4 library	n/a
+4002387c	CyU3PSysThreadEntry	88	SDK	FX3 SDK 1.3.4 library	n/a
+400238e0	CyU3PSystemRegisterDriver	4	SDK	FX3 SDK 1.3.4 library	n/a
+400238e4	CyU3PConnectState	356	SDK	FX3 SDK 1.3.4 library	yes
+40023a5c	CyU3POtgGetMode	12	SDK	FX3 SDK 1.3.4 library	n/a
+40023a6c	CyU3POtgIsStarted	12	SDK	FX3 SDK 1.3.4 library	n/a
+40023a7c	CyU3PSetEpConfig	1036	SDK	FX3 SDK 1.3.4 library	n/a
+40023eb0	CyU3PSetUsbCoreClock	92	SDK	FX3 SDK 1.3.4 library	n/a
+40023f10	CyU3PUsb2Resume	248	SDK	FX3 SDK 1.3.4 library	n/a
+40024010	CyU3PUsbAckSetup	280	SDK	FX3 SDK 1.3.4 library	n/a
+4002413c	CyU3PUsbControlUsb2Support	56	SDK	FX3 SDK 1.3.4 library	yes
+40024178	CyU3PUsbControlVBusDetect	152	SDK	FX3 SDK 1.3.4 library	n/a
+40024218	CyU3PUsbCreateDmaChannels	304	SDK	FX3 SDK 1.3.4 library	n/a
+40024358	CyU3PUsbEPSetBurstMode	108	SDK	FX3 SDK 1.3.4 library	n/a
+400243c8	CyU3PUsbFlushEp	136	SDK	FX3 SDK 1.3.4 library	n/a
+40024458	CyU3PUsbGetEP0Data	452	SDK	FX3 SDK 1.3.4 library	n/a
+40024630	CyU3PUsbGetLinkPowerState	172	SDK	FX3 SDK 1.3.4 library	n/a
+40024704	CyU3PUsbGetSpeed	12	SDK	FX3 SDK 1.3.4 library	n/a
+40024714	CyU3PUsbIsStarted	20	SDK	FX3 SDK 1.3.4 library	n/a
+4002472c	CyU3PUsbLPMDisable	68	SDK	FX3 SDK 1.3.4 library	n/a
+40024778	CyU3PUsbLPMEnable	88	SDK	FX3 SDK 1.3.4 library	n/a
+400247dc	CyU3PUsbLoadBootloaderDescs	296	SDK	FX3 SDK 1.3.4 library	yes
+40024930	CyU3PUsbOtgVbusChangeHandler	208	SDK	FX3 SDK 1.3.4 library	n/a
+40024a10	CyU3PUsbPhyDisable	456	SDK	FX3 SDK 1.3.4 library	n/a
+40024c04	CyU3PUsbPhyEnable	608	SDK	FX3 SDK 1.3.4 library	n/a
+40024ea8	CyU3PUsbResetEndpointMemories	916	SDK	FX3 SDK 1.3.4 library	n/a
+40025248	CyU3PUsbResetEp	160	SDK	FX3 SDK 1.3.4 library	n/a
+400252f0	CyU3PUsbSendEP0Data	772	SDK	FX3 SDK 1.3.4 library	yes
+40025610	CyU3PUsbSendErdy	228	SDK	FX3 SDK 1.3.4 library	n/a
+400256fc	CyU3PUsbSetDesc	252	SDK	FX3 SDK 1.3.4 library	n/a
+40025824	CyU3PUsbSetEpNak	248	SDK	FX3 SDK 1.3.4 library	n/a
+40025924	CyU3PUsbSetLinkPowerState	220	SDK	FX3 SDK 1.3.4 library	yes
+40025a08	CyU3PUsbStall	920	SDK	FX3 SDK 1.3.4 library	n/a
+40025db8	CyU3PUsbStart	1196	SDK	FX3 SDK 1.3.4 library	yes
+400262c0	CyU3PUsbVBattEnable	184	SDK	FX3 SDK 1.3.4 library	n/a
+4002638c	CyU3PUibApplicationDefine	456	SDK	FX3 SDK 1.3.4 library	n/a
+400265a0	CyU3PUibDevCtrlEvtHandler	1092	SDK	FX3 SDK 1.3.4 library	n/a
+40026a24	CyU3PUibEPEvtHandler	444	SDK	FX3 SDK 1.3.4 library	n/a
+40026bf0	CyU3PUibLnkErrClrTimerCb	104	SDK	FX3 SDK 1.3.4 library	yes
+40026c64	CyU3PUibProtEpIntrEvtHandler	948	SDK	FX3 SDK 1.3.4 library	n/a
+40027034	CyU3PUibProtIntrEvtHandler	220	SDK	FX3 SDK 1.3.4 library	n/a
+4002711c	CyU3PUibSocketInit	192	SDK	FX3 SDK 1.3.4 library	n/a
+400271e0	CyU3PUibStatusTimerCb	112	SDK	FX3 SDK 1.3.4 library	n/a
+4002725c	CyU3PUibThreadEntry	92	SDK	FX3 SDK 1.3.4 library	n/a
+400272c8	CyU3PUibVbusChangeHandler	232	SDK	FX3 SDK 1.3.4 library	n/a
+400273c0	CyU3PUsbAddToEventLog	72	SDK	FX3 SDK 1.3.4 library	n/a
+4002740c	CyU3PUsbDescInit	16	SDK	FX3 SDK 1.3.4 library	n/a
+40027420	CyU3PUsbEpPrepare	496	SDK	FX3 SDK 1.3.4 library	n/a
+40027628	CyU3PUsbHandleEvents	2116	SDK	FX3 SDK 1.3.4 library	n/a
+40027eb8	CyU3PUsbRegisterEventCallback	60	SDK	FX3 SDK 1.3.4 library	n/a
+40027f00	CyU3PUsbRegisterLPMRequestCallback	12	SDK	FX3 SDK 1.3.4 library	n/a
+40027f10	CyU3PUsbRegisterSetupCallback	60	SDK	FX3 SDK 1.3.4 library	n/a
+40027f54	CyU3PUsbSSConnecthandler	416	SDK	FX3 SDK 1.3.4 library	n/a
+40028104	CyU3PUsbSSDisConnecthandler	328	SDK	FX3 SDK 1.3.4 library	n/a
+4002826c	CyU3PUsbSSReset	316	SDK	FX3 SDK 1.3.4 library	n/a
+400283bc	CyU3PUsbSetupCommand	2748	SDK	FX3 SDK 1.3.4 library	n/a
+40028ec4	HandleVbusOffEvent	212	SDK	FX3 SDK 1.3.4 library	n/a
+40028fb0	CyU3PUsbEpEvtControl	516	SDK	FX3 SDK 1.3.4 library	n/a
+400291c4	CyU3PComputeChecksum	116	SDK	FX3 SDK 1.3.4 library	n/a
+40029238	__aeabi_memclr4	28	SDK	FX3 SDK 1.3.4 library	n/a
+40029254	__aeabi_memcpy4	276	SDK	FX3 SDK 1.3.4 library	n/a
+40029368	__aeabi_memset	100	SDK	FX3 SDK 1.3.4 library	n/a
+400293cc	CyU3POsTimerInit	188	SDK	FX3 SDK 1.3.4 library	n/a
+40029490	CyU3PVicDisableAllInterrupts	16	SDK	FX3 SDK 1.3.4 library	n/a
+400294a0	CyU3PVicDisableInt	20	SDK	FX3 SDK 1.3.4 library	n/a
+400294b4	CyU3PVicEnableInt	20	SDK	FX3 SDK 1.3.4 library	n/a
+400294c8	CyU3PVicEnableInterrupts	12	SDK	FX3 SDK 1.3.4 library	n/a
+400294d8	CyU3PVicInit	40	SDK	FX3 SDK 1.3.4 library	n/a
+40029508	CyU3PMboxReset	48	SDK	FX3 SDK 1.3.4 library	n/a
+40029540	CyFx3DevClearSwInterrupt	20	SDK	FX3 SDK 1.3.4 library	n/a
+40029558	CyFx3DevGetMipiLaneCount	44	SDK	FX3 SDK 1.3.4 library	n/a
+40029588	CyFx3DevIOConfigure	404	SDK	FX3 SDK 1.3.4 library	n/a
+4002971c	CyFx3DevIOIsGpio	60	SDK	FX3 SDK 1.3.4 library	n/a
+4002975c	CyFx3DevIOIsI2cConfigured	12	SDK	FX3 SDK 1.3.4 library	n/a
+4002976c	CyFx3DevIOIsI2sConfigured	12	SDK	FX3 SDK 1.3.4 library	n/a
+4002977c	CyFx3DevIOIsSpiConfigured	12	SDK	FX3 SDK 1.3.4 library	n/a
+4002978c	CyFx3DevIOIsUartConfigured	12	SDK	FX3 SDK 1.3.4 library	n/a
+4002979c	CyFx3DevIOSelectGpio	200	SDK	FX3 SDK 1.3.4 library	n/a
+4002986c	CyFx3DevIOSetConfig	592	SDK	FX3 SDK 1.3.4 library	n/a
+40029ae0	CyFx3DevIdentifyPart	152	SDK	FX3 SDK 1.3.4 library	n/a
+40029b88	CyFx3DevInitPageTables	96	SDK	FX3 SDK 1.3.4 library	n/a
+40029bfc	CyFx3DevIsGpif32Supported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029c24	CyFx3DevIsGpifSupported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029c4c	CyFx3DevIsI2sSupported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029c74	CyFx3DevIsMipicsiSupported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029c9c	CyFx3DevIsOtgSupported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029cc4	CyFx3DevIsSib0Supported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029cec	CyFx3DevIsSib1Supported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029d14	CyFx3DevIsUsb3Supported	36	SDK	FX3 SDK 1.3.4 library	n/a
+40029d3c	CyFx3BusyWait	44	SDK	FX3 SDK 1.3.4 library	n/a
+40029d6c	CyFx3PibDllEnable	100	SDK	FX3 SDK 1.3.4 library	n/a
+40029dd4	CyFx3PibGetDllStatus	16	SDK	FX3 SDK 1.3.4 library	n/a
+40029de8	CyFx3PibPowerOff	16	SDK	FX3 SDK 1.3.4 library	n/a
+40029dfc	CyFx3PibPowerOn	80	SDK	FX3 SDK 1.3.4 library	n/a
+40029e50	CyFx3SetCpuFreq	40	SDK	FX3 SDK 1.3.4 library	n/a
+40029e80	CyFx3Usb2PhySetup	16	SDK	FX3 SDK 1.3.4 library	n/a
+40029e98	CyFx3Usb3LnkRelaxHpTimeout	16	SDK	FX3 SDK 1.3.4 library	n/a
+40029eb0	CyFx3Usb3LnkSetup	52	SDK	FX3 SDK 1.3.4 library	n/a
+40029ef4	CyFx3Usb3SendTP	44	SDK	FX3 SDK 1.3.4 library	n/a
+40029f24	CyFx3UsbDmaPrefetchEnable	40	SDK	FX3 SDK 1.3.4 library	n/a
+40029f50	CyFx3UsbPowerOn	120	SDK	FX3 SDK 1.3.4 library	n/a
+40029fd0	CyFx3UsbWritePhyReg	140	SDK	FX3 SDK 1.3.4 library	n/a
+4002a064	CyU3PSibApplicationDefine	140	SDK	FX3 SDK 1.3.4 library	n/a
+4002a110	CyU3PSibThreadEntry	168	SDK	FX3 SDK 1.3.4 library	n/a
+4002a1c4	_tx_initialize_kernel_enter	72	ThreadX	kernel	yes
+4002a218	_tx_thread_identify	200	ThreadX	kernel	n/a
+4002a300	_tx_thread_initialize	148	ThreadX	kernel	n/a
+4002a3a4	_tx_thread_sleep	308	ThreadX	kernel	n/a
+4002a500	_tx_thread_system_suspend	912	ThreadX	kernel	n/a
+4002a8cc	_tx_time_get	216	ThreadX	kernel	n/a
+4002a9c8	_tx_timer_initialize	140	ThreadX	kernel	n/a
+4002aa78	_tx_timer_system_activate	176	ThreadX	kernel	n/a
+4002ab34	_tx_timer_thread_entry	428	ThreadX	kernel	n/a
+4002acfc	_tx_trace_initialize	36	ThreadX	kernel	n/a
+4002ad24	_txe_byte_allocate	212	ThreadX	kernel	n/a
+4002ae0c	_txe_byte_pool_create	288	ThreadX	kernel	n/a
+4002af48	_txe_byte_pool_delete	84	ThreadX	kernel	n/a
+4002afac	_txe_byte_release	88	ThreadX	kernel	n/a
+4002b014	_txe_event_flags_create	244	ThreadX	kernel	n/a
+4002b124	_txe_event_flags_delete	84	ThreadX	kernel	n/a
+4002b188	_txe_event_flags_get	136	ThreadX	kernel	yes
+4002b220	_txe_event_flags_set	52	ThreadX	kernel	n/a
+4002b258	_txe_mutex_create	268	ThreadX	kernel	n/a
+4002b380	_txe_mutex_delete	84	ThreadX	kernel	n/a
+4002b3e4	_txe_mutex_get	164	ThreadX	kernel	n/a
+4002b49c	_txe_mutex_put	108	ThreadX	kernel	n/a
+4002b51c	_txe_queue_create	312	ThreadX	kernel	n/a
+4002b670	_txe_queue_front_send	100	ThreadX	kernel	n/a
+4002b6e4	_txe_queue_receive	100	ThreadX	kernel	n/a
+4002b758	_txe_queue_send	100	ThreadX	kernel	n/a
+4002b7cc	_txe_thread_create	452	ThreadX	kernel	n/a
+4002b9ac	_txe_thread_info_get	112	ThreadX	kernel	n/a
+4002ba20	_txe_thread_priority_change	96	ThreadX	kernel	n/a
+4002ba8c	_txe_thread_relinquish	36	ThreadX	kernel	n/a
+4002bab8	_txe_thread_resume	32	ThreadX	kernel	n/a
+4002badc	_txe_timer_activate	32	ThreadX	kernel	n/a
+4002bb00	_txe_timer_change	76	ThreadX	kernel	n/a
+4002bb58	_txe_timer_create	336	ThreadX	kernel	n/a
+4002bcc4	_txe_timer_deactivate	32	ThreadX	kernel	n/a
+4002bce8	_tx_byte_allocate	488	ThreadX	kernel	n/a
+4002bef8	_tx_byte_pool_cleanup	164	ThreadX	kernel	n/a
+4002bfa4	_tx_byte_pool_create	444	ThreadX	kernel	n/a
+4002c194	_tx_byte_pool_delete	428	ThreadX	kernel	n/a
+4002c36c	_tx_byte_pool_search	376	ThreadX	kernel	n/a
+4002c4ec	_tx_byte_release	528	ThreadX	kernel	n/a
+4002c728	_tx_event_flags_create	364	ThreadX	kernel	n/a
+4002c8c0	_tx_event_flags_delete	428	ThreadX	kernel	n/a
+4002ca98	_tx_event_flags_get	476	ThreadX	kernel	n/a
+4002cc9c	_tx_event_flags_set	928	ThreadX	kernel	n/a
+4002d060	_tx_initialize_high_level	76	ThreadX	kernel	n/a
+4002d0b0	_tx_mutex_create	372	ThreadX	kernel	n/a
+4002d250	_tx_mutex_delete	516	ThreadX	kernel	n/a
+4002d480	_tx_mutex_get	596	ThreadX	kernel	n/a
+4002d6fc	_tx_mutex_priority_change	124	ThreadX	kernel	n/a
+4002d77c	_tx_mutex_put	972	ThreadX	kernel	n/a
+4002db6c	_tx_queue_create	412	ThreadX	kernel	n/a
+4002dd34	_tx_queue_front_send	656	ThreadX	kernel	n/a
+4002dfec	_tx_queue_receive	820	ThreadX	kernel	n/a
+4002e348	_tx_queue_send	660	ThreadX	kernel	n/a
+4002e604	_tx_thread_create	584	ThreadX	kernel	n/a
+4002e888	_tx_thread_info_get	324	ThreadX	kernel	n/a
+4002e9ec	_tx_thread_priority_change	324	ThreadX	kernel	n/a
+4002eb54	_tx_thread_relinquish	296	ThreadX	kernel	n/a
+4002ecac	_tx_thread_resume	328	ThreadX	kernel	n/a
+4002ee1c	_tx_thread_shell_entry	136	ThreadX	kernel	n/a
+4002eeac	_tx_thread_system_preempt_check	52	ThreadX	kernel	n/a
+4002eef0	_tx_thread_system_resume	508	ThreadX	kernel	n/a
+4002f124	_tx_thread_time_slice	136	ThreadX	kernel	n/a
+4002f1c4	_tx_thread_timeout	68	ThreadX	kernel	n/a
+4002f20c	_tx_timer_activate	236	ThreadX	kernel	n/a
+4002f318	_tx_timer_change	216	ThreadX	kernel	n/a
+4002f410	_tx_timer_create	388	ThreadX	kernel	n/a
+4002f5c0	_tx_timer_deactivate	424	ThreadX	kernel	n/a
+4002f794	_tx_timer_expiration_process	40	ThreadX	kernel	n/a
+4002f7c4	_tx_timer_system_deactivate	128	ThreadX	kernel	n/a
+4002f844	_tx_trace_object_register	288	ThreadX	kernel	n/a
+4002f970	_tx_trace_object_unregister	108	ThreadX	kernel	n/a
+4002f9e8	_tx_event_flags_cleanup	164	ThreadX	kernel	n/a
+4002fa94	_tx_mutex_cleanup	164	ThreadX	kernel	n/a
+4002fb40	_tx_mutex_prioritize	476	ThreadX	kernel	n/a
+4002fd40	_tx_queue_cleanup	176	ThreadX	kernel	n/a

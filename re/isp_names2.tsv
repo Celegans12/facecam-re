@@ -1,0 +1,52 @@
+address	name	evidence
+27c0df02	cat00_write_hook	V category table 0x27C7FBF0 entry 0 hook ptr 0x27C0DF03 (byte 0x0B mode -> event 0x17, byte 0x17 mode bits)
+27c0e018	cat01_write_hook	V cat table entry 1 hook 0x27C0E019 (byte 0x08 -> clock 0x90000114 + FUN_27c56fbe)
+27c0e0e4	cat02_write_hook_nop	V cat table entry 2; returns 0
+27c0e0e8	cat03_write_hook	V cat table entry 3 (byte 0x21 EV applied immediately)
+27c0e10e	cat04_write_hook_nop	V cat table entry 4; movs r0,#0; bx lr
+27c0e112	cat05_write_hook_nop	V cat table entry 5; stub
+27c0e116	cat06_write_hook_nop	V cat table entry 6; stub
+27c0e11a	cat07_write_hook_nop	V cat table entry 7; stub
+27c0e11e	cat08_write_hook_nop	V cat table entry 8; stub
+27c0e122	cat09_write_hook_nop	V cat table entry 9; stub
+27c0e126	cat0A_write_hook	V cat table entry 0xA (bytes 1,2,5,6 -> events 0x72/0x1A/0x1B/0x71)
+27c0e1a8	cat0B_write_hook	V cat table entry 0xB hook 0x27C0E1A9
+27c0e1ac	cat0C_write_hook	V cat table entry 0xC (byte 9 -> event 0x10)
+27c0e1da	cat0D_write_hook	V cat table entry 0xD (misc/test/LED/GPIO, switch8)
+27c0e576	cat0E_write_hook	V cat table entry 0xE hook 0x27C0E577
+27c0e57a	cat0F_write_hook	V cat table entry 0xF hook 0x27C0E57B
+27c4d75a	i2c_master_xfer	V 3 I2C master channels (ctrl +0x20/+0x40/+0x60, data +0x38/+0x58/+0x78), {ch, addr7, reg hi/lo, reglen, rd, buf, len}; 78 callers (sensor lists)
+27c5d0a4	host_i2c_slave_init	V programs I2C channel 0 as slave, own address 0x1F (puVar1[5]=0x1f)
+27c63600	host_if_init	I calls host_i2c_slave_init, touches 0x60073xxx/0x90000xxx
+27c0eac8	rtos_post_event	V (task,event) -> message to task via rtos_send_message; 25 callers incl. category hooks
+27c70400	rtos_send_message	I mailbox send (callers rtos_post_event, rtos_post_event_sync)
+27c0e970	rtos_post_event_sync	I like rtos_post_event but sets per-task state and waits (state 4)
+27c0eebe	log_printf	V (level,mod,id,fmt,...) called with "HostInt", "LED Cap", "PreFlash_on"...
+27c0ec4c	log_write_ring	I backend of log_printf (ring at 0x27E00000)
+27c0d328	delay_us	V argument in microseconds (report)
+27c0d38c	modetable_lookup	V scans 0x27DFC010 table by (size code, format, group) and (still code, 3/4/8, group)
+27c0d4f6	mode_params_from_catregs	V builds the mode parameter block from cat 01.01/01.07/01.08, 02.12, 0B.00/0B.01; per-format buffer limits (fmt 0xA -> 0x1FFE00)
+27c0dace	catregs_update_from_iq	I writes AE/AWB results back into category registers, raises HostInt(1)
+27c0dd4a	catregs_init_defaults	V writes defaults (00.10=0xFF, 01.01=0x48, 01.07=3, 0B.01=100...)
+27c0f6ac	catregs_save_slot	V copies ~48 category bytes into slot n at 0x27CDBBD4+n*0x30
+27c0f84c	catregs_restore_slot	V inverse of catregs_save_slot
+27c0f828	catregs_save_mask	V calls catregs_save_slot for each set bit 0..2
+27c05af4	debug_dump_create	V writes "@IQPRM"/"ENV@" headers and all 16 categories to the dump area 0x27817700
+27c58476	pipe_error_handler	V strings "PCH0..6 Error", "AE Error"; calls debug_dump_create
+27c555f0	mipi_out_set_datatype_mode	V string "IO_PRO.MIPI0.MPIIOMD0.bit.DTMD0: %i"
+27c556f2	out_path_enable_a	I output block enable 0x6000000C/0x6000320A/0x60000018 (report)
+27c557d4	out_path_enable_b	I output block enable 0x6002C018 (report)
+27c557fc	out_path_enable_c	I output block enable 0x60150018/0x600E0160 (report)
+27c56fbe	out_timing_set	I table-driven timing fields (12-B records) written to one output block; called from cat01 byte 0x08 path (report)
+27c56770	out_path_config	I 51 KB, 0x60020/0x6002C/0x600E0 blocks, called from the capture/monitor state handlers
+27c56e0c	out_resize_config	I 0x600E0 block + float maths
+27c55a00	pipe_ctrl_phase	I 0x60000-0x60008 regs (140 x 0x60003xxx), called with phase 3/4/5/6 by state handlers
+27c58f2c	pipe_setup_60009	I 344 writes to 0x60009xxx + 0x60008xxx
+27c5c2ca	jpeg_config	V configures JPEG encoder 0x60100000 (report)
+27c5c23e	jpeg_write_qtables	V IJG-scaled Annex-K tables into 0x60100100/140/180 (report)
+27c5c4e8	jpeg_rate_quality_calc	I computes quality from coded size vs w*h*2 (or *1.5) budget
+27c5c57e	jpeg_frame_end_rate_ctrl	I reads 0x60100Fxx size, calls jpeg_rate_quality_calc + jpeg_write_qtables (x0.9 back-off)
+27c62ab6	sensor_gain_split	I splits requested gain into analog (cap 0x1C0) and digital parts; float maths
+27c5f6cc	imx462_set_gain	V strings "req gain %i", "setAGainCode: %i setDGainCode %i"
+27c63c60	mode_bits_apply	I cat 00.17 bits -> flags (report)
+27c0dcf6	ae_apply_ev_comp	I cat 03.21 immediate path (report)

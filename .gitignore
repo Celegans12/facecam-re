@@ -1,0 +1,18 @@
+# Elgato firmware, installers and anything derived 1:1 from them (regenerate with scripts)
+fw/
+dl/
+work/
+re/**/proj/
+re/**/*.c
+# our camera's own data (flash/settings dumps, serials): never in git
+dumps/
+# python
+tools/.venv/
+__pycache__/
+*.pyc
+tools/uvcprobe/bin/
+tools/uvcprobe/obj/
+tools/stilltest/bin/
+tools/stilltest/obj/
+tools/xu18/bin/
+tools/xu18/obj/

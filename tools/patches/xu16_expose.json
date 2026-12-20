@@ -1,0 +1,20 @@
+{
+ "name": "xu16_expose",
+ "description": "Advertise XU selector 16 (41-byte FW version, GET only) in the SS config template.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4003058d",
+   "old": "09",
+   "new": "0a",
+   "note": "XU bNumControls 9 -> 10"
+  },
+  {
+   "addr": "0x40030592",
+   "old": "00",
+   "new": "80",
+   "note": "XU bmControls byte 1: set bit 15 = selector 16 (80 00 1e 0f -> 80 80 1e 0f)"
+  }
+ ]
+}

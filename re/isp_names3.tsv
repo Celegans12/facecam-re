@@ -1,0 +1,426 @@
+address	name	evidence
+00000014	vec_reset_trampoline	I ITCM vector-table literal jump (vector copy at 0x27CD0840: reset->0x27C00040)
+000000d8	exc_undef_hang	V ITCM vector 1 target: infinite loop (undefined instruction)
+000000dc	exc_prefetch_abort_hang	V ITCM vector 3 target: infinite loop
+000000e0	exc_data_abort_hang	V ITCM vector 4 target: infinite loop
+00000100	swi_handler	V ITCM SWI vector: SVC 6 restore IRQ (unlock), 7 disable IRQ (lock), 8 inv I-cache, 9/10 clean/clean+inv D-cache all, 11/12/13 inv/clean/clean+inv D range, 14 drain WB (ITCM 0x150-0x28C)
+27c000c0	scatterload_copy_rw	V copies 0xC2C0 B from 0x27CC4574 to 0x27D00000 (RVCT region table)
+27c00210	rtlib_init_locale	I __rt_lib_init part: clears errno (27c7abac), sets C locale ctype/numeric pointers (27c795f8/27c795b0)
+27c00234	nop_stub_00234	V empty function
+27c00238	rt_entry_main	I __rt_entry: lib init, then calls 27c6dbf6 (main) and exit
+27c0027c	cpu_wait_for_interrupt	V mcr p15 c7 c0 4 (ARM946 WFI)
+27c00284	iq_gain_interp	I gain -> (index pair, weights) in an IQ bank's gain table
+27c0038c	iq_select_bank	V selects IQ bank, clamps level, computes gain interpolation pair 0x27CC0D62 via iq_gain_interp
+27c003c0	iq_tables_load	V parses IQ container 0x27C30000 into bank pointers 0x27CC4574-0x27CC4584, then iq_select_bank(0,0)
+27c00486	gamma_lut_load	V 512 x u16 -> 0x60024000 + 128 -> 0x60025400, control 0x60020700; I gamma
+27c0052e	iq_regs_60020500	V copies a full parameter block into 0x60020500-0x600206DC
+27c01360	iq_b2r_regs	V ~200 fields 0x60009800-0x60009A36 from 0x1DA-B IQ entries blended by gain; I Bayer NR/demosaic core of the pass
+27c02992	iq_apply_b2r	V calls iq_b2r_regs with current bank/level
+27c02e14	lerp_div	V a + b*(d-c)/e linear interpolation
+27c02e28	blend_q7	V (a*w + b*(128-w) + 64) >> 7
+27c03eba	iq_lut_60022000	V two 256-entry LUTs 0x60022000/0x60022600 (bank select 0x60020A00/0x60020A40)
+27c04f0a	iq_apply_yc_blocks	V applies 16 parameter sets to 0x60020100..0x60020C00 and 0x6002D000 with the current interpolation
+27c0ca92	delay_ms_x100	I calls 27c54596(n*100)
+27c0cf50	gic_cpu_if_init	V 0xFFF90004=0xFF, +8=7, drain IAR/EOIR, CTLR=1; shared with RTOS goal
+27c0cf72	gic_dist_init	V clear enables/pending, priorities, config 0x55555555, CTLR=1; shared with RTOS goal
+27c0cfd0	gic_init	V gic_dist_init + gic_cpu_if_init; shared with RTOS goal
+27c0cfde	gic_irq_enable	V GIC set/clear-enable 0xFFF91100/0xFFF91180; shared with RTOS goal
+27c0d004	gic_set_target	V GIC targets 0xFFF91800; shared with RTOS goal
+27c0d02e	irq_register_handler	V table 0x27CC70A4[irq] (< 0xA0); shared with RTOS goal
+27c0d084	evmux_fff63_reset	V 0xFFF63000/0xFFF63010 = 0xFFFFFFFF (secondary interrupt/event mux 0x40-0x5F)
+27c0d090	evmux_fff63_config	V (src 0x40..0x5F, mask, edge, polarity) programs 0xFFF63000/10/14/18
+27c0d120	systimer64_init	V free-running 64-bit timer 0x90002000: compare = max, ctrl 0x10101
+27c0d13c	systimer64_set_compare	V writes compare lo/hi 0x90002000/04, enables compare IRQ (ctrl |= 0x110111)
+27c0d15c	systimer64_read	V latches and returns 64-bit count 0x90002008/0C (67.2 MHz)
+27c0d17c	swtimer_add	V inserts a callback into the sorted timer list 0x27CCB178 under SVC lock, reprograms compare
+27c0d240	swtimer_start_us	V converts us at 67.2 MHz and inserts into the timer list (FUN_27c0d17c); shared with RTOS goal
+27c0d260	swtimer_isr	V IRQ 0x89: 16-entry software timer list 0x27CCB178 (one-shot/periodic callbacks), re-arms 0x90002000 timer; shared with RTOS goal
+27c0d318	systimer_seconds	V ticks / 67,200,000.0 as double (log timestamps)
+27c0d36c	task0_host_cmd_main	V task 0 entry (table 0x27C7FBB8): waits msg 2 -> 27c5d69c (host I2C command execution)
+27c0d386	catreg_get_0D26_p_override	V returns u16 at TCM 0x436A (0D.26-27, mode-table p override)
+27c0da48	catregs_copy_0A_per_mode	V copies 0A.00/0A.1A into per-mode arrays 0x1A34/0x1AB9 under lock
+27c0da72	host_int_clear	V "HostInt Clear": GPIO 0x9000102C bit4 low, 00.1C = 0
+27c0da92	host_int_raise	V "HostInt": if 00.10 & factor, 00.1C = factor, GPIO 0x9000102C bit4 high
+27c0dcde	cat03_set_flicker	V writes 03.06 (0x4058)
+27c0dce4	cat03_set_07	V writes 03.07 (0x4059)
+27c0dcea	cat03_get_flicker	V reads 03.06
+27c0dcf0	cat03_get_07	V reads 03.07
+27c0dd22	cat06_get_apply	V reads 06.0C (0x414C), used by FUN_27c212e4 (AWB)
+27c0dd28	catreg_set_0E_status	V writes 0E.02/04/06 (u16 x3) for module 0
+27c0e58a	catreg_set_0D_08	V writes u32 TCM 0x434C (0D.08)
+27c0e590	catreg_set_0D_07	V writes TCM 0x434B (0D.07)
+27c0e596	catreg_set_0D_36	V writes TCM 0x437A (0D.36)
+27c0e59e	catreg_set_sensor_status	V toggles 0D.50 bits and sets 00.15 = v & 0xF (sensor init status)
+27c0e5b2	catreg_get_01_01_size_code	V reads TCM 0x401F (01.01)
+27c0e5c4	rtos_start	V builds 7 task contexts from table 0x27C7FBB8 (entry, stack 0x600/0x1000 from 0x01000620), mailboxes, starts task 0
+27c0e740	mbox_get	V 32-entry ring {id, head, count, msgs[32]} dequeue, 2 = empty
+27c0e78c	rtos_idle	V no ready task: unlock, WFI loop
+27c0e7ac	rtos_schedule	V picks lowest-numbered ready task (state 2) = highest priority, sets switch request 0x27CC0DE0
+27c0ea1c	mbox_put	V 32-entry ring enqueue, 2 = full
+27c0ea60	rtos_isr_send_message	V ISR-side send: mark task ready, mbox_put, schedule (switch at IRQ exit 0x27C70498)
+27c0eb70	rtos_current_task	V returns current task id 0x27CC0DE2
+27c0ebb4	rtos_sleep_ms	I starts a swtimer with callback 27c0eb9c and waits for message 1 in own mailbox
+27c0ecba	log_init	V "GNSOFujitsuFMSL" header, ring 0x27E00000, 0x200 entries x 32 B
+27c0ed12	log_ring_reset	V read/write index 0
+27c0ed1c	log_pause	I flag 0x27CCBC10 = 1
+27c0ed24	log_resume	I flag 0x27CCBC10 = 0
+27c0ed2c	log_counters_reset	V zeroes 0x27CC0E04..
+27c0ed5c	log_fmt_timestamp	V sprintf "%4.9f:" of systimer seconds
+27c0ed76	log_fmt_entry	V formats one ring entry "%d,%d,%s,\"..."
+27c0edda	log_ring_count	V entries between read and write index (wraps at 0x200)
+27c0ef40	spi1_init	V SPI master 0x70006400 setup (GPIO func 0x90001208 bit3), used for gyro
+27c0ef6c	spi1_write16	V waits 0x70006402 bit1 then writes 0x70006404
+27c0efc4	osd_font_glyph	V ASCII 0x20-0x7E -> 64-byte glyph at 0x27C7F4C4
+27c0f540	tick_cache_sync	I SWI 10 (D-cache clean) then 0x60068040 kick / wait 0x6006801C bit 15
+27c0f576	tick_timer_isr	V IRQ 0x31: ack timer 0xFFF70194, isr_send_message(task 1, 0x55)
+27c0f5a0	tick_timer_init	V timers 0xFFF70100 x8 reset, IRQ 0x31 -> tick_timer_isr, enable
+27c0f9b8	fix16_div	V 16.16 divide via 64-bit helper, saturates on /0
+27c0fa14	fix16_mul	V 16.16 x 16.16 multiply with rounding (+0x8000)
+27c0fa4c	fix16_exp2	V 2^x in 16.16, table 0x27CC0E94 starts 0x016A09E6 = sqrt(2); limits +-16
+27c0fad0	wb_gains_normalize	V divides 3 gains by their minimum (16.16)
+27c0fb98	awb_set_auto	V awb ctx +0x10 = auto flag
+27c0fbb8	awb_set_white_xy	V manual white point (x,y), optional affine via calib +0xFC..0x110
+27c10174	awb_xy_to_rgb_gains	V (x,y,1-x-y) x 3x3 calib matrix (ctx +0x30..0x50) -> R=G/R, B=G/B
+27c1027c	awb_estimate_white	I class mean xy -> pluggable estimator (fn ptr 0x27CDBE74) -> locus clamp callback
+27c102e4	awb_compute_gains	V auto: awb_estimate_white; xy -> gains; optional per-channel calibration; normalise min gain = 1.0
+27c10e90	awb_xy_to_gains_ccm	I xy -> gains (FUN_27c10a44) and CCM (FUN_27c1a194)
+27c11464	awb_select_class_xy	V picks class-0 or class-1 mean xy by flag *0x27CDBE68
+27c11bb8	awb_zone_class_means	I divides zone sums by counts: 2 classes + 9 illuminant buckets
+27c13bf0	awb_lpf_set	V designs 2nd-order Butterworth smoothing filters for x,y (fc 2.0, fs from 06.04 speed)
+27c13c6c	awb_locus_clamp_cb	I calls fn pointer 0x27CDBCA8
+27c13f08	awb_post_cb	I calls fn pointer 0x27CDBCC0 when ctx+0x20 == 1
+27c13fa8	awb_lpf_set2	I second smoothing filter (fc 2.1)
+27c14cd4	awb_get_class_flag	V returns *0x27CDBE68
+27c160ec	awb_get_estimator	V returns function pointer 0x27CDBE74
+27c16798	awb_xy_map_cb	I calls fn pointer 0x27CDBE8C
+27c16898	ccm_from_cct	I CCM interpolation (1216 B)
+27c17124	awb_zone_classify_row	I classifies one row of 16 zones (1228 B)
+27c17a70	ae_filter_target_level	V returns target% * full-scale / 100 (u32)
+27c17ab4	ae_filter_fast	I extra step when speed is 0 or >100 (treated as 100)
+27c17c00	ae_filter_set_mode	I stores u16 filter+0x70 (0 at every run)
+27c17e2c	ae_filter_set_target	V stores target % (03.02, default 18) and derived log thresholds (x0.8 margin)
+27c17eac	ae_filter_set_speed	V speed s (03.03, 1..100): k1=(0.58-0.0032*(50-s))^2, k2=0.34-0.0016*(50-s) (s<12) else 0.382-0.00208*(50-s)
+27c17f90	ae_filter_set_limit_hi	I stores dB limit at filter+0x20 (from program-line first Ev)
+27c17fa0	ae_filter_set_limit_lo	I stores dB limit at filter+0x18 (from program-line last Ev)
+27c18090	ae_filter_step	V log-domain AE loop: reset/large-error jumps (20*log10, 15*log10 of target/current), 2nd-order Butterworth LPF (b 0.155/0.310/0.155, a 0.6202/-0.2404), speed-weighted correction, limits
+27c19e88	biquad_butterworth_design	V tan(pi*fc/fs), sqrt(2) -> b0,b1,b2,a1,a2 (16.16)
+27c19f5c	biquad_dc_gain	I normalisation helper of the designed biquad
+27c1a0d4	dot2_fix16	V a*b + c*d in 16.16
+27c1a0fc	dot3_fix16	V a*b + c*d + e*f in 16.16
+27c1d32c	fix16_sin	I used with fix16_cos for tan(pi*fc/fs) in biquad_butterworth_design
+27c1d374	fix16_cos	I see fix16_sin
+27c1f104	get_field4	V returns *(p+4)
+27c1f1f0	__aeabi_uldivmod	V 64-bit unsigned divide (used for us -> ticks)
+27c1f4e0	__aeabi_llsr	V 64-bit logical shift right
+27c1f530	__aeabi_lmul	V 64x64 multiply low 64
+27c1f548	__aeabi_ldivmod	V 64-bit signed divide
+27c1f598	sprintf	V vsprintf core 27c20692 with char sink 27c206b8 and NUL terminator
+27c1f5bc	snprintf	V bounded variant (end = buf+n-1)
+27c1f5f4	sprintf_va	I sprintf variant used by log_fmt_*
+27c1f620	printf_pad_left	V emits pad chars ' '/'0' before field
+27c1f64a	printf_pad_right	V emits trailing spaces ('-' flag)
+27c1f66c	printf_sext_arg	V sign-extends hh/h argument
+27c1f682	printf_zext_arg	V zero-extends hh/h argument
+27c1f698	printf_emit_string	V %s/%c output with precision
+27c1f760	printf_fmt_int	V integer field formatting
+27c1f824	printf_fmt_octal	V 64-bit octal digits
+27c1f868	printf_conv_o	V %o handler
+27c1f89c	printf_fmt_hex	V "0123456789abcdef"/"ABCDEF" %x/%X/%p
+27c1f934	vprintf_core	V format-string interpreter (callback sink)
+27c1fac0	rt_abort_memcpy_entry	I abort path that falls through into memcmp-like loop (veneer artefact)
+27c1fad0	memcmp_words	V word/byte compare
+27c1fb24	strcpy	V word-at-a-time strcpy (0xFEFEFEFF / 0x80808080 test)
+27c1fb70	strlen	V word-at-a-time strlen
+27c1fbb4	memcmp	V compare n bytes
+27c1fbb8	memcmp_aligned	V aligned-entry variant of memcmp
+27c1fc40	strcat	V
+27c1fc58	memcpy	V RVCT __rt_memcpy (byte/word align)
+27c1fd2c	memmove	V overlap-safe copy
+27c1fe00	memcpy_w	V __aeabi_memcpy4 (32-byte blocks), 300+ callers
+27c1fe64	memset	V fills with byte
+27c1fe74	memclr	V __aeabi_memclr
+27c1feb4	memclr_w	V __aeabi_memclr4 (32-byte blocks)
+27c1ff08	load_u32	V returns *(u32*)p (unaligned-load helper used for IQ blob offsets)
+27c1ff28	store_u32_be	V stores a u32 big-endian byte by byte
+27c1ff48	__aeabi_idivmod	V signed 32-bit divide (shift-subtract), most-called helper
+27c2018e	set_errno	V *errno_addr() = v
+27c2019a	printf_emit_number	I digits + prefix + padding
+27c2027e	printf_fmt_double	V %f/%e/%g conversion of a double
+27c20692	vsprintf_core	V sets up sink struct and calls vprintf_core
+27c206b8	sprintf_putc	V *(*p)++ = c
+27c206dc	printf_conv_s	V %s handler wrapper
+27c20714	printf_conv_d	V %d handler wrapper
+27c207bc	ctype_isspace	I locale table lookup (0x101 flag) for <0x100
+27c20800	abort	V "SIGABRT: Abnormal termination" then _sys_exit
+27c2088c	__aeabi_uidiv10	V divide by 10 via shifts (printf digits)
+27c208b8	rt_locale_ptr	V __rt_locale(): libspace+4
+27c208cc	rt_libspace	V returns 0x27CDC1B0
+27c208d8	errno_addr	V __rt_errno_addr -> 0x27CDC190
+27c208e4	__aeabi_uldiv10	V 64-bit divide by 10 via shifts
+27c2097c	printf_fmt_inf_nan	I selects "inf"/"nan" strings by case flag
+27c20a00	fp_decimal_convert	I double -> decimal digits for printf (0x3FFF extended)
+27c20ad4	exit_if_nonzero	V calls _sys_exit when arg != 0
+27c20ae0	sig_default_abort	V prints "SIGABRT: Abnormal termination"
+27c20b10	rt_libspace_errno	V returns 0x27CDC190
+27c20b1c	rt_stackheap_init	V __user_setup_stackheap: saves lr, inits libspace
+27c20b88	rt_write_message	V writes two strings via _ttywrch (stub)
+27c20bbc	strcmp	V word-optimised strcmp
+27c20c78	rt_fp_status_addr	V returns 0x27CDC194 (FP status word, cleared by 27c7abac)
+27c20c84	__aeabi_uidivmod	V unsigned 32-bit divide
+27c20eb2	hist_raw_reduce	V reduces 2 x 256-bin Bayer histograms at 0x27CC7500/0x27CC7D00 to 16 normalised bins (0x27CDA954/0x27CDA974)
+27c20f5e	hist_y_reduce_avg	V reduces 128-bin Y histogram 0x27CC7400 to 16 bins with a 10-frame running average (0x27CDA7D4 -> 0x27CDA914/934)
+27c21036	hist_update	V calls hist_y_reduce_avg + hist_raw_reduce once per frame (contrast/tone control input)
+27c2185a	ccm_update	I wrapper -> FUN_27c16898 with current CCT data
+27c21fe2	awb_copy_blocks	I copies the 32x32 block grid (4 ch) into the CCM/scene context
+27c22094	awb_output_gains_ccm	V packs WB gains (3) and 3x3 CCM (12-bit, rows normalised to 0x200), clip 0xFFF x4 into 0x27CCE458..
+27c22214	awb_mode_select	V 06.02==2 manual: 06.03 preset 0-7 -> xy table 0x27CC25DC (6575/6575/5500/5000/3700/3000/2800/2270 K), 8 -> Kelvin table by 06.92, else custom xy; otherwise auto
+27c22312	awb_zone_accumulate	V sums block stats into 16x16 zones (4 channels + count) at 0x27CD8F18/0x27CD9F18, saturation level 0xFFF/0x3FF/0xFF, then per-row classify FUN_27c17124 and FUN_27c11bb8
+27c224be	awb_stats_average_prev	V averages AWB stats with previous buffer
+27c2250a	awb_task	V RTOS task 6: msgs 0x66 monitor / 0x67 capture / 0x68 init; zone accumulate, white estimate, gains+CCM; posts 0x5A/0x5B to task 1
+27c226b4	awb_set_input	V memcpy 0x44 B -> 0x27CCE414 (AWB input: 06.xx copy)
+27c22728	awb_is_busy	V returns DAT_27cc25d8
+27c23ca0	mpu_cache_init	V ARM946 MPU regions (0x27C00000 4 MB code, 0x40000000.., 0x01000000 SRAM), c2/c3 cacheable/bufferable, AP, enable I/D cache + MPU
+27c4d216	popcount32	V parallel bit count
+27c4d278	sensor_module_index	I maps module id to table index (switch8)
+27c4d56c	sensor_write_exposure	V per-module dispatch -> imx462_write_exposure 0x27C5FA38 (IMX334 0x27C5D8E2, third 0x27C6109C)
+27c4dd10	af_apply_lens	I per-module dispatch of vcm_write_dac
+27c4df3c	sensor_set_tv	V per-module dispatch of Tv -> IMX462 0x27C5FB5C / IMX334 0x27C5DA1E / third 0x27C61206
+27c4e008	sensor_set_sv	V per-module dispatch of Sv -> IMX462 0x27C5FF5A / IMX334 0x27C5DD9A / third 0x27C615AA
+27c4e09c	sensor_get_av	I returns module +0x1C (fixed aperture value)
+27c4e0b0	sensor_mode_base_sv	V returns mode record +0x24 (Sv0 = 4.0 for IMX462)
+27c4e2b6	af_update_lens	I per-module dispatch of af_lens_pos_convert
+27c4e3ec	flicker_snap_period	V floor/round/ceil t to n*period (arg 3 floor, 2 +0.5, 1 +0.99999)
+27c4e482	flicker_quantize	V t(ms)=t*1000; mode&0xF 1 -> 10.0 ms, 2 -> 8.33 ms step; bit4 = never below one step
+27c52ece	vcm_write_dac	V 2-byte I2C write to module I2C address byte +2 (0xFF for the IMX462 module = no VCM)
+27c52f0a	af_lens_pos_convert	V float position <-> 10-bit DAC (clamp 0..1023.0), per-module calibration +0x378
+27c545dc	tfr_arbiter_init	V 0x60050000-0x600505E3 command/priority byte tables (called from host_if_init); I bus-transfer arbiter
+27c54d28	xch_dma_start	V programs 0x600C0100-0x118 (modes 1/3/0x11/0x12), copies 0x14-B descriptor to 0x27CC7324
+27c54dd8	xch_dma_isr	V IRQ 0x6C; 0x600C0010/12, 4-step address 0x600C0118, log tag "XCH0", events 0x48/0x49/0x4A
+27c54ea0	pipe_hw_init	V resets/initialises SEN top 0x60000000, MIPI RX 0x60002C00/2D00, PCH0/1, MIPI Tx 0x600E0000, YO 0x6002C000, Bayer histogram weights 0x60008910-16 (77/75/75/29), LUT 0x60023000 = unity
+27c5540a	mipi_rx_init	V MIPI CSI-2 receivers 0x60002C00 (+0x60002D00 when 2 channels), lane fields 0x60000004
+27c55662	pipe2600_set_win0	V writes 0x60002610-0x60002616 (rectangle)
+27c55672	pipe2600_set_win1	V writes 0x60002618-0x6000261E (rectangle)
+27c55682	pipe2600_set_default_wins	V calls set_win0(1,1,0x449,0x78B), set_win1(3,5,0x442,0x780)
+27c556a2	pipe2600_set_flag	V 0x60002604 bit 0 when 0x60002600 mode = 2
+27c556d8	pipe2600_enable	V 0x60002600 bits 15:14
+27c556e0	pipe2600_config	V set windows + enable (called by pass_start)
+27c55896	sen_crop_mode_set	V 0x60001400/0x60001500 (input crop/line split, modes 1 / 0x12); called from raw_wdma_ctrl phase 1
+27c56366	pass_start	V memory-to-memory processing pass start: RAW read DMA 0x60005700 (+0x50 address, knee decoder), pass timing 0x60001100, WB/digital gain x4 0x60002510-16 (with 3/4-entry gain delay line 0x27CC2B68), B2R window 0x60009810-1E, enables 0x60002000/2200/2500/1B00/9800; mode 3 = stop
+27c56c54	mipi_out_set_frame	V writes DRAM Y/C start 0x600E0028/2C, size/stride 0x600E0024/26/34, lanes 0x600E0002[15:14] (round 2 R2.1)
+27c56f2c	mipi_out_start	V calls mipi_out_set_frame, writes 0x600E003C, 8-colour YCbCr test-pattern table 0x600E0044-0x7C, start 0x600E0004 bits 15:14
+27c57080	lsc_grid_step_calc	I double-precision reciprocal/shift for grid size, results to 0x6000242C/2E
+27c57146	lsc_grid_config	V 0x60002400-0x60002432 + table read DMAs 0x60005400/0x60005500 (DRAM addresses +0x50); I lens-shading grid
+27c57362	aewb_stats_config	V AE/AWB block statistics: grid 0x60002710-1C, thresholds 0x60002720-34, BT.601 matrix 0x60002740-50 (38,75,15/-22,-42,64/64,-54,-10), result DMA 0x60004200 addresses 0x60004230/34/38, sub-window 0x60013000; "AE Error" bit of 0x60004212
+27c5763a	stats_win_read	V copies 4 words 0x60013400-0x6001340C (stats sub-window result)
+27c5764e	af_eval_config	V 0x60006000/6100(x3)/6200/6300(x3): luma weights 0x4C/0x4A/0x4A/0x1C, 8 luminance knees, filter sets 0x27C82A06..2A84; I contrast/AF-type evaluator (events 0x3B-0x3E)
+27c57cbc	ytone_gain_lut_set	V 256 x 4.12 table (product of two curves from 0x27C9AEDC, unity 0x1000) -> 0x60023000; I level-dependent gain/tone LUT
+27c57d64	black_level_set	V 0x60001B28-2E per-channel levels from sensor table 0x27CA35A6 x4 (IMX462 0x3C -> 0xF0) interpolated over 15-point table 0x27CB750A, offsets 0x60002010/0x60002210; I optical-black correction
+27c5800a	stat_raw_capture_config	V window 0x60008600 + PCH4/PCH5 (0x60003400/3500) writing W*H/256 x 0x100 B to DRAM 0x27A72500/0x27A82500 (+0x20000 alt); I reduced-RAW statistics dump
+27c582d6	yo_pass_isr	V IRQ 0x61 (s_YO_Error); 0x6002C004 done bit 12, copies 128 x u16 0x6002F000 -> 0x27CC7400, events 0x2F/0x30 and 0x31/0x32
+27c584c2	mipi_out_isr	V IRQ 0x6A handler (label); 0x600E000A/8 status, re-arms mipi_out_set_frame with descriptors 0x27CC7394-0x48/-0x24/+0x24, events 0x35/0x36/0x37/0x38
+27c58678	pipe_frame_isr	V IRQ 0x60 handler (label inside 0x27C58476 area, not a Ghidra function); reads MIPI RX 0x60002C00/2D00, PCH0-6 0x60003000-3600, 0x60008900, 0x60004200, 0x60006000, 0x60005700, 0x60001100; events 0x24-0x2E,0x31/32,0x3B-0x3E; strings "PCH0..6 Error","AE Error"
+27c58b44	sen_frame_end_isr	V IRQ 0x73 (host_if_init); 0x60000018 bits 7&15 / 5&13 -> isr_send_msg(1,0x22)
+27c58b82	lsc_strength_set	V writes 9-bit value to 0x60002434-0x6000243A (4 channels)
+27c58bb2	gain_to_lsc_index	I converts current gain (double) to index, clamp 0xC80
+27c58be8	lsc_strength_by_gain	V 5-frame average of gain index (0x27CC7338), piecewise-linear table lookup, -> lsc_strength_set
+27c58d6a	radial_shading_lut_load	V 0x60002440-0x60002462 (centre, radius scale) + 1024 x u16 LUT copied to bank 0x60011000 or 0x60011800 (bank bit 0x60002440 bit 0)
+27c5b738	img6011_init	V resets both units 0x60110000 and 0x60120000 (+0x10000 stride)
+27c5b8ee	img6011_config	V programs 0x60110000/0x60120000 (src/dst +0x10/+0x20, sizes, +0x40-0x54); I image DMA/resize pair (still/capture path)
+27c5bed6	img6011_chan_set	I per-unit address/mode update (callers img6011_pair_start, img6011_chain_isr)
+27c5c05e	img6011_chain_isr	V 0x60110004/0x60120004 three-step chained mode -> event 0x47
+27c5c0e2	img6011_isr	V IRQ 0x67/0x68; 0x60110004 + 0x60120004 done bits -> events 0x43-0x46 (task 1) / 0x43 (task 6)
+27c5c1c2	img6011_pair_start	V saves 0x44-B descriptor to 0x27CC8740, starts both units (mode 1) / stop (3)
+27c5c8c4	jpeg_frame_publish	I called on JPEG-done event 0x4B/0x4C with the frame record (+0x17AC) and exposure record (+0x1D20): hands the coded frame on
+27c5c928	spr_config	V 0x60080000-0x60080050 (modes 1/3/9/0x11), checks s_Giji_SPR_Error first
+27c5cc04	dma2d_init	V clears 0x600B0000-0x600B0076 (called from host_if_init)
+27c5cd66	dma2d_set_addr	V src 0x600B0030, dst 0x600B0040, sizes 0x600B0010-0x22
+27c5cd98	dma2d_config	V mode 8/0xC/0xD/0xE set-up of 0x600B0000 (mode kept in 0x27CC2C48 for dma2d_isr)
+27c5d030	dma2d_isr	V IRQ 0x62; 0x600B000C, events 0x4D-0x50
+27c5d69c	host_i2c_service	V task 0 body on msg 2: reads I2C slave status 0x70003000/04, runs s_R (TX) / s_W (RX byte) state machines, re-inits on bus error
+27c5d706	host_i2c_isr	V IRQ 0x83 handler: masks 0x70003000 bit 1, isr_send_message(task 0, 2), latches status bits via FUN_27c5d6fc
+27c5fa38	imx462_write_exposure	V I2C: 0x3001=1 (REGHOLD), VMAX 0x3019/0x3018, SHS1 0x3021/0x3020, GAIN 0x3014, 0x3001=0
+27c5fb5c	imx462_tv_to_lines	V t=2^-Tv (+flicker snap) -> lines=t*148.5e6/HMAX, VMAX stretch within fps limits (03.06==4: frame length snapped to 30/2^k fps), outputs SHS1=VMAX-lines-1
+27c5ff5a	imx462_sv_to_gain	V dB=6.02*(Sv-Sv0)+off, cap 42.0 dB, code=dB/0.3 (table 0x27CC3FB8), remainder 10^(d/20)*256 -> ISP digital gain DAT_27cc3828
+27c62eb8	sensor_init	V string 'SENSOR_INIT' (Ghidra label s_SENSOR_INIT_2eb8); module init loop, posts 0x68 to task 6
+27c6348e	stt_event_dispatch	V called by sys_task_main for every non-AF event; 'cyrus STT' state dispatcher (events 6/7/0xE/0x11/0x13/0x16/0x17/0x18/0x20, round 2)
+27c63874	sys_task_main	V task 1 entry (table 0x27C7FBB8 slot 1): host_if_init, sensor init, then message loop: AF msgs 0x1A/0x1B/0x1C/0x3D/0x3E/0x58/0x59, cat-D msgs 0x6E/0x70-0x72, all other events -> stt_event_dispatch 0x27C6348E
+27c68ddc	stt_full_start	V string 'cyrus STT full_Start' (Ghidra label s_cyrus_STT_full_Start_8ddc); streaming start: buffers, geometry, PCH/MIPI RX setup, sensor stream on
+27c6b40a	jpeg_stream_sm	V MJPEG per-frame state machine (state 0x27CC4246): waits for pass-done event (0x2F, or 0x43/0x47/0x48 by path) -> jpeg_config(src YCC buffer,1); on 0x4B (encode done) -> FUN_27c5c8c4, next state; called from full_start_event_handler
+27c6bb86	proc_pass_kick	V per-frame processing set-up and start (called by proc_pass_sm on RAW-done events 0x28/0x29): buffer toggles, IQ apply, LSC, stats config, out_path_config, pass_start; posts 0x22 to task 2
+27c6c0ea	proc_pass2_kick	V second processing pass (mode 0x11), posts 0x22 to task 3
+27c6c566	proc_pass_sm	V processing-pass state machine (states 1/2/6/8/10; events 0x1F,0x28,0x29,0x31,0x32,0x48)
+27c6c61a	ev23_timer_cb	V software-timer callback: isr_send_msg(1,0x23) (armed for 1000 us on event 0x26)
+27c6c626	frame_event_handler	V per-frame RAW buffer rotation (event 0x22 swap, 0x23/0x28/0x29/0x2C pointer moves, 0x1F stop), raw_wdma_ctrl phases 3-6/0xF/0x10
+27c6c8c6	exposure_delay_line	V on 0x24 (VD) shifts exposure records +0x1CC0->+0x1CE0->+0x1D00, on 0x28/0x29 ->+0x1D20; applies pending AE result (0x56) -> sensor_write_exposure
+27c6cb84	aeawb_trigger_capture	V capture twin (msg 100 / 0x67)
+27c6cbee	aeawb_trigger_monitor	V on stats event 0x3B: if AE idle copy stats words 0x60013400-0C + input, post task5 msg 99; if AWB idle post task6 msg 0x66
+27c6cc7e	full_start_event_handler	V per-event handler of the streaming state (0x3B/0x3C stats, 0x56/0x57 AE done, 0x5A/0x5B AWB done, 0x35/0x37 frame count + catregs_update_from_iq) then FUN_27c6c626/c566/... chain
+27c6dbec	ttywrch_stub	V empty (_ttywrch)
+27c6dbee	sys_exit_hang	V _sys_exit: infinite loop
+27c6dbf0	user_libspace	V __user_libspace -> 0x27CDC1F0
+27c6dbf6	main	V mpu_cache_init then os_start
+27c6dc02	os_start	V calls rtos_start
+27c6edfc	aewb_stats_geometry	V computes block grid/origin and the three result-plane addresses (base, +nH*nV*4, +nH*nV*20) for aewb_stats_config
+27c6f246	stat_raw_window_geometry	I window geometry for stat_raw_capture_config from the sensor-mode record (0x27CA35B4 table)
+27c6fe40	dma_engines_reset	V boot reset of engines 0x60066000-0x60079000 (+2 bit 14 start, wait +0x18 bit 15); called from isp_reset_entry
+27c703c0	rtos_task_init_context	V builds initial 16-word frame on task stack (entry, CPSR 0x5F/0x7F)
+27c7042c	rtos_task_first_switch	V loads task frame and jumps to its entry (start of first task)
+27c705e0	ae_preflash_wait	I preflash branch helper (called while fewer than 2 flash frames metered)
+27c70682	ae_preflash_exposure	I flash path (msg 99 with preflash state): Ev from pre/main flash brightness ratio, table 0x27CA90A0 of doubles
+27c7094a	ae_weight_set	V writes 4-bit metering weight into 0x27CCC860 grid
+27c70972	ae_weight_get	V reads 4-bit weight from a 16x32 nibble table
+27c7099c	ae_metering	V weighted block mean of AE stats (4-bit weights 16x32, pattern table 0x27C81CFA+idx*0x100, window/spot from 03.01), /full scale -> 16.16 clip 1.0 = 03.22-25 (XU 26); then / 2^((EV-128)/63.75)
+27c70cc6	ae_progline_last_col	V returns column n of the last non-zero row of a program line
+27c70ce4	ae_progline_col	V returns row-0 column n of a program line (row = {Ev,Tv,slope})
+27c70cea	clamp_i32	V *p = min(max(*p,lo),hi)
+27c70cfe	ae_program_line_exposure	V Ev - EVcomp*0x404 -> program-line table (12 rows {Ev,Tv,slope}) -> Tv, Sv=Ev-Tv; manual branch uses 03.14 shutter (/20000 s) and 03.9A gain; calls sensor_set_tv/sensor_set_sv
+27c70ff2	ae_fill_scene_info	I fills 0x27CCC850 (Ev, prog-line min, 03.30, flicker bytes) for FUN_27c235d8/27c23bxx (scene/lux info, preview only)
+27c710b2	ae_filter_update	V loads program-line Ev range into filter, ae_filter_set_target(03.02), ae_filter_set_speed(03.03), ae_filter_step; result Ev 16.16 -> DAT_27cc43c8; skipped when 03.00 lock set
+27c71264	ae_stats_average_prev	V averages AE stats grid with the previous buffer ((a+b)>>1), used when 0x27CCC6AA mode 3
+27c712ae	ae_task	V RTOS task 5 entry (task table 0x27C7FBB8+5*8, 4 KB stack): waits msg 99 (monitor) / 100 (capture) -> metering, filter, program line, posts 0x56/0x57 to task 1; preflash branch "WD=Flash%d"/"WD=After%d"
+27c71696	ae_set_input	V memcpy 0x88 B -> 0x27CCC5A0 and 0x28 B -> 0x27CCC6B0 before posting msg 99/100
+27c716b2	ae_get_results	V copies AE outputs (0x27CCC6D8 0x20 B exposure set, 0x27CC43E8, 0x27CC43D4, 0x27CCC718 0x28 B) into IQ struct on msg 0x56/0x57
+27c716e8	ae_set_exposure_hint	I copies 0x20 B into 0x27CCD4B0 (preflash)
+27c716f6	ae_is_busy	V returns DAT_27cc4392 (set while ae_task runs); triggers are dropped while busy
+27c718b0	ae_get_current_level	V returns DAT_27cc43c4 = metered level (16.16), written to 03.22 by catregs_update_from_iq
+27c7292e	af_step0	I AF evaluation step of task 2
+27c734fa	af_task0	I RTOS task 2: contrast-AF state machine for module 0 (msgs 0x22 frame count, 0x69 start, 0x6A step), posts 0x58; lens via vcm_write_dac
+27c73cba	af0_set_input	V memcpy 0x88 B -> 0x27CCDAB8
+27c74a2e	af_step1	I AF evaluation step of task 3
+27c755cc	af_task1	I RTOS task 3: same for module 1, posts 0x59
+27c76000	ring4_push	I pushes 4 bytes through 27c75fa8 into ring 0x27CC4570
+27c76152	lut_gain_q12	I x * table16[x] >> 12, clamp 255
+27c76854	__aeabi_smull	V signed 32x32 -> 64
+27c76860	__aeabi_umull	V unsigned 32x32 -> 64
+27c76884	fpclassify	V double classification (0 zero,1 normal,2 inf,4 subnormal,5)
+27c768b4	fpclassifyf	V float classification
+27c768e0	poly_eval_d	V Horner polynomial evaluation (double coefficients)
+27c769d0	math_underflow	V returns scalbn(2^-1022...) (raise underflow)
+27c769ec	math_zero_const	V returns constant pair (helper of sinf/cosf tiny path)
+27c769f8	rredf_payne_hanek	V float range reduction with 2/pi bit table 0x27C81C34 (a2f9836e)
+27c76b7c	isdigit	V c - '0' < 10
+27c76b8c	atan	V double atan (returns +-pi/2 0x3FF921FB for large x)
+27c76eb8	atan2	V double atan2 (y==1.0 -> atan, +-pi 0x400921FB)
+27c770c0	ceil	V double ceil (positive increment)
+27c771ec	cosf	V float cos (tiny x returns 1.0f; 2/pi 0x3F22F983)
+27c773dc	floor	V double floor
+27c7750c	log	I natural log: 8.686*(f(a)-f(b)) = dB in ae_filter_step (8.686 = 20/ln 10), 46.05 = 20*ln 10
+27c77a40	log10	I double log; 20*f(x) used as dB and f(10)/f(2)=log2(10) conversions (AE)
+27c77bac	pow	V pow(2.0, x) EV comp in ae_metering, pow(10.0, dB/20) digital gain in imx462_sv_to_gain
+27c78a5c	powf	V float pow (0x3F800000 init)
+27c79304	sinf	V float sin (tiny x returns x)
+27c79508	sqrt	V dsqrt + EDOM on negative
+27c7956c	sqrtf	V fsqrt + EDOM on negative
+27c795b0	locale_ctype_c	V returns "C" ctype table 0x27CC0C40
+27c795f8	locale_numeric_c	V returns "C" numeric table 0x27CC0C5C
+27c79640	__aeabi_d2f	I double -> float (sub #0x38000000 exponent rebias)
+27c796a8	__aeabi_dadd	V teq signs, falls into dsub path 0x27c7a2ec on sign mismatch
+27c79828	__aeabi_ddiv	I double divide (2-double args, exponent mask 0x7ff, eor signs); usage x/100.0, x/log(2)
+27c79af8	__aeabi_cdcmpeq	I double compare-equal variant
+27c79b8c	__aeabi_d2iz	V double -> s32 truncate (eor/sub with asr #31 sign)
+27c79bfc	__aeabi_d2uiz	V double -> u32 truncate (exp-0x400, rsbs #0x1e)
+27c79c6c	__aeabi_i2d	V same as ui2d with sign (ands #0x80000000, rsbmi)
+27c79ca0	__aeabi_ui2d	V clz/normalise u32 -> IEEE double (exp bias 0x400+0x1d), no sign handling
+27c79ccc	__aeabi_ul2d	V u64 -> double
+27c79d20	ll2d_round_helper	I rounding tail of 64-bit -> double
+27c79d64	__aeabi_cdcmple	I double compare (cmp r0,r2), flags
+27c79df8	__aeabi_dmul	I double multiply (exponent and, add); usage x*20.0, x*0.0032
+27c79f70	__fp_dnan_handler	I inline-argument NaN/exception handler (ldr r6,[lr],#4), called on invalid d2i
+27c7a038	__aeabi_cdrcmple	I double compare, reversed operands (cmp r2,r0), result in flags
+27c7a0c4	__aeabi_drsub	V flips sign of first operand then dadd/dsub body
+27c7a0dc	dsqrt	V double square root (table 0x27C7A218)
+27c7a2dc	__aeabi_dsub	V mirror of dadd (sign flip of r2, shares body)
+27c7a4dc	__aeabi_f2d	V float -> double (add #0x38000000, lsl #29 mantissa)
+27c7a53c	__aeabi_fadd	V float add (teq signs -> fsub body 0x27c7ae08)
+27c7a5f4	fadd_nan_tail	V tail-call to fpl_fcheck_nan
+27c7a628	__aeabi_fdiv	I float divide (twin of fmul, usage (a-b)/5.0f, x/100.0f)
+27c7a716	fp_trap_handler	I FP exception trap (bkpt 0xC0 path)
+27c7a778	fdiv_nan_tail	V tail-call to fpl_fcheck_nan
+27c7a7b8	__aeabi_cfcmp_a	I float compare to flags; byte-identical to 0x27C7A988 except the call site (cfcmpeq or cfcmple; forks disagreed, code cannot tell them apart)
+27c7a83c	__aeabi_f2iz	V float -> s32 (rsbs #0x9e, rsbmi)
+27c7a880	f2i_round	V float -> int round-to-nearest-even
+27c7a8dc	__aeabi_f2uiz	V float -> u32
+27c7a930	__aeabi_i2f	V signed variant of ui2f
+27c7a960	__aeabi_ui2f	V clz, rsb #0x9d (float exponent), u32 -> float
+27c7a988	__aeabi_cfcmp_b	I float compare to flags; twin of 0x27C7A7B8
+27c7aa0c	__aeabi_fmul	V float multiply (add r2,r2,r3 = exponent add)
+27c7aacc	fmul_nan_tail	V tail-call to fpl_fcheck_nan
+27c7ab0c	__fp_fnan_handler	I float twin of __fp_dnan_handler
+27c7abac	fp_status_clear	V *rt_fp_status_addr() = 0
+27c7abd0	__aeabi_cfrcmple	I float compare reversed (cmp r1,r0)
+27c7ac4c	rintf	I float round to integral (0x3F800000 path)
+27c7acb0	__aeabi_frsub	V eor sign r0 then fadd/fsub
+27c7acc4	fsqrt	V float sqrt (rsqrt table 0x27C7AD3C)
+27c7adf0	fsub_nan_tail	V tail-call to fpl_fcheck_nan
+27c7adfc	__aeabi_fsub	V float subtract
+27c7aee8	frsub_nan_tail	V tail-call to fpl_fcheck_nan
+27c7aefc	return_zero_7aefc	V returns 0
+27c7af04	__aeabi_d2lz	I double -> int64
+27c7affc	ldexp	V adds r2<<20 to double exponent (scalbn); used as x*2^16 / x*2^-16 for 16.16 conversion
+27c7b068	ldexpf	V adds r1<<23 to float exponent
+27d0007c	core2_scatterload	I PC-relative region copy/zero at start of the 0x27D00000 image (second-core program, see notes)
+27d0010c	core2_fp_init	I clears FP status then returns
+27d00114	core2_nop	V empty
+27d00118	core2_rt_entry	I second image __rt_entry (stack/heap, lib init)
+27d0015c	core2_wfi	V WFI (same code as cpu_wait_for_interrupt)
+27d00170	core2_get_const	V returns literal
+27d00176	core2_hw_init	V core2_mpu_cache_init + core2_irq_init
+27d001c6	core2_hw_kick	V same as hw_kick_60068 (0x...801C bit15) for unit n
+27d0024e	core2_irq_init	V GIC init + handlers for IRQ 0x2F and 0x75 (own handler table)
+27d00310	core2_gic_cpu_if_init	V same sequence as gic_cpu_if_init
+27d00332	core2_gic_dist_init	V same sequence as gic_dist_init
+27d00390	core2_gic_init	V dist + cpu if init
+27d0039e	core2_gic_enable_irq	V same as gic_enable_irq
+27d003c4	core2_gic_set_target	V same as gic_set_target
+27d003ee	core2_irq_set_handler	V (irq<0xA0, fn) into its own table
+27d004d0	core2_copy_mode	V memcpy (mode 2) or word copy loop
+27d005b4	core2_heap_free_wrap	I calls 27d055bc, returns 0
+27d05586	core2_pool_clear_slots	I zeroes slot pointer table
+27d055bc	core2_pool_reset	I clears a pool descriptor
+27d063e4	core2_memcpy	V identical to memcpy 0x27C1FC58
+27d064b8	core2_memmove	V identical to memmove 0x27C1FD2C
+27d0658c	core2_memclr	V identical to memclr 0x27C1FE74
+27d065cc	core2_memcpy_w	V identical to memcpy_w 0x27C1FE00
+27d06630	core2_memmove_w	V word memmove (32-byte blocks)
+27d066b0	core2_memclr_w	V identical to memclr_w 0x27C1FEB4
+27d06704	core2_idivmod	V signed 32-bit divide (same algorithm as 0x27C1FF48)
+27d0688c	core2_errno_get	V *errno_addr
+27d06896	core2_set_errno	V identical to set_errno
+27d068a4	core2_errno_addr	V literal address
+27d068b4	core2_libspace	V literal address
+27d068c0	core2_stackheap_init	V same code as rt_stackheap_init 0x27C20B1C
+27d0692c	core2_fp_status_addr	V literal address
+27d0693c	core2_uidivmod	V unsigned 32-bit divide
+27d06960	core2_mpu_cache_init	V ARM946 MPU (region 3 = 0x20000000 DRAM) + caches; differs from mpu_cache_init 0x27C23CA0
+27d06a64	core2_cache_mpu_disable	V invalidate I/D, clear C/I/M bits
+27d06b60	core2_raise_signal	I signal dispatch (handler table, default abort)
+27d06bb8	core2_check_alloc	I raise signal 3 on NULL
+27d06c34	core2_rw_stderr_write	I RogueWave __rwstderr error output
+27d08f64	core2_fabs_bits	V x & 0x7FFFFFFF
+27d08f78	core2___ARM_common_switch8	V identical to __ARM_common_switch8
+27d09274	core2_get_field4	V identical to 0x27C1F104
+27d099e8	core2___aeabi_d2f	V double -> float
+27d09a94	core2___aeabi_dadd	V double add
+27d09f2c	core2_ddiv_core	I reciprocal-table double divide core (table 0x27D0A0A0)
+27d0a1b0	core2_dcmp_a	I double compare
+27d0a238	core2___aeabi_d2iz	I double -> int
+27d0a2e0	core2___aeabi_i2d	V int -> double
+27d0a30c	core2___aeabi_ui2d	V unsigned -> double
+27d0a314	core2_dcmp_b	I double compare
+27d0a6e4	core2___aeabi_dsub	V double subtract
+27d0aa64	core2___aeabi_f2d	V float -> double
+27d0aac4	core2___aeabi_fadd	V float add
+27d0acfa	core2_fp_trap	I FP exception trap (same shape as 0x27C7A716)
+27d0ae3c	core2___aeabi_i2f	V int -> float
+27d0ae70	core2___aeabi_ui2f	V unsigned -> float
+27d0ae78	core2_fcmp_a	I float compare
+27d0b048	core2_fp_status_clear	V identical to fp_status_clear
+27d0b05c	core2_fcmp_rev	I reversed float compare
+27d0b0e0	core2___aeabi_frsub	V float reverse subtract
+27d0b1bc	core2___aeabi_fsub	V float subtract
+27d0b400	core2_scalbnf	V float * 2^n
+27d0c0b4	core2_irq_dispatch	V reads GIC IAR (+0xC & 0x3FF), calls own handler table (second image IRQ vector)
+27c0e970	rtos_wait_message	RENAME (round 2: rtos_post_event_sync). V own-task mailbox receive: state 1 (wait) if empty, schedule, dequeue msg into *param_2; every task loop starts with it
+27c555f0	mipi_rx_set_datatype	RENAME (round 2: mipi_out_set_datatype_mode). V programs sensor-side CSI-2 receivers 0x60002C00/0x60002D00, string IO_PRO.MIPI0.MPIIOMD0.bit.DTMD0
+27c556f2	sen_input_path_select	RENAME (round 2: out_path_enable_a). V writes 0x6000000C/0x60000018 input-frame IRQ sources and PCH2 0x6000320A
+27c55a00	raw_wdma_ctrl	RENAME (round 2: pipe_ctrl_phase). V phases: 1 setup PCH0/1/2/6 + crop 0x60001400/1500 + Bayer histogram, 2 histogram window, 3 stop, 4 re-arm PCH0/1, 5 enable, 6 PCH2, 0xF/0x10 PCH6

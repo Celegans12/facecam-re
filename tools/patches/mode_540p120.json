@@ -1,0 +1,20 @@
+{
+ "name": "mode_540p120",
+ "description": "UYVY 960x540: offer 120 + 60 fps instead of 60 + 30 (in-place, 2-rate template). COMMIT fps search then picks existing table entry 0x40032720 (ISP 0x69/fmt 3, probe id 3).",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4003123f",
+   "old": "00 e0 d4 0e 00 c0 a9 1d",
+   "new": "00 c0 a9 1d 00 80 53 3b",
+   "note": "dwMinBitRate 248,832,000 -> 497,664,000; dwMaxBitRate 497,664,000 -> 995,328,000"
+  },
+  {
+   "addr": "0x40031250",
+   "old": "0a 8b 02 00 15 16 05 00",
+   "new": "85 45 01 00 0a 8b 02 00",
+   "note": "intervals [166666, 333333] -> [83333, 166666]; default stays 166666 (60 fps)"
+  }
+ ]
+}

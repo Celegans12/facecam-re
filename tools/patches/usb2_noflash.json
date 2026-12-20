@@ -1,0 +1,22 @@
+{
+ "name": "usb2_noflash",
+ "description": "Never erase/write flash 0x3D0000 on USB 2 (HS stays in stub mode, no cold-reset retry) nor on USB 3.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x40006b54",
+   "old": "0b 00 00 1a",
+   "new": "0b 00 00 ea",
+   "note": "HS path: bne 0x40006b88 -> b 0x40006b88 (skip erase+write 0x3D0000 + DeviceReset)",
+   "arm": true
+  },
+  {
+   "addr": "0x40006af8",
+   "old": "22 00 00 0a",
+   "new": "22 00 00 ea",
+   "note": "SS path: beq 0x40006b88 -> b (skip erase of block 0x3D when flag != 0xFF)",
+   "arm": true
+  }
+ ]
+}

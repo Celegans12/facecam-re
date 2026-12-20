@@ -1,0 +1,15 @@
+{
+ "name": "xu21_getfix",
+ "description": "Fix XU 21 GET_CUR returning the PU saturation value instead of AE speed (1 instruction).",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4000cd24",
+   "old": "58 31 9f e5",
+   "new": "50 31 9f e5",
+   "note": "XU 21 (AE speed) GET_CUR: ldr r3,=0x40032114 (PU saturation table) -> ldr r3,[pc,#0x150] = literal 0x4000ce7c = 0x40032374 (AE speed table)",
+   "arm": true
+  }
+ ]
+}

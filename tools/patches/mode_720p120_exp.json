@@ -1,0 +1,63 @@
+{
+ "name": "mode_720p120_exp",
+ "description": "EXPERIMENTAL UYVY 1280x720 at 120 + 60 fps: frame index 4 -> 5 so the fps search reaches entry 0x40032768; fix that entry to 1280 wide (24-bit GPIF, 2560 B/line not a multiple of 3: untested).",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x40030514",
+   "old": "04",
+   "new": "05",
+   "note": "2-rate 720p template bFrameIndex 4 -> 5"
+  },
+  {
+   "addr": "0x4003051a",
+   "old": "00 00 5e 1a 00 00 bc 34",
+   "new": "00 00 bc 34 00 00 78 69",
+   "note": "bit rates 60/120 fps"
+  },
+  {
+   "addr": "0x4003052b",
+   "old": "0a 8b 02 00 15 16 05 00",
+   "new": "85 45 01 00 0a 8b 02 00",
+   "note": "intervals [83333, 166666]"
+  },
+  {
+   "addr": "0x40030c90",
+   "old": "04",
+   "new": "05",
+   "note": "1-rate 720p template bFrameIndex 4 -> 5"
+  },
+  {
+   "addr": "0x40032774",
+   "old": "04 05",
+   "new": "00 05",
+   "note": "mode entry 720p120 width 1284 -> 1280"
+  },
+  {
+   "addr": "0x4003277c",
+   "old": "80 36 1c 00",
+   "new": "00 20 1c 00",
+   "note": "mode entry frame bytes 1848960 -> 1843200"
+  },
+  {
+   "addr": "0x40030698",
+   "old": "80 36 1c 00",
+   "new": "00 20 1c 00",
+   "note": "bulk probe id 6 dwMaxVideoFrameSize -> 1843200"
+  },
+  {
+   "addr": "0x40030d89",
+   "old": "80 36 1c 00",
+   "new": "00 20 1c 00",
+   "note": "iso probe id 6 dwMaxVideoFrameSize -> 1843200"
+  },
+  {
+   "addr": "0x40003200",
+   "old": "04 00 54 e3",
+   "new": "05 00 54 e3",
+   "note": "Cx3_GetCurrentModeIndex: cmp r4,#4 -> #5 (720p frame index for AE-priority/codec slots)",
+   "arm": true
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "name": "uvc_hdr_nopts",
+ "description": "UVC payload header: clear PTS/SCR flags (values were always 0); header stays 12 bytes.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4003046d",
+   "old": "8c",
+   "new": "80",
+   "note": "glUvcHeader byte 1 0x8C -> 0x80 (EOH only; FID/EOF/STI are toggled with eor/orr)"
+  }
+ ]
+}

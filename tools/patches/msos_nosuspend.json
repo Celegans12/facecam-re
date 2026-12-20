@@ -1,0 +1,14 @@
+{
+ "name": "msos_nosuspend",
+ "description": "MS OS ext. property SelectiveSuspendEnabled DWORD 1 -> 0 (Windows caches it per VID/PID/bcdDevice: combine with a bcdDevice change).",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x40014ea8",
+   "old": "01",
+   "new": "00",
+   "note": "ext property data 01 00 00 00 -> 00 00 00 00"
+  }
+ ]
+}

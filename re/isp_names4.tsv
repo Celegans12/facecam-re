@@ -1,0 +1,273 @@
+address	name	evidence
+27c00150	printf_format_conv	V ARM dispatcher on the conversion character (n,p,f,e,g,d,i,u,o,x; hex digit strings "0123456789ABCDEF@0X"); called from the printf core at 0x27C1FA7A
+27c00424	gamma_seg_index_build	V builds 256-entry segment index map 0x27CC4588 from the 128-B tail (+0x400) of the selected gamma set; called by gamma_lut_load
+27c01328	iq_static_init	V iq_regs_60020500(IQ container 0x27C30000 + word[+0x20] = 0x27C300A2) + gamma_lut_load(container + word[+0x28] + S[0x2324]*0x500); called after iq_tables_load at 0x27C63154
+27c029a2	iq_6002d000_apply	V 0x6002D008-0x6002D018 from IQ sub-table +0x80, gain-blended; I role
+27c02aa8	yc900_apply	V 0x60020900-0x6002090E (mode bits + 4 blended gains + 3 bytes, IQ sub-table 9); I chroma processing
+27c02bc4	yc812_apply	V two 6-bit fields -> 0x60020812 (IQ sub-table 8); I YCbCr offsets/clip
+27c02c52	ycc04_apply	V 0x60020C04-0x60020C1A enable, 4 bytes, 4 x 9-bit, 3 bytes (IQ sub-table +0x7C); I role (chroma NR / false-colour)
+27c02d70	ycb00_apply	V 0x60020B00 enable bit + byte + five 5/6-bit fields (IQ sub-table +0x78); I role
+27c02e3c	interp_round_step	V rounded signed interpolation step (a,b,c,d,w) -> (w*(b-a)*2 +/- (d-c)) / (2(d-c)); helper of the gain-interpolated IQ writers
+27c02e64	ycab0_apply	V 0x60020AB0-0x60020AD2 (two 4-register sets, 13-bit fields); I role (edge/NR detail)
+27c032f4	iq_scale_clamp	V (double) value * factor, clamped to max (used by edge appliers)
+27c03332	edge_coring_params_apply	V 0x60020A26-0A34, 0x60020A66-0A74, 0x60020A80-0A82 (two edge channels); I coring/limit thresholds
+27c033a0	iq_regs_60020a26	V writes 0x60020A26-0x60020A68, gain-interpolated
+27c03d4c	edge_sharpness_gain_apply	V 0x60020A0E / 0x60020A4E (6-bit) = IQ value x {0, 0.5, 1, 2, 4} for S[0x2323] (02.22 sharpness) = 0/1/(2,other)/3/4
+27c03e30	edge_lut_60022400_load	V 2 x 256 IQ bytes -> 0x60022400 / 0x60022A00, sets bit 13 of 0x60020A00/0x60020A40; I edge-vs-level gain curves
+27c03fbe	edge_gain_params_apply	V 0x60020A10-0A24 / 0x60020A50-0A64 (two identical edge channels, gain-blended); I edge gain/clip per channel
+27c04870	edge_kernel_centre_calc	V returns -(4(a+b+c)+8d+4e): centre tap making the kernel sum zero
+27c04886	edge_hpf_kernel_apply	V two 5-tap kernels 0x60020A04-0A0C / 0x60020A44-0A4C, centre 0x60020A02/0A42 = edge_kernel_centre_calc (zero-DC high-pass) when 0x60020A00[7:4] != 0
+27c04a0c	yc302_apply	V 0x60020302-0x60020306 (4-bit + 8-bit pairs, 9-bit+3-bit) from IQ sub-table 2; I role
+27c04b22	ycc_chroma_saturation_scale	V rows 2-3 (Cb,Cr) of the matrix x S[0x2322]/32 (02.21 saturation, 0x20 = 1.0), clamp +-255
+27c04b74	yc_rgb2ycc_matrix_apply	V 3x3 9-bit matrix -> 0x60020800-0x60020810; IQ values 77,150,29/-43,-85,128/128,-107,-21 = BT.601 RGB->YCbCr x256; chroma rows scaled by saturation
+27c04d84	yc300_apply	V three 4-bit fields -> 0x60020300 (IQ sub-table 1, values 7/6/4/2); I role
+27c04e30	yc100_offsets_apply	V 4 x signed 10-bit -> 0x60020100-0x60020106, gain-interpolated IQ sub-table 0 (bank +0x34/+0x98); I pre-matrix offsets (IQ values 0)
+27c04fac	spr_param_interp	I interpolation helper used only by iq_apply_spr_a/b (idivmod)
+27c050f4	iq_apply_spr_a	V writes SPR block 0x60080008-0x6008005A from the IQ bank with the gain interpolation state 0x27CC0D60-62 (constants 0x27C7B104); called from STT states 0x27C65130.. and proc_pass2
+27c055b4	iq_apply_spr_b	V same SPR register set with constants 0x27C7B120; no direct callers
+27c05a70	iq_gamma_aux_ptr	V returns IQ common chunk + rd32(+0x28) + sel*0x500 + 0x400 (128-entry aux table after the 512-point gamma)
+27c05a96	gamma_inverse_index_ptr	V returns 0x27CC4588
+27c05a9c	ytone_lut1024_load	V 1024 x u16 -> 0x60023000, 0x60020700 |= 0xA000, 0x60020708 = 0x2000 (alternative long tone LUT)
+27c05d36	dbgdump_regs_60000000	V copies 128 KB of registers 0x60000000 into the dump area 0x27817700+8 (called from pipe_error_handler)
+27c05d5e	pipe_regs_dump	V copies 0x60020000 (0x6000 B) and 0x6002C000 (0x4000 B) into the debug dump area (0x27817700+0x20008/0x26008)
+27c05d92	dbgdump_regs_spr	V copies 0x60090000 and 0x60080000 (0x200 each) into the dump area
+27c05dd4	dbgdump_prepare	I dump-area header set-up (0x27CC0D68.. fields) before the register copies; called from pipe_error_handler and 0x27C6B3EA
+27c05eb4	dbgdump_clear_a	V clears dump +0x50038 (16 KB) and +0x54038 (0xBFD0)
+27c05fa0	dbgdump_clear_b	V clears dump +0x60038 (16 KB) and +0x64038 (0xBFD0)
+27c05fd0	bitmask_to_index	V 8/0x10/0x20/0x40/0x80 -> 3..7, else 0 (callers in LDC set-up 0x27C0656C)
+27c06c72	icm20948_setup_compass_akm	V reads AKM WIA, expects 'H' (0x48 = AKM company ID), sets sensitivity tables 0x27C7F898/0x27C7F89E
+27c08616	icm20948_set_chip_power_state	V state 1 = awake (PWR_MGMT_1 bit 6 SLEEP), 2 = LP_EN (bit 5), written via reg 6
+27c0881e	icm20948_initialize_lower_driver	I reads WHO_AM_I-area regs, sets user control, loads the DMP (icm20948_firmware_load), writes DMP regs 0x10/0x12/0x26 and 0x75
+27c089fc	icm20948_init_compass	I init sequence calling icm20948_setup_compass_akm and 0x27C06F98
+27c09cf0	inv_int16_to_be8	V u16 -> 2 big-endian bytes
+27c09cfc	inv_int32_to_be8	V u32 -> 4 big-endian bytes
+27c09d34	icm20948_firmware_load	V loads the DMP image at DMP address 0x90 (InvenSense DMP_LOAD_START) via icm20948_firmware_load_verify
+27c09d4a	icm20948_dmp_set_data_out_ctl1	I DMP address 0x40 (DATA_OUT_CTL1 in the InvenSense dmp3 map)
+27c09d5e	icm20948_dmp_set_data_out_ctl2	I DMP address 0x42 (DATA_OUT_CTL2)
+27c09d74	icm20948_dmp_reset_control_regs	I zeroes DMP 0x40, 0x42, 0x4C
+27c09dc4	icm20948_dmp_set_data_intr_ctl	I DMP address 0x4C (DATA_INTR_CTL)
+27c09de8	icm20948_dmp_set_fifo_watermark	I DMP address 0x1FE (FIFO_WATERMARK); called with 800
+27c09e0e	icm20948_dmp_set_data_rdy_status	I DMP address 0x8A (DATA_RDY_STATUS)
+27c09e32	icm20948_dmp_set_motion_event_ctl	I DMP address 0x4E (MOTION_EVENT_CTL)
+27c09e46	icm20948_dmp_set_sensor_odr	I writes a per-sensor ODR word at a computed DMP address
+27c09ef8	icm20948_dmp_set_accel_bias	I DMP 0x6E4/0x6E8/0x6EC (ACCEL_BIAS_X/Y/Z)
+27c09f4a	icm20948_dmp_set_gyro_bias	I DMP 0x8B4/0x8B8/0x8BC (GYRO_BIAS_X/Y/Z)
+27c09f9c	icm20948_dmp_set_compass_bias	I DMP 0x7E4/0x7E8/0x7EC (CPASS_BIAS_X/Y/Z)
+27c09ff0	icm20948_dmp_get_accel_bias	I reads DMP 0x6E4..
+27c0a046	icm20948_dmp_get_gyro_bias	I reads DMP 0x8B4..
+27c0a09c	icm20948_dmp_get_compass_bias	I reads DMP 0x7E4..
+27c0a0f4	icm20948_dmp_set_gyro_sf	I DMP 0x130 (GYRO_SF)
+27c0a110	icm20948_dmp_set_accel_only_gain	I DMP 0x10C (ACCEL_ONLY_GAIN)
+27c0a134	icm20948_dmp_set_accel_cal_params	I DMP 0x5B0/0x5C0/0x5E4 (ACCEL_ALPHA_VAR, ACCEL_A_VAR, ACCEL_CAL_RATE)
+27c0a19a	icm20948_dmp_set_compass_time_buffer	I DMP 0x70E/0x708
+27c0a1d8	icm20948_dmp_set_compass_matrix	I DMP 0x170.. (CPASS_MTX_00..)
+27c0a35a	icm20948_dmp_set_gyro_fullscale	I DMP 0x48C (GYRO_FULLSCALE)
+27c0a3bc	icm20948_dmp_set_accel_scale	I DMP 0x1E0 (ACC_SCALE)
+27c0a412	icm20948_dmp_set_accel_scale2	I DMP 0x4F4 (ACC_SCALE2)
+27c0a546	icm20948_dmp_set_b2s_matrix	I DMP 0xD00.. (B2S_MTX body-to-sensor mounting matrix)
+27c0a9a0	icm20948_firmware_load_verify	V writes the image in 16-B chunks (icm20948_write_mems), reads back and memcmp's
+27c0affc	icm20948_fifo_read	I reads/parses DMP FIFO packets into 0x27CC6C00..
+27c0b3aa	icm20948_selftest_restore	I restores registers after self-test (calls setup_compass)
+27c0b4de	icm20948_selftest_check	I compares the self-test response with the OTP code table 0x27C7F9AA
+27c0b54a	icm20948_selftest_save	I saves register state before self-test
+27c0b704	icm20948_selftest_measure	I averaged sensor read for self-test (retries)
+27c0b79c	icm20948_run_selftest	V returns compass<<2 | accel<<1 | gyro pass bits; uses the self-test table 0x27C7F9AA
+27c0bcb6	icm20948_set_mounting_matrix	I float -> q30 matrix, rotation helper 0x27C095CA, writes the B2S matrix
+27c0be42	icm20948_load_dmp_wrap	V thin wrapper of icm20948_firmware_load_verify
+27c0c13a	icm20948_poll_sensor	I FIFO/DMP packet decoder (calls icm20948_fifo_read 0x27C0AFFC, float scaling, quaternion/compass handling)
+27c0ca40	icm20948_serif_read	V calls the read callback of the serial-interface struct (max size check, -5/-3 errors)
+27c0ca66	icm20948_serif_write	V calls the write callback of the serial-interface struct
+27c0caa8	icm20948_reset_bank_cache	V +0x4DB = 0x7E, +0x4DC = 0xFF
+27c0cab8	icm20948_reg_skips_lp	I register list 5,6,7,0xF,0x10,0x18,0x19,0x70-0x72,0x76,0x7E,0x7F for which no LP_EN toggle is done
+27c0cb08	icm20948_set_bank	V REG_BANK_SEL 0x7F = bank<<4, cached at +0x4DB
+27c0cb4e	icm20948_write_mems_reg	V burst register write: bank = reg>>7 via REG_BANK_SEL 0x7F, 16-byte chunks, wake/LP wrap
+27c0cbe8	icm20948_write_single_mems_reg	V single register write with bank select and wake/LP wrap
+27c0cc5a	icm20948_read_mems_reg	V register read with bank select, 16-byte chunks
+27c0cd3c	icm20948_read_mems	V DMP memory read through 0x7E/0x7C/0x7D
+27c0ce5c	icm20948_write_mems	V DMP memory write: MEM_BANK_SEL 0x7E, MEM_START_ADDR 0x7C, MEM_R_W 0x7D, 16-byte chunks (InvenSense ICM-20948 register map)
+27c0cf28	icm20948_write_reg_raw	V one-byte register write after bank select (used with reg 6 = PWR_MGMT_1)
+27c0f576	ipc_core2_done_isr	I rename of tick_timer_isr: IRQ 0x31 acks IPC channel 1 (0xFFF70194 low16=8), the channel core2_ipc_reply 0x27D00182 programs; posts ev 0x55 to task 1, whose handlers only clear the core2-busy word S+0x231C; no timer period is ever programmed
+27c0f5a0	ipc_init_core2_release	I rename of tick_timer_init: clears 8 IPC channels 0xFFF70100+n*0x80, IRQ 0x31 handler, 0xFFF62004 low6=1, clears 0x90000120 bit 24 (set to 0x01000000 earlier in boot): likely releases the second core; called from host_if_init
+27c0f5ec	core2_ipc_send	V not a Ghidra function, no callers or pointers: copies a 9-word job (0x24 B) to 0x27CDBBB0, kicks sync channel 0, programs IPC channel 0 0xFFF70100 and copies the words to 0xFFF70140-0xFFF70160 (read by core2_ipc_rx_isr)
+27c0f678	ipc_ch_status_bit1	I not a Ghidra function, no callers: returns bit 1 of 0xFFF61010
+27c211c8	awb_tuning_load	V selects AWB tuning set n from pointer array 0x27CC20C8 (3 sets 0x27C8B004/0x27C92DC4/0x27C9AB4C) and feeds its tables to the AWB setters
+27c2272e	lsc_grid_tables_load	V copies 19x25 Bayer-quad shading grids (table stride 0xED8, rows of 100 B) from module+0x3C (0x27CB7758) into 0x27CD8EA0[], with mirror/flip
+27c4d1fc	sensor_select_set	V stores selected module ids, mask (a^b^4 for 3 modules) and count at 0x27CC2974-77
+27c4d260	sensor_type_from_mode	V (flags, n) -> 4 / 2 / 0
+27c4d296	sensor_stub_ret0	V returns 0
+27c4d29a	sensor_power_gpio_init	V sets GPIO dir+data bit from module table byte +5 (0x27CA3591) for each module
+27c4d456	sensor_disp_mode_change	V per selected module dispatch to the driver mode-change functions (0x27C5D830, 0x27C60FE0)
+27c4d4f8	sensor_disp_stream	V per module dispatch to the driver stream functions (0x27C5D8A4, 0x27C61054)
+27c4d628	sensor_disp_write_mode0	V per module dispatch to the drivers' mode-0 list writers (0x27C5D960, 0x27C6119A)
+27c4d6d4	sensor_disp_set_flip	V per module dispatch to set-orientation (0x27C5D9CC reg 0x0101 / imx462_set_flip_mirror reg 0x3007)
+27c4db52	sensor_i2c_read	I builds an i2c_master_xfer request (read)
+27c4db7c	sensor_i2c_write	I builds an i2c_master_xfer request (write)
+27c4ddc0	sensor_reset_gpio_set	V per module drives GPIO 0x90001000 bit 0 (and 0x90001034) for sensor reset/power
+27c4e162	sensor_kando_calc	I sensitivity ("kando") calculation from the module float block (module+0x30 = 0x27CA4090)
+27c4e6c6	log_kando_rb	V log "kando R:%d, god:%d" / "kando B:%d, god:%d" (unit vs golden sensitivity)
+27c4eb7e	log_kando_rb_b	V same log strings, second driver
+27c4f2a8	cal360d_parse_a	V reads calibration block at 0x27DC0000, checks magic "360D", derives R/G/B gains (falls back to 0x100); blob has zeros there
+27c4f462	cal360d_apply_a	I applies "360D" records (6 x 0x60 B at +0x89B4, matched by colour temperature) to the default table 0x27CA4ED0
+27c505da	log_array_size_over	V "array size over Error"
+27c507f2	cal360d_parse_b	V same "360D" parser for the next driver
+27c509fc	cal360d_apply_b	I same, default table 0x27CA5A60
+27c50d8e	cal360d_parse_c	V same "360D" parser
+27c50f48	cal360d_apply_c	I same, default table 0x27CA65F0
+27c513b2	cal360d_parse_d	V same "360D" parser
+27c5156c	cal360d_apply_d	I same, default table 0x27CA7180
+27c51a0e	log_array_size_over_b	V "array size over Error"
+27c51c00	cal360d_parse_e	V same "360D" parser
+27c51e02	cal360d_apply_e	I same, default table 0x27CA7D10
+27c524ae	cal360d_parse_f	V same "360D" parser
+27c52668	cal360d_apply_f	I same, default table 0x27CA88A0
+27c5356e	gyro_spi_xfer_a	I SPI 0x70006400 transfer with GPIO 0x90001008 chip select
+27c53628	gyro_calib	V logs "Gyro Calib", averages gyro samples over SPI
+27c5379c	gyro_spi_xfer_b	I SPI 0x70006400 transfer (second variant)
+27c54052	gyro_load_dmp_image	V passes DMP image 0x27CA91A0, size 0x37DD (14301 B = ICM-20948 DMP3 firmware size) to the loader
+27c5409c	gyro_set_mounting_matrix	V passes the q30 identity matrix 0x27CAC980 (0x40000000 on the diagonal) to icm20948_set_mounting_matrix
+27c541aa	gyro_spi_read	I SPI 0x70006400 transfer used by the ICM serif callbacks
+27c5426e	gyro_spi_write	I SPI 0x70006400 transfer used by the ICM serif callbacks
+27c54278	gyro_init	V logs "Gyro init", sets up SPI 0x70006400 + GPIO, loads the DMP (gyro_load_dmp_image) and mounting matrix; no callers (round 1)
+27c5458e	gyro_sleep_ms_a	V rtos_sleep_ms wrapper
+27c54596	gyro_sleep_ms	V rtos_sleep_ms wrapper (ICM driver delay callback)
+27c5459e	gyro_time_us	I 64-bit system timer -> microseconds (systimer64_read, systimer_seconds)
+27c54bb8	tfr_config_wait	V TFR block 0x60050000 configuration with "TFR Config End" / "TFR CMD Error" logs
+27c56712	yo_scale_ratio_calc	V ((in*0x1000 - 0x1000*k) - 0x800 - 1) / out: 4.12 resize step for 0x6002C272/0x6002C276
+27c56732	yo_predecimate_level	V in/out ratio >= 8 -> 3, >= 4 -> 2, >= 2 -> 1, else 0 (0x6002C20E[1:0] pre-decimation 2^n)
+27c56e0c	mipi_out_desc_select	V rename of out_resize_config (fork A): selects one of 5 x 0x24-B MIPI-out descriptors 0x27CC734C.. and calls mipi_out_set_frame; no resizing
+27c5d7b4	smia_a_init	I writes module+0x20 init list with delays (round 1: module-1 init)
+27c5d830	smia_a_mode_change	I writes the module+0x28 mode list
+27c5d8a4	smia_a_stream	V writes SMIA reg 0x0100 (MODE_SELECT)
+27c5d8e2	smia_a_write_exposure	V SMIA regs 0x0340 frame length, 0x0202 coarse integration, 0x020E digital gains x4
+27c5d960	smia_a_write_mode0_list	V writes the module+0x24 register list until 0xFFFF
+27c5d9cc	smia_a_set_orientation	V SMIA reg 0x0101 (IMAGE_ORIENTATION) bits h/v
+27c5da1e	smia_a_calc_tv	I exposure time -> lines (fix16_exp2, flicker_quantize; same shape as imx334_calc_tv)
+27c5dd9a	smia_a_calc_sv	I gain computation (pow, fix16)
+27c5df7c	smia_b_mode_change	I module+0x28 mode-list writer
+27c5dff0	smia_b_stream	I single-register stream write
+27c5e02e	smia_b_write_exposure	V grouped hold 0x0104, 0x0340, 0x0202, 0x020E
+27c5e0d6	smia_b_write_exposure_ext	I writes 0x0220 plus vendor regs 0x3001/0x3121/0x31B0/0x3123/0x3013/0x3011 (I: HDR/long-exposure variant)
+27c5e36a	smia_b_set_orientation	V reg 0x0101
+27c5e3bc	smia_b_read_reg	I i2c read helper (module table address)
+27c5e3f4	smia_b_calc_tv	I exposure time -> lines
+27c5e760	smia_b_calc_sv	I gain computation
+27c5e8d0	smia_c_init	I module+0x20 init list with delays
+27c5e94c	smia_c_mode_change	I module+0x28 mode list
+27c5e9c0	smia_c_stream	I stream register write
+27c5e9fe	smia_c_write_exposure	V 0x0104 hold, 0x0340, 0x0202, 0x020E
+27c5eaac	smia_c_set_orientation	V reg 0x0101
+27c5eb00	smia_c_otp_read	I sensor register block read used by the calibration code (callers 0x27C4F166, 0x27C5068E)
+27c5eba0	smia_c_calc_tv	I exposure time -> lines
+27c5ef16	smia_c_calc_sv	I gain computation
+27c5f10c	imx334_mode_change	I module+0x28 mode-list writer with delays (template match, driver of IMX334_UPDATE)
+27c5f198	imx334_stream_on	V writes 0x3000 / 0x3002
+27c5f1fc	imx334_update_exposure	V logs "IMX334_UPDATE", REGHOLD 0x3001, VMAX 0x3030/31, SHR 0x3058/59, gain 0x30E8
+27c5f2e8	imx334_write_mode0_list	I writes the module+0x24 list (template match)
+27c5f356	imx334_calc_tv	V logs "IMX334_Calc_Tv" / "reqExpTime: %i"
+27c5f87c	imx462_init	V logs "IMX462_INIT" / "sen_init_tbl", writes the module+0x20 init list with delays
+27c5f926	imx462_mode_change	V logs "IMX462_MODE_CHG: %u %u", writes the 164-register mode list from module+0x28
+27c5f9c2	imx462_stream_on	V 0x3000 = 0, wait, 0x3002 = 0, logs "IMX462_STREAM" (round 1 s_SENSOR_STREAM)
+27c5fb06	imx462_set_flip_mirror	V reg 0x3007 (WINMODE) bit 0 / bit 1 from (h, v)
+27c600cc	imx462_get_dgain	V returns the digital gain pair 0x27CC3828/0x27CC382C
+27c60178	sensf_mode_change	I module+0x28 mode list
+27c601fe	sensf_stream	V SMIA reg 0x0100
+27c6023c	sensf_write_exposure	I exposure registers
+27c602e4	sensf_write_mode0_list	I module+0x24 list
+27c60350	sensf_calc_tv	I exposure time -> lines
+27c606d0	sensf_calc_sv	I gain computation
+27c608b0	ov_a_mode_change	I module+0x28 mode list
+27c60924	ov_a_stream	I stream register write
+27c60962	ov_a_write_exposure	V OmniVision-style regs 0x3500-0x3502 (exposure), 0x3508/0x350A (gain), 0x380E (VTS)
+27c60a14	ov_a_write_mode0_list	I module+0x24 list
+27c60a80	ov_a_calc_tv	I exposure time -> lines
+27c60dfa	ov_a_calc_sv	I gain computation
+27c60f64	sens2_init	I module+0x20 init list (round 1: module-2 init)
+27c60fe0	sens2_mode_change	I module+0x28 mode list
+27c61054	sens2_stream	I stream write
+27c6109c	sens2_write_exposure	I exposure registers
+27c6119a	sens2_write_mode0_list	I module+0x24 list
+27c61206	sens2_calc_tv	I exposure time -> lines
+27c615aa	sens2_calc_sv	I gain computation
+27c61704	ov_b_mode_change	I module+0x28 mode list
+27c61778	ov_b_stream	I stream write
+27c617b6	ov_b_write_exposure	V regs 0x3500-0x3502, 0x3508, 0x350A, 0x380E
+27c61868	ov_b_write_mode0_list	I module+0x24 list
+27c618d4	ov_b_calc_tv	I exposure time -> lines
+27c61c4e	ov_b_calc_sv	I gain computation
+27c61dbc	smia_d_init	I module+0x20 init list
+27c61e38	smia_d_mode_change	I module+0x28 mode list
+27c61eac	smia_d_stream	I stream write
+27c61eea	smia_d_write_exposure	V 0x0340, 0x0202, 0x020E
+27c61f68	smia_d_write_mode0_list	I module+0x24 list
+27c61fd4	smia_d_set_orientation	V reg 0x0101
+27c62026	smia_d_calc_tv	I exposure time -> lines
+27c623a2	smia_d_calc_sv	I gain computation
+27c62508	smia_e_init	I module+0x20 init list
+27c62584	smia_e_mode_change	I module+0x28 mode list
+27c625f8	smia_e_stream	I stream write
+27c62636	smia_e_write_exposure	V 0x0104 hold, 0x0340, 0x0202, 0x020E
+27c626e4	smia_e_set_orientation	V reg 0x0101
+27c62cb0	sensl_mode_change	I module+0x28 mode list
+27c62d26	sensl_stream	I single register 0x1001 write
+27c6347c	stt_sensor_reinit_start	V start entry for event 0x18 (00.17 sensor re-init), posts an event
+27c63ca6	cat0A_select_entry	V 0x27CCAA60 = word of module-table pointer 0x27CA35BC (+0x30 of module record) entry idx*0x18 (cat0A hook bytes 1/6)
+27c63ccc	cat0A_set_u16_ac84	V stores u16 into 0x27CCAC84 (called by cat0A hook for bytes 1/5)
+27c66f62	cap_pass_setup	V capture: copies WB/clip/CCM into 6 pass records (S+0x698+i*0x8C), strip geometry, IQ bank 1, B2R, black level, YC blocks, tone LUT, LSC; then pass_start per strip
+27c67436	stt_cap_event_handler	V handler of the 0x0E capture state (stt_event_dispatch 0x27C6348E): strip passes on 0x31, SPR/dma2d on 0x3F, LDC engines on 0x40/0x47, JPEG on 0x4B -> host INT 8, MIPI send on 0x10
+27c67be8	stt_ev11_start	V start of state 0x11 (stt_event_dispatch); I second-pass/burst variant
+27c687da	stt_ev11_event_handler	V handler of state 0x11 (AE/AWB inputs, RAW capture)
+27c6cfa8	stt_ev06_start	V start of state 0x06: mode_params + mipi_out_start (built-in test pattern path), swtimer
+27c6d01c	stt_ev06_event_handler	V handler of state 0x06 (mipi_out_start + timer)
+27c6d090	stt_direct_start	V start of state 0x16 ('Direct', 00.0B = 13): sensor-sized pass + MIPI out
+27c6d7d6	stt_direct_event_handler	V event handler of state 0x16
+27c6dc80	pass_strip_geometry_calc	V (W-1)/2 centres in 4.12, out/in scale floats, splits the pass into <= 6 vertical strips with overlap (byte +0x7A); I resize/LDC geometry for YO
+27c6eda6	bayer_phase_flip	V remaps Bayer phase 0-3 for horizontal (arg1) / vertical (arg2) mirror
+27c75d88	contrast_tone_lut_apply	V tone LUT x (s + K/i)/1024, s = table 0x27CC0BDC[S[0x2321]] (02.20 contrast 0-10 -> 874..1174, 5 = 1024), K pivots at the AE target level (03.02)
+27c762de	ytone_state_reset	V clears tone state 0x27CC4568/69/70 and 0x27CCB388 (0x40 B)
+27c762f8	ytone_lut_init_unity	V copies 256 x 4.12 unity table 0x27C9D6DC to 0x27CCB5C8 and 0x27CCB3C8
+27c76322	ytone_lut_restore	V 0x27CCB3C8[256] -> 0x60023000
+27c76340	ytone_lut_readback	V 0x60023000[256] -> 0x27CCB3C8
+27d00182	core2_ipc_reply	V programs IPC channel 1 0xFFF70180 (+0 low16=4, +0x10=8, +0x24=0, +4=4, +8|=1): same sequence as the main-core sender 0x27C0F5EC on channel 0; raises main IRQ 0x31 (ev 0x55)
+27d001fc	core2_ipc_rx_isr	V IRQ 0x2F handler: copies 9 message words 0xFFF70140-0xFFF70160 into job slot 0x27D0C060+n*0x24, sets pending flag 0x27D0BEC4
+27d0024e	core2_main_loop	V rename of core2_irq_init: GIC init, IRQ 0x2F (IPC rx) + 0x75 handlers, then WFI until a job arrives, kicks sync channel 0x60069000, runs core2_pd_job_run_plane(0,1,2) per job entry, replies via core2_ipc_reply; never returns
+27d00470	core2_hw01010000_load	I unreferenced: starts engine at 0x01010000 (+0x14=0x80000000, ctrl +0x18/+0x1C) and copies two word arrays to 0x01011000 / 0x01012000 (program/coefficient RAM of a core2-side accelerator)
+27d0053e	core2_hw01010000_isr	V not a Ghidra function: core2 IRQ 0x75 handler, acks 0x01010010 bit 31, sets flag 0x27D0BED4
+27d00570	core2_pd_job_run_plane	V copies a 0x78-B parameter struct and 0x38-B result struct to the stack, calls core2_pd_dispatch(plane), copies both back
+27d005be	core2_pd_contrast_confidence	I sliding-window sum / variance of a PD line (float), mean ratio mapped through thresholds 0.0472/0.28 to a 0..1 reliability value (double)
+27d007aa	core2_pd_pattern_extent	V counts class-1 and class-2 pixels per row of the 16x16 (or WxH) phase-pixel pattern map: max per row and rows with PD pixels
+27d008b6	core2_pd_line_buffers_alloc	I allocates L/R line buffers and column tables from the work pool (core2_pool_alloc / realloc) sized from the pattern extent
+27d00a86	core2_pd_defect_mark_median3	V median of 3 neighbours per pixel; marks the pixel in the flag map when |p - median| exceeds a float threshold
+27d00b7a	core2_pd_defect_mark_lr	V runs core2_pd_defect_mark_median3 on the L and the R line with thresholds from param +0x48 / +0x4C
+27d00eba	core2_pd_extract_step	I allocates 4 W*H buffers (pool) and extracts one PD window per call (loop after core2_pd_extract_setup)
+27d01098	core2_pd_extract_lr_u8	V walks the image with the pattern map: class-1 pixels -> L buffer, class-2 -> R buffer, rows padded by repeating the last value
+27d01224	core2_is_power_of_two	V popcount(x) == 1
+27d01240	core2_pd_pattern_rows	V counts rows of the pattern map that contain PD pixels (class 1 or 2) and the max PD pixels per row
+27d01304	core2_pd_extract_setup	I sizes and allocates the extraction buffers (pattern extent, power-of-two check) before core2_pd_extract_step
+27d01952	core2_pd_param_check	V validates the 0x78-B input struct field by field, returns error codes 7, 9-0x20 (data type 0x28-0x2F / 0x3C, mode <= 3, window > 0, work buffer pointers)
+27d01a42	core2_pd_run	I per-frame entry (plane 1): window checks (errors 3-0xF), core2_pd_param_check, extraction, defect marking, then core2_pd_process_dt9_10 / core2_pd_process_dt11 or core2_pd_contrast_confidence
+27d01d9e	core2_pd_pattern_count_masked	V counts pattern-map entries (value & mask) == class per row / rows
+27d01e6c	core2_pd_area_scale	I scales the PD area (param +0x38/+0x3C) by pattern rows / height; errors 0x13/0x14
+27d01ee8	core2_pd_pattern_load	V allocates the 16x16 (or WxH) pattern map and copies it with circular x/y phase offsets (param +0x30/+0x34)
+27d02124	core2_pd_init	I plane 0: param check, work pool init (core2_pool_init on param +0x70/+0x74), pattern load, flag clean-up
+27d0232c	core2_pd_dispatch	V plane 0 = core2_pd_init, 1 = core2_pd_run, 2 = release (pool reset); returns library error code
+27d0238e	core2_pd_init_and_run	V core2_pd_init + core2_pd_run + release in one call, copies 2 doubles of result
+27d0241a	core2_pd_gather_u8	V copies class-1/class-2 pixels (u8) into a packed buffer using the pattern map, pads rows
+27d02518	core2_pd_gather_u16	V same as core2_pd_gather_u8 for u16 pixels
+27d0262a	core2_pd_split_lr_u16	V u16 version of core2_pd_extract_lr_u8 (L and R halves of one buffer)
+27d02868	core2_pd_pair_offsets	V pairs every class-1 pixel with the nearest class-2 pixel (cost dx + 3*dy, wrap-around), stores per-pixel x/y offsets; errors 200 (unequal counts) / 0x6B (column mismatch)
+27d02c22	core2_pd_process_dt9_10	I processing for data-type field 9/10: neighbour-difference statistics of L/R pixel pairs (float) using the pair offset tables
+27d040c6	core2_pd_process_dt11	I processing for data-type field 11 (pattern extent, pair offsets, float statistics)
+27d045c0	core2_pool_init	V carves the slot tables (pointers, owners, sizes, groups) out of a work buffer (base, size) into a 0x30-B pool descriptor
+27d04714	core2_pool_relocate	I moves the pool's slot tables after the base changes (updates descriptor pointers)
+27d04a1a	core2_pool_alloc	V allocates n*size bytes for owner pointer p; records p in the slot tables; returns 0 when the pool is exhausted
+27d04ec6	core2_pool_realloc	V finds the owner slot, grows the block in place by moving later blocks (memmove)
+27d0517a	core2_pool_any_null	V returns -1 if any slot's owner pointer holds NULL (failed allocation)
+27d0519c	core2_pool_free	V frees one owner's block and compacts the following blocks
+27d053ae	core2_pool_free_group	V frees every slot of one group id and compacts
+27d055cc	core2_pool_alloc_grouped	I allocation variant with group id (param +0x38)
+27d05bbc	core2_pool_realloc_grouped	I realloc variant with group id
+27d05e50	core2_pool_compact	I advances the group counter and rebuilds the slot tables (realloc of the pool itself)
+27d05f96	core2_pool_check	V core2_pool_any_null, or -1 when the overflow flag (+0x39) is set
+27d05fb2	core2_pd_pattern_columns	V collects the x coordinate of every class-1 and class-2 pattern pixel into two tables
+27d06060	core2_pd_sad_correlate	V sum of absolute differences between the L line and the R line for 2N+1 shifts, minimum value and shift index
+27d06122	core2_pd_subpixel_fit	I float fit around the SAD minimum (sum/weights, threshold) -> sub-pixel phase difference

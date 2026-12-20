@@ -1,0 +1,245 @@
+address	name	evidence
+00000014	vec_reserved_irq	V vector words 0x14 (reserved, mov r0,r0) + 0x18 IRQ `ldr pc,[pc,#0x20]` -> literal 0x40 = 0x4E0 (irq_dispatch)
+0000001c	fiq_sio_byte_rx	V FIQ vector inline loop: ldrb sl,[r8]; strb sl,[sb]; add sb,#1; subs pc,lr,#4 (r8 = SIO data reg 0x70006005, r9 = DRAM write pointer)
+00000044	rt_lib_init	V Thumb veneer: blx rt_libspace_clear (0x34C8) - RVCT __rt_lib_init
+0000004c	rt_nop	V push/pop only (RVCT empty init hook)
+000000d0	gic_dist_init	V 0xFFF91000 distributor: disable, clear-enable/pending 0x180/0x280 words, targets 0x55555555, enable
+00000150	gic_init	V gic_dist_init + CPU interface 0xFFF90000 (priority mask 0xFF, ctrl 7), drains IAR until spurious 0x3FF
+00000164	gic_irq_enable	V set-enable (+0x100) / clear-enable (+0x180) bit n in 0xFFF91000
+000001c4	irq_register_handler	V table 0x42B4[n] = handler, n < 0xA0
+00000244	rt_memcpy_words	V 32/16/8/4-byte unrolled copy (RVCT __aeabi_memcpy4 style); used for the 0xC4-byte DRAM-parameter stack copies
+00000430	rt_user_setup_stackheap	V RVCT __user_setup_stackheap: libspace 0x4534, heap top from rt_heap_top (0x6000), zero 16 words
+0000049c	rt_user_libspace	V returns 0x4534 (__user_libspace)
+000004a8	rt_errno_addr	V returns 0x4538 (word cleared by rt_libspace_clear)
+000004b8	rt_uidivmod	V unsigned divide (shift/subtract, quotient r0 remainder r1) = __aeabi_uidivmod
+000004e0	irq_dispatch	V IRQ vector target: IAR 0xFFF9000C & 0x3FF, calls table 0x42B4[id], EOI +0x10
+0000052c	exc_undef_hang	V vector literal 0x30 -> b . (undefined instruction)
+00000530	exc_prefetch_abort_hang	V vector literal 0x38 -> b .
+00000534	exc_data_abort_hang	V vector literal 0x3C -> b .
+00000654	i2c_slave_init	V host I2C slave 0x70003000: own address reg +0x14 = 0x1F (the CX3's ISP address), ctrl 0x4E; clears protocol state 0x4200 and rx buffer 0x4284[0x21]
+000006c4	i2c_slave_reinit	V same register programming as i2c_slave_init without state clear
+000006ee	i2c_rx_byte_proto	V M10MO host protocol parser per received byte: [len, cmd, ...]; cmd 1/2 = category read/write (cat table 0x34DC, only cat 0xF valid, errors 0xF2-0xF4), 3/5/7 = 8/16/32-bit memory read, 4/6/8 = memory write (= M10MO_BYTE_READ..MEMORY_WRITE_32BIT 0x01-0x08)
+00000a0c	i2c_slave_ack_rearm	V clears tx-pending, I2C ctrl bit0 off / bit1 on
+00000a2e	i2c_tx_byte_proto	V transmit side of the protocol: length byte, then category bytes / 8,16,32-bit memory data to I2C data reg +0x18
+00000b5c	i2c_slave_service	V main-loop I2C poll: bus error -> re-init; tx (status bit 3) -> i2c_tx_byte_proto; rx -> i2c_rx_byte_proto
+00000bc4	i2c_event_set	V ORs event bits into 0x4230
+00000bce	i2c_slave_isr	V IRQ 0x83 path (stub 0x208 acks, veneer 0x34C0): maps 0x70003000 status bits to events, sets tx-pending
+00000c5c	jump_to_entry	V bx r0: jumps to the 0F.0C start address (0x27C00040 or a host-written address)
+00000c60	bootcfg_apply_sgty_dram	V copies 15 DRAM words from the flash-0 boot header (read to 0x01004200, +8..+0x22) into 0F.64-0x9E of register file and shadow
+00000ccc	catf_regs_init_defaults	V builds the category-F register file (TCM 0x4000) and shadow (0x40D4): 0F.0C = 0x27C00040, 0F.18 = 0x1FF000, 0F.14 = 0x20000000 (DRAM receive buffer, = m10mo_fw.c SDRAM_BUFFER_ADDRESS), PLL 1C-21 = 0x1D/1/0x7C/0x11/0x7C, 0F.5C = 0x200000, 0F.4B = 0x4C, 0F.11 = 0x12, 0F.5A = 0x10, JEDEC id/mode copies 52-56, DRAM timing words 0x60-0xD0; SGTY header present -> bootcfg_apply_sgty_dram; 0F.5A bit0 -> sfc_clock_set
+00000f30	catf_autoboot_request	V sets 0F.12 = 1 (DRAM init + load flash + jump) in the register file; used when strap mode = 1
+00000f3a	host_port_rearm	V after a command: I2C mode -> i2c_slave_reinit, SIO mode -> sio_cmd_port_init
+00000f60	pll_reprogram	V sets 0x90003004 bit 8, clk_pll_set(byte-swapped 0F.1C word, 0F.20), clears bit 8, clk_module_release
+00000fa4	gnso_config_apply	V copies the GNSO block read from flash 0x1FF000 (0x01004100..) into register file + shadow: 0F.13, 1C-21 PLL, DRAM words 0x60-0xD0, 0F.5A, 0F.0C entry, 0F.14 load address, 0F.18 size
+000011de	sfc_xip_mode_set	V 0F.57 (REG_FW_READ): 0 -> sfc_xip_disable, else sfc_xip_enable(mode) (flash memory-mapped at 0x18000000)
+000011f0	flash_status_reg_op	V 0F.52 status register (1/2), 0F.53-54 value, 0F.55 op 1 = OR, 2 = AND (write back), 3 = read into 0F.53
+00001258	flash_program_chunk	V page program of min(n, 0x100) bytes, returns count
+0000126e	flash_busy	V read status-1, returns WIP bit
+00001284	catf_command_poll	V category-F command engine: diff register file vs shadow; 0F.06 erase (1 = 4K 0x20, 2 = chip 0xC7, 4 = 64K 0xD8, 8 = 32K 0x52), 0F.07 program (SRAM: 0F.04-05 bytes from 0x40000000, 0 = 0x10000; SDRAM: 0F.18 bytes from 0F.14), 0F.09 checksum (4 = 2 MB, 2 = 0F.5C bytes, 1 = abort) -> 0F.0A, 0F.4A RAM start (1 SRAM init, 2 SDRAM init + SIO receive, 3 clear), 0F.51 GNSO reload, 0F.55 status op, 0F.57 XIP, 0F.58 raw opcode, 0F.5A SFC clock, 0F.12 cam start (1 init+load+jump, 2 jump, 3 init+load); status 0F.10 = 3 DRAM error / 4 RAM ready + host INT
+00001978	catf_get_sio_submode	V returns shadow 0F.13
+00001980	flash_erase_image_area	V erase 0x1000-0xFFFF in 4 KB sectors then 0x10000-0x1FFFFF in 64 KB blocks, polling WIP
+000019ba	dram_start_request	V register file 0F.4A = 2 (SDRAM init) + command pending: the micro boot requests its own DRAM init
+000019ce	gnso_patch_dram_fields	V overwrites 14 DRAM words of the received GNSO block (DRAM 0x201FE000+0xE..0x48) with the boot-header values and corrects its 16-bit sum at 0x201FEFFE
+00001abe	flash_program_image	V programs flash 0x1000.. from 0F.14 (DRAM) for 0F.18 bytes in 256-B pages
+00001af0	flash_checksum_2mb	V 16-bit sum of 2 MB flash from 0F.00 via quad read -> 0F.0A
+00001b2e	status_report_programmed	V 0F.10 = 5 (both copies) + host INT (GPIO 0x9000102C bit 4)
+00001b46	status_report_rejected	V 0F.10 = 6 + host INT (image not programmed)
+00001b70	rt_heap_top	V returns 0x6000
+00001b7a	micro_c_main	V C main (rt_entry -> 0x1B13+0x68): gic_init, IRQ 0x83 (I2C slave) handler 0x208 + enable, ctrl_fffb8000 level 0x76 + enable, microboot_update_main
+00001ba2	set_cmd_pending	V 0x4260[0] = flag (category-F command pending)
+00001ba8	host_port_select_by_strap	V strap 0x90003000 bits 12:11: 0 -> I2C slave; 1 -> 0F.13 selects I2C or SIO command port, then catf_autoboot_request; >= 2 -> SIO command port (GPIO 0x9000122C bit 2, 0x9000301C)
+00001c36	microboot_update_main	V the update program: fff62004, SFC init, JEDEC/QE, read GNSO 0x1FF000 + header 0, Winbond-only header repair + SR1 = 0x64, enable IRQ (SWI 6), catf_regs_init_defaults, host port, erase 0x1000-0x1FFFFF, request DRAM init, main loop (I2C/SIO commands, image-receive check -> guard / patch / program / checksum / status 5)
+00001dd4	set_i2c_tx_pending	V 0x4260[3]
+00001dda	set_catf_cmd_pending	V 0x4260[2]
+00001de0	set_sio_cmd_pending	V 0x4260[4]
+00001e2c	sio_get_port_mode	V returns 0x4274 (SIO port mode)
+00001e32	sio_data_rx_start	V SIO slave config, FIQ regs: data reg 0x70006005 -> destination 0F.14 (DRAM 0x20000000 / 0x27C00040 area), enable receive
+00001e60	sio_cmd_port_init	V clears 8-byte SIO command buffer 0x42A5, configures port (mode), FIQ into the buffer, enables receive
+00001e8c	sio_cmd_port_rearm	V clears command buffer, FIQ into buffer, stop
+00001eb8	sio_set_port_mode	V 0x4274 = mode (from GPIO 0x9000102C bit 5 + 1)
+00001ebe	sio_cs_edge_poll	V command bytes received and chip-select level (GPIO 0x9000102C bit 5) changed -> SIO command pending, stop port
+00001ef0	sio_rx_image_done	V CS not idle and FIQ write pointer >= 0x201FF000 -> 1 (whole 0x1FF000-byte image received)
+00001f30	fiq_set_rx_regs	V sets banked FIQ r8/r9 (source data reg, destination pointer); decompiles empty
+00001f44	fiq_get_rx_ptr	V returns banked FIQ r9 (current write pointer)
+00001f54	sio_slave_config	V 0x70006000: mode byte from shadow 0F.4B (0x411F), ctrl 0x70, 0x80, size 3, 0x400, polarity
+00001fa4	sio_slave_config_mode	V same with mode 2 -> 0x4C (REG_SIO_MODE_RISING_LATCH) else 0x44 (FALLING)
+00001ff8	sio_rx_irq_enable	V 0x70006000 |= 0x12
+00002018	sio_start	V 0x70006001 |= 1, 0x70006000 |= 1
+00002038	sio_rx_irq_disable	V 0x70006000 &= ~0x12
+00002058	sio_stop	V clears enable bits
+00002080	clk_pll_set	V holds all modules (0x90000120/124/128 = ~0), PLL off (0x90000108/10C = 0), 0x90000110/118 = PLL dividers, 0x111 on, delay 0x280
+00002118	clk_module_release	V 0x90000120 = 0xFFFDBFFF, 0x90000124 = 0xFFFFFFFC (release DRAM/SFC-side modules; bit 24 = core2 stays held)
+00002134	dram_ctl0_cfg	V 0x60060000 = 0F.60/0F.62 words (SDRAM path, 4A = 2)
+00002154	dram_ctl1_go	V 0x60061040 |= 0x8000
+00002168	dram_timing_set	V 0x60062000 timing words from 0F.64-0x98, start + wait
+000022a0	dram_init_calibrate	V 0x60063000 init/calibration from 0F.9A-0xC4; returns -1 if 0x600620D0 != 0 (-> status 3)
+00002414	dram_ctl4_cfg	V 0x60064000 = 0F.CE, start + wait
+00002470	dram_ctl8_start	V 0x60068000 enable + wait
+00002538	dram_ctl8_kick	V 0x6006801C/0x40 start + wait done
+00002574	sram_ctl0_init	V 0x60070000 (4A = 1 SRAM path, REG_RAM_START_SRAM)
+0000258c	sram_ctl1_go	V 0x60071040 |= 0x8000
+000025a0	sram_ctl3_start	V 0x60073000 start + wait
+000025f8	sram_ctl4_cfg	V 0x60074000 = 0F.C8 word
+00002654	sram_ctl8_start	V 0x60078000 enable + wait
+0000271c	sys_fff62004_init	V 0xFFF62004 low 6 bits = 0x28 (main fw later writes 1 before releasing core2); I role
+00002734	sram_ctl8_kick	V 0x6007801C/0x40 start + wait done
+000027a8	sfc_init	V -> sfc_hw_init
+000027b0	sfc_clock_set	V -> sfc_hw_clock (0F.5A)
+000027b8	flash_read_status	V RDSR 0x05 (and 0x35 status-2 when n == 2)
+000027e6	flash_write_enable	V WREN 0x06
+000027f4	flash_sst_global_unlock	V WREN + 0x98 (SST global block-protection unlock)
+00002806	flash_read_jedec_id	V RDID 0x9F, 4 bytes
+00002814	flash_detect_enable_quad	V JEDEC maker: 0xC2 Macronix -> SR bit 6 QE; 0xEF/0xF8/0xC8 (and 0xBF after unlock) -> SR2 bit 1 QE via WRSR 2 bytes; 0x1C EON; returns {maker, quad mode, SR1, SR2}
+00002900	flash_read_gnso_block	V fast read 0x8C bytes (GNSO config at 0x1FF000)
+00002910	flash_read_boot_header	V fast read 0x30 bytes (SGTY header at 0)
+00002920	flash_write_status	V WREN + WRSR 0x01 (1 or 2 bytes)
+00002936	flash_chip_erase	V WREN + 0xC7
+00002968	flash_erase_4k	V WREN + 0x20 addr
+0000296e	flash_erase_32k	V WREN + 0x52 addr
+00002974	flash_erase_64k	V WREN + 0xD8 addr
+0000297a	flash_page_program	V WREN + 0x02 addr24 + data (sfc_page_program)
+000029a0	flash_read_sum	V quad read in <= 0xF000 chunks with hardware 16-bit sum (also used for flash -> DRAM load)
+000029ea	flash_send_opcode	V one raw opcode (0F.58)
+000029f6	sfc_xip_enable	V -> sfc_xip_config
+000029fe	sfc_xip_disable	V -> sfc_xip_off
+00002a08	sfc_hw_init	V 0x13000003 = 0x20, 0x13000005 = 0x7F (= m10mo_fw.c flash-controller value), +6 = 2, +7 = 0xC
+00002a1c	sfc_hw_clock	V 0x13000003 = n<<3, 0x13000006 = m<<1
+00002a28	sfc_cmd_read	V opcode + n-1 response bytes from FIFO 0x13000093 (PIO)
+00002ae2	sfc_cmd_write	V opcode + n-1 data bytes to FIFO 0x13000053 (PIO)
+00002b78	sfc_page_program	V 4-byte header (0x02 + addr) then data in 16-byte FIFO bursts, wait done
+00002c6e	sfc_fast_read_dma	V 0x0B fast read, DMA channel 0xFFF40000 from FIFO 0x13000093 to memory
+00002d6c	sfc_quad_read_dma_sum	V 0xEB quad read via DMA (0xFFF40000), returns hardware sum 0x13000100
+00002eaa	sfc_xip_config	V memory-mapped read config 0x130000D1-EB: mode 1 = 0x0B fast read, mode 2 = 0xEB quad
+00002f44	sfc_xip_off	V clears XIP bits
+00002f64	sfc_fast_read_dma_sum	V 0x0B DMA read with sum; no callers (dead)
+00003078	ctrl_fffb8000_set_level	I 0xFFFB8000 low 7 bits = n (0x76); role unknown (watchdog/timeout?)
+0000308e	ctrl_fffb8000_enable	I 0xFFFB8000 bit 7 on/off
+000030a8	sio_recv_u32	V SIO PIO receive of 32-bit words (status 0x70006002 bit 2)
+0000311a	sio_send_u32	V SIO PIO send of 32-bit words (status bit 1), wait done bit 0
+000031da	sio_recv_u16	V PIO receive 16-bit
+0000321e	sio_send_u16	V PIO send 16-bit
+0000328a	sio_recv_u8	V PIO receive bytes
+000032b4	sio_send_u8	V PIO send bytes
+000032f2	sio_cmd_execute	V SIO-port version of the host protocol: 8-byte command {cmd 1-8, size24, cat/addr32}; 1 = category read (send), 2 = category write (receive), 3/5/7 memory read 8/16/32 (send), 4/6/8 write (receive); size <= 0x400000
+00003450	swi_irq_mask_handler	V SWI vector: SWI 6 = restore I/F bits from r0 (enable IRQ), SWI 7 = disable IRQ, return old CPSR; else hang
+000034c8	rt_libspace_clear	V *(0x4538) = 0
+00000208	irq83_i2c_stub	V (label) IRQ 0x83 handler registered by micro_c_main: tests 0x70003000 bit0, clears bit1, branches to veneer 0x34C0 -> i2c_slave_isr
+01000260	rt_scatterload	V RVCT __scatterload: region table 0x010002F0 (0x359C B -> ITCM 0, 0x84 B -> 0x4200, zero 0x310 B @0x4284), then rt_entry 0x50
+0100036c	rt_nop_lma	V load-address copy of ITCM 0x004C (blob 0x220 + x; dead: the code runs from ITCM)
+010003f0	gic_dist_init_lma	V load-address copy of ITCM 0x00D0 (blob 0x220 + x; dead: the code runs from ITCM)
+01000470	gic_init_lma	V load-address copy of ITCM 0x0150 (blob 0x220 + x; dead: the code runs from ITCM)
+01000484	gic_irq_enable_lma	V load-address copy of ITCM 0x0164 (blob 0x220 + x; dead: the code runs from ITCM)
+010004e4	irq_register_handler_lma	V load-address copy of ITCM 0x01C4 (blob 0x220 + x; dead: the code runs from ITCM)
+01000564	rt_memcpy_words_lma	V load-address copy of ITCM 0x0244 (blob 0x220 + x; dead: the code runs from ITCM)
+01000734	rt_stub_ret0_lma	V load-address copy of ITCM 0x0414 (blob 0x220 + x; dead: the code runs from ITCM)
+01000774	rt_stackheap_tail_lma	V load-address copy of ITCM 0x0454 (blob 0x220 + x; dead: the code runs from ITCM)
+010007c8	rt_errno_addr_lma	V load-address copy of ITCM 0x04A8 (blob 0x220 + x; dead: the code runs from ITCM)
+010007d8	rt_uidivmod_lma	V load-address copy of ITCM 0x04B8 (blob 0x220 + x; dead: the code runs from ITCM)
+01000804	irq_dispatch_body_lma	V load-address copy of ITCM 0x04E4 (blob 0x220 + x; dead: the code runs from ITCM)
+01000974	i2c_slave_init_lma	V load-address copy of ITCM 0x0654 (blob 0x220 + x; dead: the code runs from ITCM)
+010009e4	i2c_slave_reinit_lma	V load-address copy of ITCM 0x06C4 (blob 0x220 + x; dead: the code runs from ITCM)
+01000a0e	i2c_rx_byte_proto_lma	V load-address copy of ITCM 0x06EE (blob 0x220 + x; dead: the code runs from ITCM)
+01000d2c	i2c_slave_ack_rearm_lma	V load-address copy of ITCM 0x0A0C (blob 0x220 + x; dead: the code runs from ITCM)
+01000d4e	i2c_tx_byte_proto_lma	V load-address copy of ITCM 0x0A2E (blob 0x220 + x; dead: the code runs from ITCM)
+01000e7c	i2c_slave_service_lma	V load-address copy of ITCM 0x0B5C (blob 0x220 + x; dead: the code runs from ITCM)
+01000ee4	i2c_event_set_lma	V load-address copy of ITCM 0x0BC4 (blob 0x220 + x; dead: the code runs from ITCM)
+01000eee	i2c_slave_isr_lma	V load-address copy of ITCM 0x0BCE (blob 0x220 + x; dead: the code runs from ITCM)
+01000f7c	jump_to_entry_lma	V load-address copy of ITCM 0x0C5C (blob 0x220 + x; dead: the code runs from ITCM)
+01000f80	bootcfg_apply_sgty_dram_lma	V load-address copy of ITCM 0x0C60 (blob 0x220 + x; dead: the code runs from ITCM)
+01000fec	catf_regs_init_defaults_lma	V load-address copy of ITCM 0x0CCC (blob 0x220 + x; dead: the code runs from ITCM)
+01001250	catf_autoboot_request_lma	V load-address copy of ITCM 0x0F30 (blob 0x220 + x; dead: the code runs from ITCM)
+0100125a	host_port_rearm_lma	V load-address copy of ITCM 0x0F3A (blob 0x220 + x; dead: the code runs from ITCM)
+01001280	pll_reprogram_lma	V load-address copy of ITCM 0x0F60 (blob 0x220 + x; dead: the code runs from ITCM)
+010012c4	gnso_config_apply_lma	V load-address copy of ITCM 0x0FA4 (blob 0x220 + x; dead: the code runs from ITCM)
+010013f0	gnso_config_apply_part_lma	V load-address copy of ITCM 0x10D0 (blob 0x220 + x; dead: the code runs from ITCM)
+010014fe	sfc_xip_mode_set_lma	V load-address copy of ITCM 0x11DE (blob 0x220 + x; dead: the code runs from ITCM)
+01001510	flash_status_reg_op_lma	V load-address copy of ITCM 0x11F0 (blob 0x220 + x; dead: the code runs from ITCM)
+01001578	flash_program_chunk_lma	V load-address copy of ITCM 0x1258 (blob 0x220 + x; dead: the code runs from ITCM)
+0100158e	flash_busy_lma	V load-address copy of ITCM 0x126E (blob 0x220 + x; dead: the code runs from ITCM)
+010015a4	catf_command_poll_lma	V load-address copy of ITCM 0x1284 (blob 0x220 + x; dead: the code runs from ITCM)
+01001c98	catf_get_sio_submode_lma	V load-address copy of ITCM 0x1978 (blob 0x220 + x; dead: the code runs from ITCM)
+01001ca0	flash_erase_image_area_lma	V load-address copy of ITCM 0x1980 (blob 0x220 + x; dead: the code runs from ITCM)
+01001cda	dram_start_request_lma	V load-address copy of ITCM 0x19BA (blob 0x220 + x; dead: the code runs from ITCM)
+01001cee	gnso_patch_dram_fields_lma	V load-address copy of ITCM 0x19CE (blob 0x220 + x; dead: the code runs from ITCM)
+01001dde	flash_program_image_lma	V load-address copy of ITCM 0x1ABE (blob 0x220 + x; dead: the code runs from ITCM)
+01001e10	flash_checksum_2mb_lma	V load-address copy of ITCM 0x1AF0 (blob 0x220 + x; dead: the code runs from ITCM)
+01001e4e	status_report_programmed_lma	V load-address copy of ITCM 0x1B2E (blob 0x220 + x; dead: the code runs from ITCM)
+01001e66	status_report_rejected_lma	V load-address copy of ITCM 0x1B46 (blob 0x220 + x; dead: the code runs from ITCM)
+01001e90	rt_heap_top_lma	V load-address copy of ITCM 0x1B70 (blob 0x220 + x; dead: the code runs from ITCM)
+01001e9a	micro_c_main_lma	V load-address copy of ITCM 0x1B7A (blob 0x220 + x; dead: the code runs from ITCM)
+01001ec2	set_cmd_pending_lma	V load-address copy of ITCM 0x1BA2 (blob 0x220 + x; dead: the code runs from ITCM)
+01001ec8	host_port_select_by_strap_lma	V load-address copy of ITCM 0x1BA8 (blob 0x220 + x; dead: the code runs from ITCM)
+01001f56	microboot_update_main_lma	V load-address copy of ITCM 0x1C36 (blob 0x220 + x; dead: the code runs from ITCM)
+010020f4	set_i2c_tx_pending_lma	V load-address copy of ITCM 0x1DD4 (blob 0x220 + x; dead: the code runs from ITCM)
+010020fa	set_catf_cmd_pending_lma	V load-address copy of ITCM 0x1DDA (blob 0x220 + x; dead: the code runs from ITCM)
+01002100	set_sio_cmd_pending_lma	V load-address copy of ITCM 0x1DE0 (blob 0x220 + x; dead: the code runs from ITCM)
+0100214c	sio_get_port_mode_lma	V load-address copy of ITCM 0x1E2C (blob 0x220 + x; dead: the code runs from ITCM)
+01002152	sio_data_rx_start_lma	V load-address copy of ITCM 0x1E32 (blob 0x220 + x; dead: the code runs from ITCM)
+01002180	sio_cmd_port_init_lma	V load-address copy of ITCM 0x1E60 (blob 0x220 + x; dead: the code runs from ITCM)
+010021ac	sio_cmd_port_rearm_lma	V load-address copy of ITCM 0x1E8C (blob 0x220 + x; dead: the code runs from ITCM)
+010021d8	sio_set_port_mode_lma	V load-address copy of ITCM 0x1EB8 (blob 0x220 + x; dead: the code runs from ITCM)
+010021de	sio_cs_edge_poll_lma	V load-address copy of ITCM 0x1EBE (blob 0x220 + x; dead: the code runs from ITCM)
+01002210	sio_rx_image_done_lma	V load-address copy of ITCM 0x1EF0 (blob 0x220 + x; dead: the code runs from ITCM)
+01002250	fiq_set_rx_regs_lma	V load-address copy of ITCM 0x1F30 (blob 0x220 + x; dead: the code runs from ITCM)
+01002264	fiq_get_rx_ptr_lma	V load-address copy of ITCM 0x1F44 (blob 0x220 + x; dead: the code runs from ITCM)
+01002274	sio_slave_config_lma	V load-address copy of ITCM 0x1F54 (blob 0x220 + x; dead: the code runs from ITCM)
+010022c4	sio_slave_config_mode_lma	V load-address copy of ITCM 0x1FA4 (blob 0x220 + x; dead: the code runs from ITCM)
+01002318	sio_rx_irq_enable_lma	V load-address copy of ITCM 0x1FF8 (blob 0x220 + x; dead: the code runs from ITCM)
+01002338	sio_start_lma	V load-address copy of ITCM 0x2018 (blob 0x220 + x; dead: the code runs from ITCM)
+01002358	sio_rx_irq_disable_lma	V load-address copy of ITCM 0x2038 (blob 0x220 + x; dead: the code runs from ITCM)
+01002378	sio_stop_lma	V load-address copy of ITCM 0x2058 (blob 0x220 + x; dead: the code runs from ITCM)
+010023a0	clk_pll_set_lma	V load-address copy of ITCM 0x2080 (blob 0x220 + x; dead: the code runs from ITCM)
+01002438	clk_module_release_lma	V load-address copy of ITCM 0x2118 (blob 0x220 + x; dead: the code runs from ITCM)
+01002454	dram_ctl0_cfg_lma	V load-address copy of ITCM 0x2134 (blob 0x220 + x; dead: the code runs from ITCM)
+01002474	dram_ctl1_go_lma	V load-address copy of ITCM 0x2154 (blob 0x220 + x; dead: the code runs from ITCM)
+01002488	dram_timing_set_lma	V load-address copy of ITCM 0x2168 (blob 0x220 + x; dead: the code runs from ITCM)
+010025c0	dram_init_calibrate_lma	V load-address copy of ITCM 0x22A0 (blob 0x220 + x; dead: the code runs from ITCM)
+01002734	dram_ctl4_cfg_lma	V load-address copy of ITCM 0x2414 (blob 0x220 + x; dead: the code runs from ITCM)
+01002790	dram_ctl8_start_lma	V load-address copy of ITCM 0x2470 (blob 0x220 + x; dead: the code runs from ITCM)
+01002858	dram_ctl8_kick_lma	V load-address copy of ITCM 0x2538 (blob 0x220 + x; dead: the code runs from ITCM)
+01002894	sram_ctl0_init_lma	V load-address copy of ITCM 0x2574 (blob 0x220 + x; dead: the code runs from ITCM)
+010028ac	sram_ctl1_go_lma	V load-address copy of ITCM 0x258C (blob 0x220 + x; dead: the code runs from ITCM)
+010028c0	sram_ctl3_start_lma	V load-address copy of ITCM 0x25A0 (blob 0x220 + x; dead: the code runs from ITCM)
+01002918	sram_ctl4_cfg_lma	V load-address copy of ITCM 0x25F8 (blob 0x220 + x; dead: the code runs from ITCM)
+01002974	sram_ctl8_start_lma	V load-address copy of ITCM 0x2654 (blob 0x220 + x; dead: the code runs from ITCM)
+01002a3c	sys_fff62004_init_lma	V load-address copy of ITCM 0x271C (blob 0x220 + x; dead: the code runs from ITCM)
+01002a54	sram_ctl8_kick_lma	V load-address copy of ITCM 0x2734 (blob 0x220 + x; dead: the code runs from ITCM)
+01002ac8	sfc_init_lma	V load-address copy of ITCM 0x27A8 (blob 0x220 + x; dead: the code runs from ITCM)
+01002ad0	sfc_clock_set_lma	V load-address copy of ITCM 0x27B0 (blob 0x220 + x; dead: the code runs from ITCM)
+01002ad8	flash_read_status_lma	V load-address copy of ITCM 0x27B8 (blob 0x220 + x; dead: the code runs from ITCM)
+01002b06	flash_write_enable_lma	V load-address copy of ITCM 0x27E6 (blob 0x220 + x; dead: the code runs from ITCM)
+01002b14	flash_sst_global_unlock_lma	V load-address copy of ITCM 0x27F4 (blob 0x220 + x; dead: the code runs from ITCM)
+01002b26	flash_read_jedec_id_lma	V load-address copy of ITCM 0x2806 (blob 0x220 + x; dead: the code runs from ITCM)
+01002b34	flash_detect_enable_quad_lma	V load-address copy of ITCM 0x2814 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c20	flash_read_gnso_block_lma	V load-address copy of ITCM 0x2900 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c30	flash_read_boot_header_lma	V load-address copy of ITCM 0x2910 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c40	flash_write_status_lma	V load-address copy of ITCM 0x2920 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c56	flash_chip_erase_lma	V load-address copy of ITCM 0x2936 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c88	flash_erase_4k_lma	V load-address copy of ITCM 0x2968 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c8e	flash_erase_32k_lma	V load-address copy of ITCM 0x296E (blob 0x220 + x; dead: the code runs from ITCM)
+01002c94	flash_erase_64k_lma	V load-address copy of ITCM 0x2974 (blob 0x220 + x; dead: the code runs from ITCM)
+01002c9a	flash_page_program_lma	V load-address copy of ITCM 0x297A (blob 0x220 + x; dead: the code runs from ITCM)
+01002cc0	flash_read_sum_lma	V load-address copy of ITCM 0x29A0 (blob 0x220 + x; dead: the code runs from ITCM)
+01002d0a	flash_send_opcode_lma	V load-address copy of ITCM 0x29EA (blob 0x220 + x; dead: the code runs from ITCM)
+01002d16	sfc_xip_enable_lma	V load-address copy of ITCM 0x29F6 (blob 0x220 + x; dead: the code runs from ITCM)
+01002d1e	sfc_xip_disable_lma	V load-address copy of ITCM 0x29FE (blob 0x220 + x; dead: the code runs from ITCM)
+01002d28	sfc_hw_init_lma	V load-address copy of ITCM 0x2A08 (blob 0x220 + x; dead: the code runs from ITCM)
+01002d3c	sfc_hw_clock_lma	V load-address copy of ITCM 0x2A1C (blob 0x220 + x; dead: the code runs from ITCM)
+01002d48	sfc_cmd_read_lma	V load-address copy of ITCM 0x2A28 (blob 0x220 + x; dead: the code runs from ITCM)
+01002e02	sfc_cmd_write_lma	V load-address copy of ITCM 0x2AE2 (blob 0x220 + x; dead: the code runs from ITCM)
+01002e98	sfc_page_program_lma	V load-address copy of ITCM 0x2B78 (blob 0x220 + x; dead: the code runs from ITCM)
+01002f8e	sfc_fast_read_dma_lma	V load-address copy of ITCM 0x2C6E (blob 0x220 + x; dead: the code runs from ITCM)
+0100308c	sfc_quad_read_dma_sum_lma	V load-address copy of ITCM 0x2D6C (blob 0x220 + x; dead: the code runs from ITCM)
+010031ca	sfc_xip_config_lma	V load-address copy of ITCM 0x2EAA (blob 0x220 + x; dead: the code runs from ITCM)
+01003264	sfc_xip_off_lma	V load-address copy of ITCM 0x2F44 (blob 0x220 + x; dead: the code runs from ITCM)
+01003284	sfc_fast_read_dma_sum_lma	V load-address copy of ITCM 0x2F64 (blob 0x220 + x; dead: the code runs from ITCM)
+01003398	ctrl_fffb8000_set_level_lma	V load-address copy of ITCM 0x3078 (blob 0x220 + x; dead: the code runs from ITCM)
+010033ae	ctrl_fffb8000_enable_lma	V load-address copy of ITCM 0x308E (blob 0x220 + x; dead: the code runs from ITCM)
+010033c8	sio_recv_u32_lma	V load-address copy of ITCM 0x30A8 (blob 0x220 + x; dead: the code runs from ITCM)
+0100343a	sio_send_u32_lma	V load-address copy of ITCM 0x311A (blob 0x220 + x; dead: the code runs from ITCM)
+010034fa	sio_recv_u16_lma	V load-address copy of ITCM 0x31DA (blob 0x220 + x; dead: the code runs from ITCM)
+0100353e	sio_send_u16_lma	V load-address copy of ITCM 0x321E (blob 0x220 + x; dead: the code runs from ITCM)
+010035aa	sio_recv_u8_lma	V load-address copy of ITCM 0x328A (blob 0x220 + x; dead: the code runs from ITCM)
+010035d4	sio_send_u8_lma	V load-address copy of ITCM 0x32B4 (blob 0x220 + x; dead: the code runs from ITCM)
+01003612	sio_cmd_execute_lma	V load-address copy of ITCM 0x32F2 (blob 0x220 + x; dead: the code runs from ITCM)
+010037e8	rt_libspace_clear_lma	V load-address copy of ITCM 0x34C8 (blob 0x220 + x; dead: the code runs from ITCM)

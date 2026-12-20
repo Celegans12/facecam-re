@@ -1,0 +1,22 @@
+{
+ "name": "vc_gate_noncur",
+ "description": "While the ISP is not ready (boot/resume), still answer GET_MIN/MAX/RES/DEF/INFO/LEN from RAM tables; only GET_CUR/SET_CUR stall.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4000740c",
+   "old": "09 00 00 0a",
+   "new": "13 2f 00 0a",
+   "note": "setup CB: beq stall -> beq cave",
+   "arm": true
+  },
+  {
+   "addr": "0x40013060",
+   "old": "00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+   "new": "81 00 5a e3 01 00 5a 13 f2 d0 ff 0a e7 d0 ff ea",
+   "note": "cave in the unused signature slot of the embedded header copy (0x40013064..A3, only 0x40013051 is read)",
+   "arm": true
+  }
+ ]
+}

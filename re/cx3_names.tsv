@@ -1,0 +1,746 @@
+address	name	kind	evidence
+00000100	CyU3PUartIntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+00000120	CyU3PI2cIntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+00000140	CyU3PI2sIntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+00000160	CyU3PGpioCoreIntHandler	func	SDK1.3.4 bytes24 call from __CyU3PGCTLCoreIntr
+00000178	CyU3PSpiIntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+000001a0	CyU3PPmmcIntHandler	func	SDK1.3.4 bytes664 call from CyU3PPibIntHandler
+00000438	CyU3PPibMsgSend	func	SDK1.3.4 bytes64 libcyfxapi.a:cyu3pib.o
+00000448	CyU3PPibMsgSend_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PPibMsgSend)
+00000478	CyU3PGpifIntHandler	func	SDK1.3.4 bytes896 call from CyU3PPibIntHandler
+000007f8	CyU3PPibIntHandler	func	SDK1.3.4 bytes272 call from __CyU3PGCTLCoreIntr
+0000092c	CyU3PGctlCoreIntHandler	func	SDK1.3.4 bytes108 call from __CyU3PGCTLCoreIntr
+00000998	CyU3PSwiIntHandler	func	SDK1.3.4 bytes16 call from __CyU3PGCTLCoreIntr
+000009b4	CyU3PUibIntHandler	func	SDK1.3.4 bytes2996 call from __CyU3PGCTLCoreIntr
+00001568	CyU3PGctlPowerIntHandler	func	SDK1.3.4 bytes88 call from __CyU3PGCTLCoreIntr
+000015c4	CyU3PWDTIntHandler	func	SDK1.3.4 bytes52 call from __CyU3PGCTLCoreIntr
+00001600	__CyU3PGCTLCoreIntr	func	SDK1.3.4 bytes1444 libcyfxapi.a:cyu3isr_armcc.o
+0000160c	__CyU3PGCTLCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PGCTLCoreIntr)
+00001648	__CyU3PSWIIntr	func	SDK1.3.4 bytes1372 libcyfxapi.a:cyu3isr_armcc.o
+00001654	__CyU3PSWIIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PSWIIntr)
+00001690	__CyU3PGCTLPowerIntr	func	SDK1.3.4 bytes1300 libcyfxapi.a:cyu3isr_armcc.o
+0000169c	__CyU3PGCTLPowerIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PGCTLPowerIntr)
+000016d8	__CyU3PWDTIntr	func	SDK1.3.4 bytes1228 libcyfxapi.a:cyu3isr_armcc.o
+000016e4	__CyU3PWDTIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PWDTIntr)
+00001720	__CyU3PPportDmaIntr	func	SDK1.3.4 bytes1156 libcyfxapi.a:cyu3isr_armcc.o
+0000172c	__CyU3PPportDmaIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PPportDmaIntr)
+00001768	__CyU3PPportCoreIntr	func	SDK1.3.4 bytes1084 libcyfxapi.a:cyu3isr_armcc.o
+00001774	__CyU3PPportCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PPportCoreIntr)
+000017b0	__CyU3PPportCoreIntrHP	func	SDK1.3.4 bytes1012 libcyfxapi.a:cyu3isr_armcc.o
+000017bc	__CyU3PPportCoreIntrHP_cont	merge	ISR body after the 12-byte vector stub (__CyU3PPportCoreIntrHP)
+000017d8	__CyU3PUsbCoreIntr	func	SDK1.3.4 bytes972 libcyfxapi.a:cyu3isr_armcc.o
+000017e4	__CyU3PUsbCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PUsbCoreIntr)
+00001800	__CyU3PUsbDmaIntr	func	SDK1.3.4 bytes932 libcyfxapi.a:cyu3isr_armcc.o
+0000180c	__CyU3PUsbDmaIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PUsbDmaIntr)
+00001848	__CyU3PSibDmaIntr	func	SDK1.3.4 bytes860 libcyfxapi.a:cyu3isr_armcc.o
+00001854	__CyU3PSibDmaIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PSibDmaIntr)
+00001890	__CyU3PS0CoreIntr	func	SDK1.3.4 bytes788 libcyfxapi.a:cyu3isr_armcc.o
+0000189c	__CyU3PS0CoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PS0CoreIntr)
+000018cc	__CyU3PS1CoreIntr	func	SDK1.3.4 bytes728 libcyfxapi.a:cyu3isr_armcc.o
+000018d8	__CyU3PS1CoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PS1CoreIntr)
+00001908	__CyU3PI2CCoreIntr	func	SDK1.3.4 bytes668 libcyfxapi.a:cyu3isr_armcc.o
+00001914	__CyU3PI2CCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PI2CCoreIntr)
+00001944	__CyU3PI2SCoreIntr	func	SDK1.3.4 bytes608 libcyfxapi.a:cyu3isr_armcc.o
+00001950	__CyU3PI2SCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PI2SCoreIntr)
+00001980	__CyU3PSpiCoreIntr	func	SDK1.3.4 bytes548 libcyfxapi.a:cyu3isr_armcc.o
+0000198c	__CyU3PSpiCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PSpiCoreIntr)
+000019bc	__CyU3PUartCoreIntr	func	SDK1.3.4 bytes488 libcyfxapi.a:cyu3isr_armcc.o
+000019c8	__CyU3PUartCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PUartCoreIntr)
+000019f8	__CyU3PGpioCoreIntr	func	SDK1.3.4 bytes428 libcyfxapi.a:cyu3isr_armcc.o
+00001a04	__CyU3PGpioCoreIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PGpioCoreIntr)
+00001a40	__CyU3PLppDmaIntr	func	SDK1.3.4 bytes356 libcyfxapi.a:cyu3isr_armcc.o
+00001a4c	__CyU3PLppDmaIntr_cont	merge	ISR body after the 12-byte vector stub (__CyU3PLppDmaIntr)
+00001a88	__CyU3PDummyIsr	func	SDK1.3.4 bytes284 call from __CyU3PDummyIsr
+00001a8c	CyU3PVicSetupIntVectors	func	SDK1.3.4 bytes280 libcyfxapi.a:cyu3isr_armcc.o
+00001ba4	CyU3PSib0IntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+00001bc4	CyU3PSib1IntHandler	func	SDK1.3.4 bytes32 call from __CyU3PGCTLCoreIntr
+00001be8	CyU3PLppDmaIntHandler	func	SDK1.3.4 bytes264 call from __CyU3PGCTLCoreIntr
+00001cf0	CyU3PPportDmaIntHandler	func	SDK1.3.4 bytes524 call from __CyU3PGCTLCoreIntr
+00001efc	CyU3PSibDmaIntHandler	func	SDK1.3.4 bytes264 call from __CyU3PGCTLCoreIntr
+00002004	CyU3PUsbDmaIntHandler	func	SDK1.3.4 bytes532 call from __CyU3PGCTLCoreIntr
+00002238	_tx_thread_irq_nesting_end	func	SDK1.3.4 bytes36 call from __CyU3PGCTLCoreIntr
+0000225c	_tx_thread_irq_nesting_start	func	SDK1.3.4 bytes36 call from __CyU3PGCTLCoreIntr
+00002270	_tx_thread_irq_nesting_start_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (_tx_thread_irq_nesting_start)
+00002280	_tx_thread_context_restore	func	SDK1.3.4 bytes280 call from __CyU3PGCTLCoreIntr
+00002308	_tx_thread_context_restore_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (_tx_thread_context_restore)
+00002398	_tx_thread_vectored_context_save	func	SDK1.3.4 bytes84 call from __CyU3PGCTLCoreIntr
+000023f0	CyU3PDmaMsgSend	func	SDK1.3.4 callref call from CyU3PLppDmaIntHandler
+000023f8	CyFx3UsbWritePhyReg	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002400	CyU3PUsbAckSetup	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002408	_tx_timer_interrupt	func	SDK1.3.4 callref call from CyU3PWDTIntHandler
+00002410	CyFx3BusyWait	func	SDK1.3.4 callref call from CyU3PGctlCoreIntHandler
+00002418	CyU3PVicDisableInt	func	SDK1.3.4 callref call from CyU3PGpioCoreIntHandler
+00002420	_txe_event_flags_set	func	SDK1.3.4 callref call from CyU3PGctlPowerIntHandler
+00002428	CyU3PUsbSSDisConnecthandler	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002430	_txe_queue_send	func	SDK1.3.4 callref call from CyU3PGpifIntHandler
+00002438	CyU3PMboxReset	func	SDK1.3.4 callref call from CyU3PPmmcIntHandler
+00002440	_txe_queue_front_send	func	SDK1.3.4 callref call from CyU3PPibMsgSend
+00002448	_tx_thread_schedule	func	SDK1.3.4 callref call from _tx_thread_context_restore
+00002450	CyFx3Usb3LnkRelaxHpTimeout	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002458	CyU3PDmaChannelReset	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002460	CyU3PUsbAddToEventLog	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002468	CyFx3DevClearSwInterrupt	func	SDK1.3.4 callref call from CyU3PSwiIntHandler
+00002470	CyU3PDmaChannelSetXfer	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+00002478	_txe_timer_deactivate	func	SDK1.3.4 callref call from CyU3PUibIntHandler
+40003000	Cx3Config_EraseProfileSector	func	64 KB erase (D8) of block 0x3F (0x3F0000) + wait; "EraseSector Failed."
+40003054	Cx3Config_WriteProfileToFlash	func	in CX3_Config_WriteProfiletoFlash: erase 0x3F0000, write profile 0x78 B @0x3F0000 + settings @0x3FE000..0x3FE015
+40003144	Cx3Config_SetTransferModeAndSave	func	0x40030000=mode (1 bulk/0 iso), rewrite settings sector; "Write Profile Failed."
+40003178	Cx3_SetStreamingActive	func	sets 0x40032bc0 streaming flag and 0x40032bb0 streamed-once flag (alt: Cx3SetStreamingFlag)
+400031b0	Cx3_GetStreamingActive	func	returns 0x40032bc0 (HID C4 byte 3) (alt: Cx3IsStreaming)
+400031c0	Cx3_GetStreamedOnceFlag	func	returns 0x40032bb0 (HID C4 byte 4) (alt: Cx3HasStreamedOnce)
+400031d0	Cx3_GetCurrentModeIndex	func	mode index 0-11 from format 0x4003047c, frame 0x4003025d, fps 10e6/interval (alt: Cx3GetCurrentModeId)
+400032a4	Cx3_GetCurrentResolution	func	960x540/1280x720/1920x1080 from mode index (HID C4)
+40003348	Cx3_GetCurrentFourcc	func	format -> "UYVY"/"MJPG"/"NV12"/"H264" (HID C4)
+40003420	Cx3_GetCurrentFps	func	10,000,000 / frame interval (HID C4)
+40003460	Cx3_GetCurrentModeAePriority	func	AE priority byte of current mode from table 0x40032ba4 (HID C4)
+4000350c	Cx3Config_GetCodecTable	func	copies 8 B of 0x40032bb5 (HID BC) (alt: Cx3GetVideoModeEnables)
+4000355c	Cx3Config_SetCodecTable	func	sets 8 B of 0x40032bb5 (HID BD) (alt: Cx3SetVideoModeEnables)
+400035ac	Cx3Config_GetAePriorityTable	func	9 B of 0x40032ba4, zero unless AE mode 0x40031f32==2 (HID B9)
+4000363c	Cx3Config_SetAePriorityAndSave	func	9 B to 0x40032ba4 + Cx3Config_WriteProfileToFlash; "Write flash Failed." (HID B8)
+400036b4	Cx3Config_ApplyAePriorityToFrameTables	func	maps 0->4,1->0 into tables 0x40032648/0x400326d8
+40003768	Cx3Config_LoadSettingsFromFlash	func	reads 0x3F0000 (0x78) and 0x3FE000/001/00B/015, validates, defaults, rewrites; "Read Profile Failed." etc.
+40003a44	Cx3Config_InitTransferMode	func	Init TransferMode Failed.; returns 0x40030000
+40003a90	Cfg_GetPlfMode	func	ldrb 0x40032bb4; callers UvcXu28, UvcPu_PowerLineFreq (alt: Cx3Config_GetFlag2bb4)
+40003aa0	Cfg_SetPlfMode	func	strb 0x40032bb4; caller UvcXu28 (alt: Cx3Config_SetFlag2bb4)
+40003ab4	Cfg_GetAeSpeed	func	ldrb 0x40030001 (profile struct) (alt: Cx3Config_GetAeSpeed)
+40003ac4	Cfg_SetAeSpeed	func	strb 0x40030001; caller UvcXu21 (alt: Cx3Config_SetAeSpeed)
+40003ad8	SpiFlash_EraseBlockOrReadStatus	func	WREN(06); op0: RDSR(05) WIP bit; op1: D8 64K erase @blk<<16 or 20 4K erase @sec<<12 (alt: SpiFlash_EraseOrReadStatus)
+40003bd8	SpiFlash_EraseBlockOrReadStatus2	func	duplicate of SpiFlash_EraseBlockOrReadStatus with NULL check (alt: SpiFlash_EraseSectorChecked)
+40003bf0	SpiFlash_Erase4kWrite2Verify	func	GPIO26=1, 4K erase, write 2 B, read back; "CyFxFlashProgEraseSector failed", "SPI Flash Erase Successful"
+40003df8	SpiFlash_WaitReady	func	WREN+RDSR loop until (SR&3)==2; "SPI WR_ENABLE command failed" (alt: SpiFlash_WaitIdle)
+40003ec8	SpiFlash_WritePages	func	PP (02) 256-B pages, 24-bit address
+40003fb0	Hid_ClassRequestHandler	func	HID GET_DESCRIPTOR(0x22)/GET_REPORT/SET_REPORT on iface 2; FW update FB/FF/FA; "SPI_BurnFirmwareStart"
+400043f8	SpiFlash_ReadPages	func	READ (03) 256-B chunks; "SPI READ command failed"
+400044e8	SpiFlash_Write	func	len!=0 wrapper of SpiFlash_WritePages (src, addr, len)
+400044fc	SpiFlash_Read	func	len!=0 wrapper of SpiFlash_ReadPages (dst, addr, len)
+40004510	Isp_SpiWriteData	func	CyU3PSpiTransmitWords to ISP; "SPI Write failed 0x%X"
+4000453c	Cx3Profile_CaptureCurrentState	func	copies LED table + current UVC control values into profile struct 0x400301e0
+40004698	CyCx3_HandleUVCExtensionHIDRequests	func	the HID_Prod_Packet is 0x%x; vendor HID command dispatcher run by app thread on event 4; error string names it
+40005d58	CyCx3UvcAppLPMRqtCB	func	registered by CyU3PUsbRegisterLPMRequestCallback; returns CyTrue
+40005d60	CyCx3UvcAppProgressTimer	func	string [CyCx3UvcAppProgressTimer] CX3_DMA_RESET_EVENT set
+40005d98	Gpio_IntrCallback_IspIntr	func	GPIO 44 interrupt -> event flag 1 on 0x40034cc0 (ISP INTR line); registered by CyU3PGpioInit (alt: CyCx3GpioIntrCB)
+40005db4	HidOutChannel_DmaCallback	func	DMA cb type 8 (produce) -> event flag 4 on 0x40034ac4 (EP 0x08 OUT data for HID F5 ISP download) (alt: Cx3HidOutDmaCB)
+40005dd0	CyCx3UvcAppFrameStartTimer	func	string [CyCx3UvcAppFrameStartTimer] CX3_DMA_RESET_EVENT set
+40005e14	CyCx3UvcAppGpifCB	func	socket callback: strings GpifCB:WrapUp SCK0/SCK1 Err
+40005e88	CyCx3UvcAppDmaCallback	func	true entry (ldr r3 before push); DMA multichannel cb, string [CyCx3UvcAppDmaCallback] Frame complete
+40005e8c	CyCx3UvcAppDmaCallback_body	merge	Ghidra split body of 0x40005e88
+400061b4	CyU3PMipicsiGpifLoad	func	same switch as SDK cyu3mipi_gpif.c CyU3PMipicsiGpifLoad (bus 8/16/24, bufSize-1, /2, /3)
+40006278	Cx3SetFwVersionInfo	func	writes 4,9,7,0x16,0x16 to 0x400331a8 (FW 4.9, build 22/7/22)
+400062a8	Cx3SpiInit	func	CyU3PSpiInit + SetConfig 20 MHz (0x1312D00) 8-bit; string Spi Init Failed
+40006334	CyCx3AppErrorHandler	func	string Entering Error Handler, code will get stuck here
+40006358	CyCx3UvcApplnStart	func	strings AplnStrt/AppStart, App Start done; entry (12-B split)
+40006364	CyCx3UvcApplnStart_cont	merge	split body of 0x40006358
+40006754	CyCx3UvcApplnStop	func	string Appstop done
+40006928	CyCx3UvcAppUSBEventCB	func	strings [CyCx3UvcAppUSBEventCB]
+40006c4c	CyCx3UvcAppUSBSetupCB	func	true entry (2 ldr before push); registered by CyU3PUsbRegisterSetupCallback
+40006c54	CyCx3UvcAppUSBSetupCB_body	merge	Ghidra split body of 0x40006c4c
+40007540	Cx3SetGpifBusWidth	func	strings Setting Gpif bus width to 16/24; PibDeInit/MipicsiInitializePIB/GpifLoad
+4000767c	CyCx3IspSensorResetRelease	func	string ISP Sensor Reset Release successful/Err
+400076e0	Cx3SetUsbDescriptorsAndDma	func	strings AppInit:Set_SS/HS/BOS/DEVQUAL/CFG/STRNG_Dscr, SetEpConfig, DmaMultiChannelCreate
+40008264	Cx3GpifLoadAndRegisterCB	func	CyU3PMipicsiGpifLoad(24-bit, 0xd650 bulk/0x8fd0 iso), DmaSocketRegisterCallback(GpifCB)
+40008278	Cx3GpifLoadAndRegisterCB_cont	merge	split tail of 0x40008264
+400082e0	Cx3UpdateUsbDescriptors	func	strings CX3_Config_UpdateUSBDescriptors, USB Disconnected/Connected; called by HID B7 transfer-mode set
+400083b8	CyCx3UvcAppInit	func	strings AppInit:*Err, FW Version print, MUX_SEL flip, ISP boot
+40008988	CyCx3UvcAppDebugInit	func	CyU3PUartInit, UartSetConfig baud 0x1C200=115200 TX only, CyU3PDebugInit(3 UART socket, level 10)
+40008a00	CyCx3HandleDmaReset	func	string CyCx3HandleDmaReset (caller), Commit Buffer Failure, DMA Reset not proper, Dma ready for transfer
+40008d3c	Cx3LedStateApply	func	reads LED behaviour table 0x4003049e, blink via thread suspend, calls ISP LED write 0x40012118
+40008dc0	CyCx3UvcAppThreadEntry	func	thread entry of 30:UVC_app_thread (CyFxApplicationDefine); strings [CyCx3UvcAppThread_Entry]
+400095c4	CyFxApplicationDefine	func	SDK1.3.4 callref call from CyU3PSysThreadEntry
+400096a0	CyFxMain	func	calls CyU3PDeviceInit(clk 400MHz), CyU3PDeviceCacheControl(1,0,0), ConfigureIOMatrix(gpioSimpleEn[1]=0x43000), _tx_initialize_kernel_enter
+40009744	Cx3AddUncompressedFrameDescs	func	copies UYVY frame descriptor templates (0x22 two-rate / 0x1e one-rate) (alt: CfgDesc_AddFrameDescsA)
+40009930	Cx3AddMjpegFrameDescs	func	copies MJPEG frame descriptor templates (alt: CfgDesc_AddFrameDescsB)
+40009b1c	Cx3SetFrameSlot	func	maps mode byte 1..5 to (uncompressed,mjpeg) enable via tables 0x40014ff0/0x40015044 (alt: CfgDesc_SetFormatSlot)
+40009bcc	Cx3CalcConfigDescLength	func	computes VS and config wTotalLength from video mode bytes (alt: CfgDesc_ComputeLengths)
+40009ce4	Cx3BuildSsConfigDesc	func	assembles SS config descriptor from templates (bulk/iso, codec mask) (alt: CfgDesc_BuildConfig)
+40009ffc	CyCx3RetainUvcControls	func	strings ****Retaining Processing/Camera unit controls- FrontCam**** (alt: UvcApplyAllControls)
+4000a124	UvcReapplyControlsOnStream	func	called 0x40006688; if arg && !0x40032f3c: UvcApplyAllControls, toggles AE mode 2->4 if not auto
+4000a17c	UvcVc_RequestErrorCodeCtrl	func	unit 0 CS 2 from dispatcher 0x4000f7dc; GET_CUR returns glUvcRequestErrorCode 0x4003333a ("glerrorstatus")
+4000a1d8	UvcXu06_JpegQuality	func	XU sel 6 (not advertised); "XU JPEG Q"; ISP call stub 0x40011fc8 (value only stored in 0x4003228a)
+4000a3b4	UvcXu08_AeMeteringMode	func	XU sel 8; "XU AE mode ctrl", "AE metering mode"; CyCx3_Isp_XUAEMeteringModeCtrl (cat3 byte1)
+4000a5d4	UvcXu07_FlickerDetectMode	func	XU sel 7 (not advertised); "XU Flicker mode ctrl"; ISP stub 0x400120d8
+4000a818	UvcXu09_AwbLock	func	XU sel 9 (not advertised); "XU AWB Lock ctrl"; ISP stub
+4000aa5c	UvcXu10_CafScanRange	func	XU sel 10 (not advertised); "XU CAF Scan Range"; ISP stub
+4000aca0	UvcXu11_MfPresetLensPos	func	XU sel 11 (not advertised); "XU MF Preset Lens Pos"; ISP stub
+4000af34	UvcXu03_Roi	func	XU sel 3 (not advertised); "XU ROI bRequest", "ROI control center weighed mode"; ISP calls are stubs
+4000b700	UvcXu12_AfModeSel	func	XU sel 12 (not advertised); "XU AF mode sel"; ISP stub
+4000b944	UvcXu13_AwbPreset	func	XU sel 13 (not advertised); "XU AWB Preset mode"; ISP stub then reads AWB mode
+4000bb18	UvcXu14_CafLock	func	XU sel 14 (not advertised); "XU CAF Lock"; ISP stub
+4000bd30	UvcXu15_LedFlash	func	XU sel 15 (not advertised); "XU LED flash"; ISP cat 0x0D byte 0x6F
+4000bf80	UvcXu16_FwVersion	func	XU sel 16 (not advertised, GET only, 41 B); "XU FW Version Get Cur"; ISP version string 0x400333ec + CX3 4.9 + "Jul" 22 20 18
+4000c150	UvcXu19_ServiceMode	func	XU sel 19; "Erasing SPI_APP_START_ADDR and rebooting": SET_CUR (any value) = SPI 64 KB block erase at 0x20000 (opcode D8) + CyU3PCx3DeviceReset
+4000c398	UvcXu18_NoiseReduction	func	XU sel 18; "XU Noise Reduction"; CyCx3_Isp_XUNoiseReductionCtrl (cat2 byte 0x0C)
+4000c5d4	UvcXu25_AeLock	func	XU sel 25; "XU AE Lock Status"; Isp_AeLockControl (cat3 byte0 + apply cat3 byte 0x0D)
+4000c828	UvcCt_AeMode	func	CT CS 2 (dispatcher case 0); table 0x40031f32; SET accepts 2/4 then UvcApplyAllControls; string "AE Set Cur"
+4000ca1c	UvcCt_ExposureTimeAbs	func	CT CS 4 (r2=0, 100us units, table 0x400320fc) and XU sel 20 (r2=1, 50us units, table 0x400320b0); "ExpAbs Set Cur"
+4000cca8	UvcXu21_AeSpeed	func	XU sel 21; "AEspeed Set Cur"; table 0x40032374 (0..100 def 60); Cfg_SetAeSpeed + CyCx3_Isp_AESpeedControl (cat3 byte3); GET_CUR bug returns saturation cur
+4000ce98	UvcXu26_AeCurrentValue	func	XU sel 26 (GET only, 4 B); true entry 0x4000ce98; "AECurrentValue Get CUR"; ISP cat3 bytes 0x22-0x25
+4000cfe4	UvcXu27_AeTargetValue	func	XU sel 27 (GET only, 4 B); true entry 0x4000cfe4; "AEGetTargetValue Get CUR"; ISP cat3 bytes 0x26-0x29
+4000d130	UvcXu28_PlfMode	func	XU sel 28; true entry 0x4000d130; "PLFmode Get/Set CUR"; RAM byte 0x40032bb4 only; SET does not read EP0 data
+4000d2bc	UvcCt_FocusAbs	func	CT CS 6; true entry 0x4000d2bc (cmp precedes push; dispatcher branches there); ISP call is stub 0x40011710; "ManualFocus Set Cur"
+4000d4f0	UvcCt_FocusAuto	func	CT CS 8; ISP stub 0x40011718; "AutoFocus Set Cur"
+4000d710	UvcCt_RegionOfInterest	func	CT CS 0x14; "ROI size Get ..."; ISP calls are stubs
+4000dae8	UvcPu_BacklightComp	func	PU CS 1; table 0x40032120 (0..1); ISP stub 0x40011ba0; "BacklightCompensation"
+4000dd64	UvcPu_Brightness	func	PU CS 2; true entry 0x4000dd64; table 0x400321d6 (0..255 def 128); CyCx3_Isp_BrightnessControl; "Brightness Set Cur"
+4000dfa4	UvcPu_Contrast	func	PU CS 3; true entry 0x4000dfa4; table 0x40031fee (0..10 def 3); "Contrast Set Cur"
+4000e1b8	UvcPu_PowerLineFreq	func	PU CS 5; table 0x400321fb (0..2 def 2); ISP cat3 byte6; "Flicker Mode Set Cur ... PLFmode"
+4000e3ec	UvcPu_Saturation	func	PU CS 7; table 0x40032114 (0..63 def 35); "Saturation Set Cur"
+4000e618	UvcPu_Sharpness	func	PU CS 8; table 0x40031f44 (0..4 def 2); "Sharpness Set Cur"
+4000e8a4	UvcCt_ZoomAbs	func	CT CS 0x0B; true entry 0x4000e8a4; table 0x40032386 (1..31); CyCx3_Isp_ZoomControl; "Zoom Set Cur"
+4000eb34	UvcCt_RollAbs	func	CT CS 0x0F; ISP stub 0x400117a0; "Roll Set Cur"
+4000edc0	UvcPu_WbTempAuto	func	PU CS 0x0B; table 0x40031f56; CyCx3_Isp_AwbModeControl; "AWB Set Cur"
+4000f00c	UvcPu_WbTemperature	func	PU CS 0x0A; table 0x4003204e (2800..12500 step 100 def 5000); CyCx3_Isp_MWBTempValue; "MWB Temp Set Cur"
+4000f320	UvcVc_RequestDispatch	func	called from USB setup CB 0x4000741c for class req to iface 0 when glIspBootDone; r0=wIndex,r1=wValue,r2=bRequest; 3 jump tables by unit 1/2/3 (strings "[!UVC]VC:T ID", "VC XU:T ID"); "UVC Locked!!" gate
+4000f810	Cx3GetResConfig	func	strings [Get_Res_Config]; looks up mode tables 0x400326d8 / 0x40032648 (alt: UvcGetResConfig)
+4000fa94	Cx3UvcFillProbeCtrl	func	fills 0x22-byte probe/commit reply (GET_CUR/MIN/MAX/DEF) (alt: UvcProbeFillFromResConfig)
+4000fb34	Cx3SetStillResolution	func	string *Still image Set Resolution* (alt: UvcSetStillResolution)
+4000fc40	Cx3SetVideoResolution	func	strings Entering Set Video Resolution..., Frame timer set at (alt: UvcSetVideoResolution)
+4000fef8	CyU3PToolChainInit	func	SDK1.3.4 callref call from CyU3PFirmwareEntry
+4000ffbc	CyU3PUndefinedHandler	label	SDK1.3.4 dataref ref from __cyu3p_exception_vectors
+4000ffd4	CyU3PPrefetchHandler	label	SDK1.3.4 dataref ref from __cyu3p_exception_vectors
+4000ffd8	CyU3PAbortHandler	label	SDK1.3.4 dataref ref from __cyu3p_exception_vectors
+4000fff0	tx_application_define	func	SDK1.3.4 callref call from _tx_initialize_kernel_enter
+4000fff4	CyU3PMemInit	func	SDK1.3.4 callref call from CyU3PApplicationDefine
+4001003c	CyU3PMemAlloc	func	SDK1.3.4 callref call from CyU3PApplicationDefine
+40010108	CyU3PMemFree	func	frees CyU3PMemAlloc blocks (guard words 0x4658334D/0x454E444D, _tx_byte_release); inferred SDK
+400101d8	CyU3PMemSet	func	SDK1.3.4 callref call from CyU3PDmaApplicationDefine
+40010224	CyU3PMemCopy	func	SDK1.3.4 callref call from CyU3PDebugPrint
+4001035c	CyU3PDmaBufferInit	func	SDK1.3.4 callref call from CyU3PDmaApplicationDefine
+400103f0	CyU3PDmaBufferDeInit	func	inferred: cyfxtx.c source order (between CyU3PDmaBufferInit and CyU3PDmaBufferAlloc), void, takes the buffer mutex
+4001046c	CyU3PDmaBufferAlloc	func	SDK1.3.4 callref call from CyU3PDmaDscrChainCreate
+40010630	CyU3PDmaBufferFree	func	SDK1.3.4 callref call from CyU3PDmaChannelDestroy
+400107b4	CyU3PFreeHeaps	func	SDK1.3.4 callref call from CyU3PDeviceReset
+40010800	Isp_GetIntrEvent	func	event flag 1 on 0x40034cc0 with timeout
+40010828	Isp_WaitInterrupt	func	INTR High, Time taken = %d
+40010880	CyCx3_Isp_CategoryReg_I2c_Read	func	I2C 0x1F: [05 01 cat byte n] then read n+1; "CyCx3_Isp_CategoryReg_I2c_Read ... FAILED"
+40010970	Isp_WaitIntrCheckFactor	func	wait ISP INTR then read INT_FACTOR 0x00/0x1C == expected
+400109ac	Isp_WaitIntrRetryCheckFactor	func	[CX3<-ISP] WaitforInterrupt to high = %d
+40010a44	CyCx3_Isp_CategoryReg_I2c_Write	func	I2C 0x1F: [n+4 02 cat byte data..]; "CyCx3_Isp_CategoryReg_I2c_Write ... FAILED"
+40010b24	Isp_WriteCat0DTableReg	func	writes entry idx of table 0x40017711 (cat 0x0D regs 0x6D-0x77)
+40010b58	Isp_I2cMemoryWrite	func	I2C 0x1F: [00 04 addr32 len16 data]; "ISP I2C Write Failed addr=0x%x"
+40010c34	Isp_I2cMemoryRead	func	I2C 0x1F: [00 03 addr32 len16] then read; "ISP I2C ROM Read Address"
+40010d58	CyCx3_Isp_SetResolution	func	Entering Set resolution, "The Full Res ID", "ldcEN set failed"
+40010f34	Isp_StillCaptureStart	func	sys mode 0x00/0x0B=9, wait INT 8, 0x0C/0x09=1 (inferred)
+40010f9c	Isp_StillCaptureFinish	func	;----- Get Capture Image Failed; back to monitor mode
+40010ffc	Isp_StillCaptureSetup	func	writes 0x01/0x03,0x01/0x01=0x28,0x01/0x07... (inferred)
+400110cc	Isp_EnterParameterMode	func	0x00/0x0B=1, wait INT factor 1 (or 0x0D/0x00=0 in test mode)
+40011128	Isp_EnterMonitorMode	func	0x00/0x0B=2, wait INT factor 1 (or 0x0D/0x00=1 in test mode)
+40011184	CyCx3_Isp_AEModeControl	func	[CyCx3_Isp_AEModeControl] start
+4001126c	CyCx3_Isp_ManualExposureControl	func	[CyCx3_Isp_ManualExposureControl] start
+40011334	CyCx3_Isp_AECheckStatus	func	polls 0x02/0x27 until !=1; app thread "CyCx3_Isp_AECheckStatus failed"
+400113c0	CyCx3_Isp_AwbModeControl	func	[CyCx3_Isp_AwbModeControl] start
+400114a4	CyCx3_Isp_MWBTempValue	func	[CyCx3_Isp_MWBTempValue] start
+400115a0	CyCx3_Isp_AwbCheckStatus	func	polls 0x02/0x28 until !=1; app thread "CyCx3_Isp_AwbCheckStatus failed"
+4001162c	Isp_WaitIntrFactorAndAck	func	WaitforInterrupt failed, Error = 0x%x, Timeout value = %d; writes 0x00/0x10=0xED
+40011710	Isp_FocusAbs_Stub	func	mov r0,#0; bx lr; called by UvcCt_FocusAbs (alt: Isp_Unimplemented_40011710)
+40011718	Isp_FocusAuto_Stub	func	mov r0,#0; bx lr; called by UvcCt_FocusAuto, UvcXu11 (alt: Isp_Unimplemented_40011718)
+40011720	Isp_Roi_Stub1	func	mov r0,#0; bx lr; ROI handlers (alt: Isp_Unimplemented_40011720)
+40011728	Isp_Roi_Stub2	func	mov r0,#0; bx lr; ROI handlers (alt: Isp_Unimplemented_40011728)
+40011730	CyCx3_Isp_ZoomControl	func	[CyCx3_Isp_ZoomControl] start
+400117a0	Isp_Roll_Stub	func	mov r0,#0; bx lr; UvcCt_RollAbs (alt: Isp_Unimplemented_400117a0)
+400117a8	CyCx3_Isp_BrightnessControl	func	[CyCx3_Isp_BrightnessControl] start
+40011864	CyCx3_Isp_ContrastControl	func	[CyCx3_Isp_ContrastControl] start
+400118d4	CyCx3_Isp_PowerLineFreqControl	func	inferred from caller UvcPu_PowerLineFreq; ISP cat3 byte6, apply cat3 0x0D
+40011930	CyCx3_Isp_SaturationControl	func	[CyCx3_Isp_SaturationControl] start
+400119a0	CyCx3_Isp_AESpeedControl	func	[CyCx3_Isp_AESpeedControl] start
+40011a10	Isp_GetAeCurrentValue	func	reads 0x03/0x22,0x23,0x24,0x25 as u32 (UVC "AECurrentValue"; inferred) (alt: CyCx3_Isp_GetAeCurrentValue)
+40011aa0	Isp_GetAeTargetValue	func	reads 0x03/0x26,0x27,0x28,0x29 as u32 (UVC "AEGetTargetValue"; inferred) (alt: CyCx3_Isp_GetAeTargetValue)
+40011b30	CyCx3_Isp_SharpnessControl	func	[CyCx3_Isp_SharpnessControl] start
+40011ba0	Isp_Backlight_Stub	func	mov r0,#0; bx lr; UvcPu_BacklightComp (alt: Isp_Unimplemented_40011ba0)
+40011ba8	CyCx3_Isp_GetFirmwareVersion	func	0x0F/0x57=1, I2C mem read 0x20 B @ISP 0x18001000 -> 0x400333ec; "ISP FW Version:%d.%d"
+40011c44	CyCx3_Isp_Camera_Firmware_Start	func	Rom boot false:, checks 0x0F/0x10==1, writes 0x0F/0x12=1 (CAM_START), waits INT
+40011cf8	CyCx3_ISP_Micro_Code_Init	func	16 KB flash 0x60100 -> ISP mem 0x01000100 via I2C, 1 KB chunks; "Finished ISP Microboot Firmware Download"
+40011e30	CyCx3_Isp_DisplaySensorColourBars	func	writes 0x0D/0x1D (HID F2; error string)
+40011ec4	CyCx3_Isp_DisplayIspColourBars	func	sets 0x400333e8 test-pattern flag (HID F1; error string)
+40011f5c	Isp_SetCat00Reg15Data	func	sets data of descriptor 0x00/0x15 to 7 (no I2C write)
+40011f74	Isp_AeLockControl	func	0x03/0x00 get/set + 0x03/0x0D=1 apply (used by XU AE lock; inferred) (alt: CyCx3_Isp_AeLockControl)
+40011fc8	Isp_JpegQuality_Stub	func	mov r0,#0; bx lr; UvcXu06 (alt: Isp_Unimplemented_40011fc8)
+40011fd0	CyCx3_Isp_XUAEMeteringModeCtrl	func	[CyCx3_Isp_XUAEMeteringModeCtrl] start
+40012054	CyCx3_Isp_XUNoiseReductionCtrl	func	[CyCx3_Isp_XUNoiseReductionCtrl] start
+400120d8	Isp_XuFlicker_Stub	func	mov r0,#0; bx lr; UvcXu07 (alt: Isp_Unimplemented_400120d8)
+400120e0	Isp_AwbLock_Stub	func	mov r0,#0; bx lr; UvcXu09 (alt: Isp_Unimplemented_400120e0)
+400120e8	Isp_CafScanRange_Stub	func	mov r0,#0; bx lr; UvcXu10 (alt: Isp_Unimplemented_400120e8)
+400120f0	Isp_MfPreset_Stub	func	mov r0,#0; bx lr; UvcXu11 (alt: Isp_Unimplemented_400120f0)
+400120f8	Isp_XuRoi_Stub	func	mov r0,#0; bx lr; UvcXu03 (alt: Isp_Unimplemented_400120f8)
+40012100	Isp_AfMode_Stub	func	mov r0,#0; bx lr; UvcXu12 (alt: Isp_Unimplemented_40012100)
+40012108	Isp_AwbPreset_Stub	func	mov r0,#0; bx lr; UvcXu13 (alt: Isp_Unimplemented_40012108)
+40012110	Isp_CafLock_Stub	func	mov r0,#0; bx lr; UvcXu14 (alt: Isp_Unimplemented_40012110)
+40012118	CyCx3_Isp_LedFlashControl	func	caller UvcXu15; ISP cat 0x0D byte 0x6F = (v!=0) (alt: Isp_Cat0DReg6FBoolControl)
+40012160	Isp_CheckFlashFwVersionNeedsOta	func	Flash ISP FW Version, "Required to OTA ? (%s)": compares flash 0x64100 header with running ISP, reads flag 0x5FD00
+40012338	CyCx3_ISP_Micro_Code_boot	func	Starting ISP Micro Boot..., "Time taken from ISP boot"
+400124fc	SpiFlash_WaitReady2	func	duplicate of SpiFlash_WaitReady
+400125cc	Isp_WriteOtaFlag	func	page-program 1 byte at flash 0x05FD00
+40012688	Isp_Download2MFirmware	func	Starting 2M ISP Firmware download: flash 0x64100-0x2634FF in 0x1400 B chunks -> ISP over SPI (GPIO26=0)
+40012968	_tx_thread_system_return	func	SDK1.3.4 bytes80 call from _tx_thread_relinquish
+400129b8	_tx_thread_schedule	func	SDK1.3.4 bytes116 call from _tx_initialize_kernel_enter
+40012a2c	_tx_timer_interrupt	func	SDK1.3.4 bytes240 libcyu3threadx.a:tx_timer_interrupt.o
+40012acc	_tx_timer_interrupt_process	func	inferred: ThreadX ARM9 timer ISR tail, calls _tx_timer_expiration_process and _tx_thread_time_slice
+40012b1c	_tx_initialize_low_level	func	SDK1.3.4 bytes60 call from _tx_initialize_kernel_enter
+40012b58	_tx_thread_stack_build	func	SDK1.3.4 bytes120 call from _tx_thread_create
+40012bd0	memcpy	func	word-optimised byte copy (dst, src, n) (alt: App_MemCopy)
+40012cc0	memset	func	word-optimised fill (dst, val, n) (alt: App_MemSet)
+40012db4	strcpy	func	SDK1.3.4 callref call from MyDebugSNPrint
+40012ea4	strlen	func	SDK1.3.4 callref call from MyDebugSNPrint
+40012f04	__udivsi3	func	SDK1.3.4 bytes244 libgcc.a:_udivsi3.o
+40012ff8	__aeabi_uidivmod	func	SDK1.3.4 bytes32 call from CyFx3SetCpuFreq
+40013018	__aeabi_idiv0	func	SDK1.3.4 callref call from __aeabi_uidiv
+400139d0	CyCx3GpifConfig	label	CyU3PGpifConfig_t used by CyU3PMipicsiGpifLoad (inferred)
+40014e35	glFrameInterval60	label	166666 (60 fps) used when only 60 fps is enabled
+40014e39	glBOSDscr	label	05 0F 16 00 02 (USB2 ext LPM + SS cap); SetDesc(7)
+40014e60	glMsOsExtPropDscr	label	ext properties SelectiveSuspendEnabled=1
+40014ec0	glManufacturerDscr	label	string 1 Elgato
+40014ece	glHSDeviceDscr	label	USB 2 stub device: PID 0077, iProduct 10; SetDesc(1)
+40014ee0	glSSDeviceDscr	label	12 01 00 03 ... VID 0FD9 PID 0078 bcdDevice 0409; SetDesc(0)
+40014f00	glMsOsStringDscr	label	MSFT100, vendor code 0x05
+40014f20	glStrUsb3Required	label	string 10 USB3-REQUIRED-FOR-FACECAM
+40014f54	glConfigStrHS	label	string 4 USB-2.1
+40014f64	glDevQualDscr	label	SetDesc(2)
+40014f6e	glStrFrontCam	label	string 6 CX3 SNI - Front Camera
+40014f9c	glStrRearCam	label	string 7 CX3 SNI - Rear Camera (unused)
+40014fc8	glStrIrCam	label	string 9 CX3 SNI - IR Camera (unused)
+40014ff5	glStrHid	label	string 8 CX3 HID Interface
+40015019	glFSConfigDscr	label	empty config (0 interfaces); SetDesc(3)
+40015022	glProductDscr	label	string 2 Elgato Facecam
+40015040	glLangIdDscr	label	string 0
+40015049	glConfigStrFS	label	string 5 USB-1.1
+40015059	glConfigStrSS	label	string 3 USB-3.0
+400183e0	CyU3PSysDisableDCache	func	SDK1.3.4 bytes24 call from CyU3PDeviceCacheControl
+400183f8	CyU3PSysDisableCacheMMU	func	SDK1.3.4 bytes44 libcyfxapi.a:cyu3mmu.o
+40018424	CyU3PSysCleanDCache	func	SDK1.3.4 bytes12 call from CyU3PSysEnterSuspendMode
+40018430	CyU3PSysClearDCache	func	SDK1.3.4 bytes12 call from CyU3PDeviceCacheControl
+4001843c	CyU3PSysFlushIRegion	func	SDK1.3.4 bytes56 libcyfxapi.a:cyu3mmu.o
+40018474	CyU3PSysClearDRegion	func	SDK1.3.4 bytes56 call from CyU3PDmaDscrGetConfig
+400184ac	CyU3PSysCleanDRegion	func	SDK1.3.4 bytes56 call from CyU3PDmaChannelCommitBuffer
+400184e4	CyU3PSysFlushDRegion	func	SDK1.3.4 bytes56 call from CyU3PDmaChannelDiscardBuffer
+4001851c	CyU3PSysCacheIRegion	func	SDK1.3.4 bytes164 libcyfxapi.a:cyu3mmu.o
+400185c0	CyU3PSysCacheDRegion	func	SDK1.3.4 bytes160 libcyfxapi.a:cyu3mmu.o
+40018660	CyU3PSysUnlockICache	func	SDK1.3.4 bytes16 libcyfxapi.a:cyu3mmu.o
+40018670	CyU3PSysUnlockDCache	func	SDK1.3.4 bytes16 libcyfxapi.a:cyu3mmu.o
+40018680	__cyu3p_exception_vectors	func	SDK1.3.4 bytes76 libcyfxapi.a:cyu3entry_armcc.o
+400186a0	__CyU3PSWIHandler	func	SDK1.3.4 callref call from __cyu3p_exception_vectors
+400186a4	__CyU3PReservedHandler	func	SDK1.3.4 callref call from __cyu3p_exception_vectors
+400186a8	__CyU3PFiqHandler	func	SDK1.3.4 callref call from __cyu3p_exception_vectors
+400186cc	CyU3PCx3DeviceReset	func	SDK1.3.4 bytes268 libcyu3mipicsi.a:cyu3mipicsi.o
+400187d8	CyU3PMipicsiInit	func	SDK1.3.4 bytes204 libcyu3mipicsi.a:cyu3mipicsi.o
+400188a8	CyU3PMipicsiInitializeI2c	func	SDK1.3.4 bytes128 libcyu3mipicsi.a:cyu3mipicsi.o
+40018930	CyU3PMipicsiInitializePIB	func	SDK1.3.4 bytes56 libcyu3mipicsi.a:cyu3mipicsi.o
+40018968	CyU3PMipicsiRegisterRead	func	SDK1.3.4 bytes132 call from CyU3PCx3DeviceReset
+400189ec	CyU3PMipicsiRegisterWrite	func	SDK1.3.4 bytes120 call from CyU3PCx3DeviceReset
+40018a64	CyU3PMipicsiReset	func	SDK1.3.4 bytes352 call from CyU3PMipicsiInit
+40018bd0	CyU3PMipicsiSetIntfParams	func	SDK1.3.4 bytes1084 libcyu3mipicsi.a:cyu3mipicsi.o
+40019014	CyU3PMipicsiSetPhyTimeDelay	func	SDK1.3.4 bytes128 libcyu3mipicsi.a:cyu3mipicsi.o
+40019098	CyU3PMipicsiSetSensorControl	func	SDK1.3.4 bytes180 libcyu3mipicsi.a:cyu3mipicsi.o
+40019150	CyU3PMipicsiSleep	func	SDK1.3.4 bytes168 call from CyU3PMipicsiInit
+400191fc	CyU3PMipicsiWakeup	func	SDK1.3.4 bytes116 libcyu3mipicsi.a:cyu3mipicsi.o
+40019274	CyU3PGpioInit	func	SDK1.3.4 bytes256 libcyu3lpp.a:cyu3gpio.o
+40019380	CyU3PGpioInt_Handler	func	SDK1.3.4 bytes336 libcyu3lpp.a:cyu3gpio.o
+400194d8	CyU3PGpioSetSimpleConfig	func	SDK1.3.4 bytes196 call from CyU3PI2cErrorRecovery
+400195a4	CyU3PGpioSetValue	func	SDK1.3.4 bytes156 call from CyU3PMipicsiReset
+4001964c	CyU3PUartInit	func	SDK1.3.4 bytes164 libcyu3lpp.a:cyu3uart.o
+400196fc	CyU3PUartInt_ThreadHandler	func	SDK1.3.4 bytes236 libcyu3lpp.a:cyu3uart.o
+400197f0	CyU3PUartSetConfig	func	SDK1.3.4 bytes404 libcyu3lpp.a:cyu3uart.o
+4001999c	CyU3PUartTxSetBlockXfer	func	SDK1.3.4 bytes120 libcyu3lpp.a:cyu3uart.o
+40019a1c	CyU3PI2cErrorRecovery	func	SDK1.3.4 bytes416 call from CyU3PI2cReceiveBytes
+40019bc0	CyU3PI2cInit	func	SDK1.3.4 bytes324 call from CyU3PMipicsiInitializeI2c
+40019d18	CyU3PI2cInt_ThreadHandler	func	SDK1.3.4 bytes260 libcyu3lpp.a:cyu3i2c.o
+40019e24	CyU3PI2cReceiveBytes	func	SDK1.3.4 bytes436 call from CyU3PMipicsiRegisterRead
+40019fe0	CyU3PI2cSetConfig	func	SDK1.3.4 bytes416 call from CyU3PMipicsiInitializeI2c
+4001a194	CyU3PI2cTransmitBytes	func	SDK1.3.4 bytes544 call from CyU3PMipicsiRegisterWrite
+4001a3bc	MyI2cSendCommand	func	SDK1.3.4 bytes228 call from CyU3PI2cReceiveBytes
+4001a4a4	CyU3PSpiInit	func	SDK1.3.4 bytes176 libcyu3lpp.a:cyu3spi.o
+4001a568	CyU3PSpiInt_ThreadHandler	func	SDK1.3.4 bytes212 libcyu3lpp.a:cyu3spi.o
+4001a644	CyU3PSpiReceiveWords	func	SDK1.3.4 bytes520 libcyu3lpp.a:cyu3spi.o
+4001a854	CyU3PSpiResetFifo	func	SDK1.3.4 bytes152 call from CyU3PSpiReceiveWords
+4001a8ec	CyU3PSpiSetConfig	func	SDK1.3.4 bytes540 libcyu3lpp.a:cyu3spi.o
+4001ab18	CyU3PSpiSetSsnLine	func	SDK1.3.4 bytes164 libcyu3lpp.a:cyu3spi.o
+4001abc4	CyU3PSpiTransmitWords	func	SDK1.3.4 bytes532 libcyu3lpp.a:cyu3spi.o
+4001ade0	CyU3PDmaChannelAcquireLock	func	SDK1.3.4 bytes84 call from CyU3PDmaChannelCacheControl
+4001ae1c	CyU3PDmaChannelAcquireLock_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaChannelAcquireLock)
+4001ae3c	CyU3PDmaChannelCacheControl	func	SDK1.3.4 bytes64 call from CyU3PDebugInit
+4001ae7c	CyU3PDmaChannelCommitBuffer	func	SDK1.3.4 bytes636 call from CyU3PDebugPrint
+4001b0fc	CyU3PDmaChannelCreate	func	SDK1.3.4 bytes1616 call from CyU3PDebugInit
+4001b10c	CyU3PDmaChannelCreate_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaChannelCreate)
+4001b76c	CyU3PDmaChannelDestroy	func	SDK1.3.4 bytes652 call from CyU3PDebugInit
+4001ba00	CyU3PDmaChannelDiscardBuffer	func	SDK1.3.4 bytes712 libcyfxapi.a:cyu3channel.o
+4001bccc	CyU3PDmaChannelGetBuffer	func	SDK1.3.4 bytes672 call from CyU3PDebugInit
+4001bcd8	CyU3PDmaChannelGetBuffer_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaChannelGetBuffer)
+4001bf70	CyU3PDmaChannelReset	func	SDK1.3.4 bytes820 call from CyU3PDebugPrint
+4001c2a8	CyU3PDmaChannelResumeUsbConsumer	func	SDK1.3.4 bytes88 call from CyU3PUsbSendEP0Data
+4001c300	CyU3PDmaChannelSendData	func	SDK1.3.4 bytes372 call from CyU3PUsbSendEP0Data
+4001c47c	CyU3PDmaChannelSetXfer	func	SDK1.3.4 bytes796 call from CyU3PDebugInit
+4001c798	CyU3PDmaChannelSetupRecvBuffer	func	SDK1.3.4 bytes448 call from CyU3PUsbGetEP0Data
+4001c7a4	CyU3PDmaChannelSetupRecvBuffer_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaChannelSetupRecvBuffer)
+4001c960	CyU3PDmaChannelSuspendUsbConsumer	func	SDK1.3.4 bytes200 call from CyU3PUsbSendEP0Data
+4001ca28	CyU3PDmaChannelWaitForCompletion	func	SDK1.3.4 bytes248 call from CyU3PUsbSendEP0Data
+4001cb20	CyU3PDmaChannelWaitForRecvBuffer	func	SDK1.3.4 bytes364 call from CyU3PUsbGetEP0Data
+4001cb2c	CyU3PDmaChannelWaitForRecvBuffer_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaChannelWaitForRecvBuffer)
+4001cc8c	CyU3PDmaConfigureSockets_TypeManual	func	SDK1.3.4 bytes240 call from CyU3PDmaChannelCreate
+4001cd7c	CyU3PDebugApplicationDefine	func	SDK1.3.4 bytes220 call from CyU3PApplicationDefine
+4001ce58	CyU3PDebugInit	func	SDK1.3.4 bytes316 libcyfxapi.a:cyu3debug.o
+4001cfac	CyU3PUsbSetOTGIntHandler	func	SDK1.3.4 bytes12 libcyfxapi.a:cyu3usbpp.o
+4001cfbc	CyU3PDebugPrint	func	SDK1.3.4 bytes528 call from CyU3PCx3DeviceReset
+4001d1dc	CyU3PDebugThreadEntry	func	SDK1.3.4 bytes200 libcyfxapi.a:cyu3debug.o
+4001d2b8	MyDebugSNPrint	func	SDK1.3.4 bytes564 call from CyU3PDebugPrint
+4001d4ec	CyU3PDmaDscrGetConfig	func	SDK1.3.4 bytes88 call from CyU3PDmaChannelCommitBuffer
+4001d508	CyU3PDmaDscrGetConfig_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaDscrGetConfig)
+4001d548	CyU3PDmaDscrSetConfig	func	SDK1.3.4 bytes104 call from CyU3PDmaChannelCommitBuffer
+4001d57c	CyU3PDmaDscrSetConfig_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaDscrSetConfig)
+4001d5b8	CyU3PDeviceCacheControl	func	SDK1.3.4 bytes124 libcyfxapi.a:cyu3device.o
+4001d5cc	CyU3PDeviceCacheControl_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDeviceCacheControl)
+4001d638	CyU3PDeviceInit	func	SDK1.3.4 bytes1092 libcyfxapi.a:cyu3device.o
+4001dae4	CyU3PDeviceReset	func	SDK1.3.4 bytes92 call from CyU3PCx3DeviceReset
+4001db48	CyU3PSysSetupMMU	func	SDK1.3.4 callref call from CyU3PFirmwareEntry
+4001db74	CyU3PDmaApplicationDefine	func	SDK1.3.4 bytes332 call from CyU3PApplicationDefine
+4001dcc0	CyU3PDmaMsgSend	func	SDK1.3.4 bytes24 libcyfxapi.a:cyu3dma.o
+4001dcdc	CyU3PDmaMultiChannelHandleError	func	SDK1.3.4 bytes228 call from CyU3PDmaThreadEntry
+4001ddc0	CyU3PDmaSetUsbSocketMult	func	SDK1.3.4 bytes648 call from CyU3PUsbEPSetBurstMode
+4001e068	CyU3PDmaThreadEntry	func	SDK1.3.4 bytes5240 libcyfxapi.a:cyu3dma.o
+4001f4e4	CyU3PDmaUsbInEpGetChannel	func	SDK1.3.4 bytes80 call from CyU3PUsbSendEP0Data
+4001f540	CyU3PDmaUsbInEpGetMultiChannel	func	SDK1.3.4 bytes80 call from CyU3PUsbSendEP0Data
+4001f59c	CyU3PDmaUsbSockSetAvlEn	func	SDK1.3.4 bytes108 call from CyU3PDmaChannelCreate
+4001f60c	CyU3PDmaDscrChainCreate	func	SDK1.3.4 bytes616 call from CyU3PDmaChannelCreate
+4001f87c	CyU3PDmaDscrChainDestroy	func	SDK1.3.4 bytes204 call from CyU3PDmaChannelCreate
+4001f94c	CyU3PDmaDscrGet	func	SDK1.3.4 bytes180 call from CyU3PDmaChannelCreate
+4001fa04	CyU3PDmaDscrGetFreeCount	func	SDK1.3.4 bytes12 call from CyU3PDmaChannelCreate
+4001fa14	CyU3PDmaDscrListCreate	func	SDK1.3.4 bytes68 call from CyU3PDmaApplicationDefine
+4001fa5c	CyU3PDmaDscrPut	func	SDK1.3.4 bytes104 call from CyU3PDmaChannelDestroy
+4001fa74	CyU3PDmaDscrPut_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaDscrPut)
+4001fac8	CyU3PSetupStackPtrs	func	SDK1.3.4 bytes256 call from CyU3PFirmwareEntry
+4001fb84	CyU3PFirmwareEntry	func	SDK1.3.4 bytes68 libcyfxapi.a:cyu3entry_armcc.o
+4001fbc8	CyU3PGpifControlSWInput	func	SDK1.3.4 bytes28 libcyfxapi.a:cyu3gpif.o
+4001fbe8	CyU3PGpifDisable	func	SDK1.3.4 bytes204 libcyfxapi.a:cyu3gpif.o
+4001fcc4	CyU3PGpifLoad	func	SDK1.3.4 bytes620 libcyfxapi.a:cyu3gpif.o
+4001ff3c	CyU3PDmaSocketRegisterCallback	func	SDK1.3.4 bytes12 libcyfxapi.a:cyu3socket.o
+4001ff4c	CyU3PGpifSMSwitch	func	SDK1.3.4 bytes260 libcyfxapi.a:cyu3gpif.o
+40020058	CyU3PDeviceConfigureIOMatrix	func	SDK1.3.4 bytes36 libcyfxapi.a:cyu3iocfg.o
+40020064	CyU3PDeviceConfigureIOMatrix_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDeviceConfigureIOMatrix)
+4002007c	CyU3PDeviceGpioOverride	func	SDK1.3.4 bytes36 call from CyU3PI2cErrorRecovery
+4002008c	CyU3PDeviceGpioOverride_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDeviceGpioOverride)
+400200a0	CyU3PDeviceGpioRestore	func	SDK1.3.4 bytes36 call from CyU3PI2cErrorRecovery
+400200ac	CyU3PDeviceGpioRestore_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDeviceGpioRestore)
+400200c4	CyU3PIsGpioComplexIOConfigured	func	SDK1.3.4 callref call from CyU3PGpioInt_Handler
+400200cc	CyU3PIsGpioSimpleIOConfigured	func	SDK1.3.4 callref call from CyU3PGpioSetSimpleConfig
+400200d4	CyU3PIsGpioValid	func	SDK1.3.4 bytes16 call from CyU3PGpioSetSimpleConfig
+400200e4	CyU3PIsLppIOConfigured	func	SDK1.3.4 bytes40 call from CyU3PI2cInit
+4002010c	CyU3PGpioSetClock	func	SDK1.3.4 bytes172 call from CyU3PGpioInit
+400201bc	CyU3PI2cSetClock	func	SDK1.3.4 bytes136 call from CyU3PI2cInit
+40020250	CyU3PLppApplicationDefine	func	SDK1.3.4 bytes148 call from CyU3PApplicationDefine
+400202e4	CyU3PLppGpioBlockIsOn	func	SDK1.3.4 bytes12 call from CyU3PGpioInit
+400202f4	CyU3PLppInit	func	SDK1.3.4 bytes384 call from CyU3PGpioInit
+4002048c	CyU3PLppRestoreState	func	SDK1.3.4 bytes236 call from CyU3PDeviceInit
+40020588	CyU3PLppThreadEntry	func	SDK1.3.4 bytes212 libcyfxapi.a:cyu3lpp.o
+40020668	CyU3PSpiSetClock	func	SDK1.3.4 bytes136 call from CyU3PSpiInit
+400206fc	CyU3PUartSetClock	func	SDK1.3.4 bytes152 call from CyU3PUartInit
+400207a4	CyU3PSysBarrierSync	func	SDK1.3.4 bytes12 call from CyU3PDeviceCacheControl
+400207b0	CyU3PSysDisableICache	func	SDK1.3.4 bytes16 call from CyU3PDeviceCacheControl
+400207c0	CyU3PSysEnableDCache	func	SDK1.3.4 bytes16 call from CyU3PDeviceCacheControl
+400207d0	CyU3PSysEnableICache	func	SDK1.3.4 bytes20 call from CyU3PDeviceCacheControl
+400207e4	CyU3PSysEnableMMU	func	SDK1.3.4 bytes16 libcyfxapi.a:cyu3mmu.o
+400207f4	CyU3PSysFlushICache	func	SDK1.3.4 bytes12 call from CyU3PDeviceCacheControl
+40020800	CyU3PSysInitTCMs	func	SDK1.3.4 bytes20 libcyfxapi.a:cyu3mmu.o
+40020814	CyU3PSysLoadTLB	func	SDK1.3.4 bytes196 libcyfxapi.a:cyu3mmu.o
+400208b8	CyU3PSysLockTLBEntry	func	SDK1.3.4 bytes32 libcyfxapi.a:cyu3mmu.o
+400208dc	CyU3PDmaMultiChannelAcquireLock	func	SDK1.3.4 bytes84 call from CyU3PDmaMultiChannelCommitBuffer
+40020918	CyU3PDmaMultiChannelAcquireLock_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaMultiChannelAcquireLock)
+40020938	CyU3PDmaMultiChannelCommitBuffer	func	SDK1.3.4 bytes736 libcyfxapi.a:cyu3multichannel.o
+40020c1c	CyU3PDmaMultiChannelCreate	func	SDK1.3.4 bytes2636 libcyfxapi.a:cyu3multichannel.o
+40020c2c	CyU3PDmaMultiChannelCreate_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaMultiChannelCreate)
+40021668	CyU3PDmaMultiChannelDestroy	func	SDK1.3.4 bytes924 libcyfxapi.a:cyu3multichannel.o
+40021a10	CyU3PDmaMultiChannelGetBuffer	func	SDK1.3.4 bytes480 libcyfxapi.a:cyu3multichannel.o
+40021a1c	CyU3PDmaMultiChannelGetBuffer_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PDmaMultiChannelGetBuffer)
+40021bf4	CyU3PDmaMultiChannelReset	func	SDK1.3.4 bytes864 libcyfxapi.a:cyu3multichannel.o
+40021f5c	CyU3PDmaMultiChannelSetXfer	func	SDK1.3.4 bytes1168 libcyfxapi.a:cyu3multichannel.o
+400223f0	CyU3PDmaMultiConfigureSockets_TypeManyToOne	func	SDK1.3.4 bytes304 call from CyU3PDmaMultiChannelCreate
+40022520	CyU3PDmaMultiConfigureSockets_TypeOneToMany	func	SDK1.3.4 bytes312 call from CyU3PDmaMultiChannelCreate
+40022658	CyU3PDmaMultiChannelResumeUsbConsumer	func	SDK1.3.4 bytes88 call from CyU3PUsbSendEP0Data
+400226b0	CyU3PDmaMultiChannelSetWrapUp	func	SDK1.3.4 bytes128 libcyfxapi.a:cyu3multichannelutils.o
+40022730	CyU3PDmaMultiChannelSuspendUsbConsumer	func	SDK1.3.4 bytes224 call from CyU3PUsbSendEP0Data
+40022810	CyU3PPibApplicationDefine	func	SDK1.3.4 bytes264 call from CyU3PApplicationDefine
+40022918	CyU3PPibDeInit	func	SDK1.3.4 bytes84 libcyfxapi.a:cyu3pib.o
+40022974	CyU3PPibInit	func	SDK1.3.4 bytes388 call from CyU3PMipicsiInitializePIB
+40022b10	CyU3PPibThreadEntry	func	SDK1.3.4 bytes500 libcyfxapi.a:cyu3pib.o
+40022d14	CyU3PPmmcInit	func	SDK1.3.4 bytes256 call from CyU3PPibInit
+40022e4c	CyU3PDmaSocketDisable	func	SDK1.3.4 bytes80 call from CyU3PDmaChannelCreate
+40022ea0	CyU3PDmaSocketGetConfig	func	SDK1.3.4 bytes160 call from CyU3PDmaChannelCommitBuffer
+40022f44	CyU3PDmaSocketIsValidConsumer	func	SDK1.3.4 bytes104 call from CyU3PDebugInit
+40022fbc	CyU3PDmaSocketIsValidProducer	func	SDK1.3.4 bytes128 call from CyU3PDmaChannelCreate
+4002304c	CyU3PDmaSocketSendEvent	func	SDK1.3.4 bytes44 call from CyU3PDmaChannelCommitBuffer
+4002307c	CyU3PDmaSocketSetConfig	func	SDK1.3.4 bytes156 call from CyU3PDmaChannelCreate
+4002311c	CyU3PDmaSocketSetWrapUp	func	SDK1.3.4 bytes48 call from CyU3PDmaMultiChannelSetWrapUp
+40023150	CyU3PDmaUpdateSocketResume	func	SDK1.3.4 bytes200 call from CyU3PDmaChannelResumeUsbConsumer
+4002321c	CyU3PDmaUpdateSocketSuspendOption	func	SDK1.3.4 bytes380 call from CyU3PDmaChannelResumeUsbConsumer
+4002339c	CyU3PApplicationDefine	func	SDK1.3.4 bytes200 libcyfxapi.a:cyu3system.o
+40023464	CyU3PSysCheckBootState	func	SDK1.3.4 bytes108 call from CyU3PFirmwareEntry
+400234e0	CyU3PSysCheckSuspendParams	func	SDK1.3.4 bytes484 call from CyU3PSysEnterSuspendMode
+400236dc	CyU3PSysEnterSuspendMode	func	SDK1.3.4 bytes356 libcyfxapi.a:cyu3system.o
+40023854	CyU3PSysGetRegBkpAddr	func	SDK1.3.4 callref call from CyU3PDeviceInit
+40023864	CyU3PSysModuleInitCompleteEvt	func	SDK1.3.4 bytes20 call from CyU3PLppThreadEntry
+4002387c	CyU3PSysThreadEntry	func	SDK1.3.4 bytes88 libcyfxapi.a:cyu3system.o
+400238e0	CyU3PSystemRegisterDriver	func	SDK1.3.4 callref call from CyU3PDebugApplicationDefine
+400238e4	CyU3PConnectState	func	SDK1.3.4 bytes356 libcyfxapi.a:cyu3usb.o
+40023a5c	CyU3POtgGetMode	func	SDK1.3.4 bytes12 call from CyU3PSysCheckSuspendParams
+40023a6c	CyU3POtgIsStarted	func	SDK1.3.4 callref call from CyU3PUibVbusChangeHandler
+40023a7c	CyU3PSetEpConfig	func	SDK1.3.4 bytes1036 libcyfxapi.a:cyu3usb.o
+40023eb0	CyU3PSetUsbCoreClock	func	SDK1.3.4 bytes92 call from CyU3PUibDevCtrlEvtHandler
+40023f10	CyU3PUsb2Resume	func	SDK1.3.4 bytes248 call from CyU3PUibStatusTimerCb
+40024010	CyU3PUsbAckSetup	func	SDK1.3.4 bytes280 call from CyU3PUsbGetEP0Data
+4002413c	CyU3PUsbControlUsb2Support	func	SDK1.3.4 bytes56 libcyfxapi.a:cyu3usb.o
+40024178	CyU3PUsbControlVBusDetect	func	SDK1.3.4 bytes152 libcyfxapi.a:cyu3usb.o
+40024218	CyU3PUsbCreateDmaChannels	func	SDK1.3.4 bytes304 call from CyU3PUsbStart
+40024358	CyU3PUsbEPSetBurstMode	func	SDK1.3.4 bytes108 libcyfxapi.a:cyu3usb.o
+400243c8	CyU3PUsbFlushEp	func	SDK1.3.4 bytes136 call from CyU3PSetEpConfig
+400243f0	CyU3PUsbFlushEp_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PUsbFlushEp)
+40024458	CyU3PUsbGetEP0Data	func	SDK1.3.4 bytes452 call from CyU3PUsbSetupCommand
+40024630	CyU3PUsbGetLinkPowerState	func	SDK1.3.4 bytes204 libcyfxapi.a:cyu3usb.o
+40024704	CyU3PUsbGetSpeed	func	SDK1.3.4 bytes12 call from CyU3PSysCheckSuspendParams
+40024714	CyU3PUsbIsStarted	func	SDK1.3.4 bytes20 call from CyU3PSysCheckSuspendParams
+4002472c	CyU3PUsbLPMDisable	func	SDK1.3.4 bytes68 libcyfxapi.a:cyu3usb.o
+40024778	CyU3PUsbLPMEnable	func	SDK1.3.4 bytes88 libcyfxapi.a:cyu3usb.o
+400247dc	CyU3PUsbLoadBootloaderDescs	func	SDK1.3.4 bytes332 call from CyU3PUsbStart
+40024930	CyU3PUsbOtgVbusChangeHandler	func	SDK1.3.4 bytes208 call from CyU3PUibVbusChangeHandler
+40024a10	CyU3PUsbPhyDisable	func	SDK1.3.4 bytes456 call from CyU3PConnectState
+40024c04	CyU3PUsbPhyEnable	func	SDK1.3.4 bytes608 call from CyU3PConnectState
+40024ea8	CyU3PUsbResetEndpointMemories	func	SDK1.3.4 bytes916 call from CyU3PUibProtEpIntrEvtHandler
+40025248	CyU3PUsbResetEp	func	SDK1.3.4 bytes160 call from CyU3PUsbSSConnecthandler
+400252f0	CyU3PUsbSendEP0Data	func	SDK1.3.4 bytes772 call from CyU3PUsbSetupCommand
+40025610	CyU3PUsbSendErdy	func	SDK1.3.4 bytes228 call from CyU3PUibStatusTimerCb
+400256fc	CyU3PUsbSetDesc	func	SDK1.3.4 bytes288 libcyfxapi.a:cyu3usb.o
+40025824	CyU3PUsbSetEpNak	func	SDK1.3.4 bytes248 call from CyU3PUsbGetEP0Data
+40025924	CyU3PUsbSetLinkPowerState	func	SDK1.3.4 bytes220 call from CyU3PUsbAckSetup
+40025a08	CyU3PUsbStall	func	SDK1.3.4 bytes920 call from CyU3PSetEpConfig
+40025db8	CyU3PUsbStart	func	SDK1.3.4 bytes1196 libcyfxapi.a:cyu3usb.o
+40025dcc	CyU3PUsbStart_cont	merge	inside SDK1.3.4 byte-signature range of preceding function; Ghidra split at inner push (CyU3PUsbStart)
+400262c0	CyU3PUsbVBattEnable	func	SDK1.3.4 bytes184 libcyfxapi.a:cyu3usb.o
+4002638c	CyU3PUibApplicationDefine	func	SDK1.3.4 bytes532 call from CyU3PApplicationDefine
+400265a0	CyU3PUibDevCtrlEvtHandler	func	SDK1.3.4 bytes1092 call from CyU3PUsbHandleEvents
+40026a24	CyU3PUibEPEvtHandler	func	SDK1.3.4 bytes444 call from CyU3PUsbHandleEvents
+40026bf0	CyU3PUibLnkErrClrTimerCb	func	SDK1.3.4 bytes104 libcyfxapi.a:cyu3usbpp.o
+40026c64	CyU3PUibProtEpIntrEvtHandler	func	SDK1.3.4 bytes948 call from CyU3PUsbHandleEvents
+40027034	CyU3PUibProtIntrEvtHandler	func	SDK1.3.4 bytes220 call from CyU3PUsbHandleEvents
+4002711c	CyU3PUibSocketInit	func	SDK1.3.4 bytes192 call from CyU3PUsbStart
+400271e0	CyU3PUibStatusTimerCb	func	SDK1.3.4 bytes112 libcyfxapi.a:cyu3usbpp.o
+4002725c	CyU3PUibThreadEntry	func	SDK1.3.4 bytes92 libcyfxapi.a:cyu3usbpp.o
+400272c8	CyU3PUibVbusChangeHandler	func	SDK1.3.4 bytes232 call from CyU3PUsbHandleEvents
+400273c0	CyU3PUsbAddToEventLog	func	SDK1.3.4 bytes72 call from CyU3PUibDevCtrlEvtHandler
+4002740c	CyU3PUsbDescInit	func	SDK1.3.4 bytes16 call from CyU3PUsbStart
+40027420	CyU3PUsbEpPrepare	func	SDK1.3.4 bytes496 call from CyU3PUibDevCtrlEvtHandler
+40027628	CyU3PUsbHandleEvents	func	SDK1.3.4 bytes2192 call from CyU3PUibThreadEntry
+40027eb8	CyU3PUsbRegisterEventCallback	func	SDK1.3.4 bytes60 libcyfxapi.a:cyu3usbpp.o
+40027f00	CyU3PUsbRegisterLPMRequestCallback	func	SDK1.3.4 bytes12 libcyfxapi.a:cyu3usbpp.o
+40027f10	CyU3PUsbRegisterSetupCallback	func	SDK1.3.4 bytes60 libcyfxapi.a:cyu3usbpp.o
+40027f54	CyU3PUsbSSConnecthandler	func	SDK1.3.4 bytes416 call from CyU3PUsbHandleEvents
+40028104	CyU3PUsbSSDisConnecthandler	func	SDK1.3.4 bytes328 call from CyU3PUsbHandleEvents
+4002826c	CyU3PUsbSSReset	func	SDK1.3.4 bytes316 call from CyU3PUsbHandleEvents
+400283bc	CyU3PUsbSetupCommand	func	SDK1.3.4 bytes2824 call from CyU3PUibDevCtrlEvtHandler
+40028ec4	HandleVbusOffEvent	func	SDK1.3.4 bytes212 call from CyU3PUibVbusChangeHandler
+40028fb0	CyU3PUsbEpEvtControl	func	SDK1.3.4 bytes516 call from CyU3PSetEpConfig
+400291c4	CyU3PComputeChecksum	func	SDK1.3.4 bytes116 call from CyU3PDeviceInit
+40029238	__aeabi_memclr4	func	SDK1.3.4 bytes28 call from CyU3PUibApplicationDefine
+40029254	__aeabi_memcpy4	func	SDK1.3.4 bytes276 call from CyFx3DevIOSetConfig
+40029368	__aeabi_memset	func	SDK1.3.4 bytes100 call from _tx_thread_create
+400293cc	CyU3POsTimerInit	func	SDK1.3.4 bytes188 call from CyU3PDeviceInit
+40029490	CyU3PVicDisableAllInterrupts	func	SDK1.3.4 bytes16 call from CyU3PSetUsbCoreClock
+400294a0	CyU3PVicDisableInt	func	SDK1.3.4 bytes20 call from CyU3PPibDeInit
+400294b4	CyU3PVicEnableInt	func	SDK1.3.4 bytes20 call from CyU3PLppInit
+400294c8	CyU3PVicEnableInterrupts	func	SDK1.3.4 callref call from CyU3PSetUsbCoreClock
+400294d8	CyU3PVicInit	func	SDK1.3.4 bytes40 call from CyU3PDeviceInit
+40029500	CyU3PVicSetupIntVectors	func	SDK1.3.4 callref call from CyU3PVicInit
+40029508	CyU3PMboxReset	func	SDK1.3.4 bytes48 libcyfxapi.a:cywbmbox.o
+40029540	CyFx3DevClearSwInterrupt	func	SDK1.3.4 bytes20 libcyfxapi.a:fx3_dev.o
+40029558	CyFx3DevGetMipiLaneCount	func	SDK1.3.4 bytes44 call from CyU3PMipicsiInit
+40029588	CyFx3DevIOConfigure	func	SDK1.3.4 bytes404 call from CyU3PDeviceConfigureIOMatrix
+4002971c	CyFx3DevIOIsGpio	func	SDK1.3.4 bytes60 libcyfxapi.a:fx3_dev.o
+4002975c	CyFx3DevIOIsI2cConfigured	func	SDK1.3.4 callref call from CyU3PIsLppIOConfigured
+4002976c	CyFx3DevIOIsI2sConfigured	func	SDK1.3.4 bytes12 call from CyU3PIsLppIOConfigured
+4002977c	CyFx3DevIOIsSpiConfigured	func	SDK1.3.4 callref call from CyU3PIsLppIOConfigured
+4002978c	CyFx3DevIOIsUartConfigured	func	SDK1.3.4 bytes12 call from CyU3PIsLppIOConfigured
+4002979c	CyFx3DevIOSelectGpio	func	SDK1.3.4 bytes200 call from CyU3PDeviceGpioOverride
+4002986c	CyFx3DevIOSetConfig	func	SDK1.3.4 bytes592 call from CyFx3DevIOConfigure
+40029ae0	CyFx3DevIdentifyPart	func	SDK1.3.4 bytes152 call from CyFx3DevGetMipiLaneCount
+40029b88	CyFx3DevInitPageTables	func	SDK1.3.4 bytes96 libcyfxapi.a:fx3_dev.o
+40029bfc	CyFx3DevIsGpif32Supported	func	SDK1.3.4 bytes36 call from CyFx3DevIOConfigure
+40029c24	CyFx3DevIsGpifSupported	func	SDK1.3.4 bytes36 call from CyFx3PibPowerOn
+40029c4c	CyFx3DevIsI2sSupported	func	SDK1.3.4 bytes36 call from CyFx3DevIOConfigure
+40029c74	CyFx3DevIsMipicsiSupported	func	SDK1.3.4 bytes36 call from CyU3PMipicsiInit
+40029c9c	CyFx3DevIsOtgSupported	func	SDK1.3.4 bytes36 call from CyFx3UsbPowerOn
+40029cc4	CyFx3DevIsSib0Supported	func	SDK1.3.4 bytes36 call from CyFx3DevIOConfigure
+40029cec	CyFx3DevIsSib1Supported	func	SDK1.3.4 bytes36 call from CyFx3DevIOConfigure
+40029d14	CyFx3DevIsUsb3Supported	func	SDK1.3.4 bytes36 call from CyFx3UsbPowerOn
+40029d3c	CyFx3BusyWait	func	SDK1.3.4 bytes44 call from CyFx3DevIOSetConfig
+40029d6c	CyFx3PibDllEnable	func	SDK1.3.4 bytes100 call from CyU3PPibInit
+40029dd4	CyFx3PibGetDllStatus	func	SDK1.3.4 bytes16 call from CyU3PPibThreadEntry
+40029de8	CyFx3PibPowerOff	func	SDK1.3.4 bytes16 call from CyU3PPibDeInit
+40029dfc	CyFx3PibPowerOn	func	SDK1.3.4 bytes80 call from CyU3PPibInit
+40029e50	CyFx3SetCpuFreq	func	SDK1.3.4 bytes40 call from CyU3PDeviceInit
+40029e80	CyFx3Usb2PhySetup	func	SDK1.3.4 bytes16 call from CyU3PUsbHandleEvents
+40029e98	CyFx3Usb3LnkRelaxHpTimeout	func	SDK1.3.4 bytes16 libcyfxapi.a:fx3_usb.o
+40029eb0	CyFx3Usb3LnkSetup	func	SDK1.3.4 bytes52 call from CyU3PUibDevCtrlEvtHandler
+40029ef4	CyFx3Usb3SendTP	func	SDK1.3.4 bytes44 call from CyU3PUsbSendErdy
+40029f24	CyFx3UsbDmaPrefetchEnable	func	SDK1.3.4 bytes40 call from CyU3PUsbEpPrepare
+40029f50	CyFx3UsbPowerOn	func	SDK1.3.4 bytes120 call from CyU3PUsbStart
+40029fd0	CyFx3UsbWritePhyReg	func	SDK1.3.4 bytes140 call from CyU3PUibDevCtrlEvtHandler
+4002a064	CyU3PSibApplicationDefine	func	SDK1.3.4 bytes172 call from CyU3PApplicationDefine
+4002a110	CyU3PSibThreadEntry	func	SDK1.3.4 bytes168 libcyfxapi.a:cyfx3stor.o
+4002a1c4	_tx_initialize_kernel_enter	func	SDK1.3.4 bytes72 libcyu3threadx.a:tx_initialize_kernel_enter.o
+4002a218	_tx_thread_identify	func	SDK1.3.4 bytes200 call from CyU3PDebugPrint
+4002a300	_tx_thread_initialize	func	SDK1.3.4 bytes148 call from _tx_initialize_high_level
+4002a3a4	_tx_thread_sleep	func	SDK1.3.4 bytes308 call from CyU3PCx3DeviceReset
+4002a500	_tx_thread_system_suspend	func	SDK1.3.4 bytes912 call from _tx_byte_allocate
+4002a8cc	_tx_time_get	func	SDK1.3.4 bytes216 libcyu3threadx.a:tx_time_get.o
+4002a9c8	_tx_timer_initialize	func	SDK1.3.4 bytes176 call from _tx_initialize_high_level
+4002aa78	_tx_timer_system_activate	func	SDK1.3.4 bytes176 call from _tx_thread_system_suspend
+4002ab34	_tx_timer_thread_entry	func	SDK1.3.4 bytes428 libcyu3threadx.a:tx_timer_thread_entry.o
+4002acfc	_tx_trace_initialize	func	SDK1.3.4 bytes36 call from _tx_initialize_high_level
+4002ad24	_txe_byte_allocate	func	SDK1.3.4 bytes212 libcyu3threadx.a:txe_byte_allocate.o
+4002ae0c	_txe_byte_pool_create	func	SDK1.3.4 bytes288 libcyu3threadx.a:txe_byte_pool_create.o
+4002af48	_txe_byte_pool_delete	func	SDK1.3.4 bytes84 libcyu3threadx.a:txe_byte_pool_delete.o
+4002afac	_txe_byte_release	func	SDK1.3.4 bytes88 libcyu3threadx.a:txe_byte_release.o
+4002b014	_txe_event_flags_create	func	SDK1.3.4 bytes244 call from CyU3PApplicationDefine
+4002b124	_txe_event_flags_delete	func	SDK1.3.4 bytes84 call from CyU3PDmaChannelCreate
+4002b188	_txe_event_flags_get	func	SDK1.3.4 bytes136 call from CyU3PDmaChannelGetBuffer
+4002b220	_txe_event_flags_set	func	SDK1.3.4 bytes52 call from CyU3PDmaChannelDiscardBuffer
+4002b258	_txe_mutex_create	func	SDK1.3.4 bytes268 call from CyU3PDebugApplicationDefine
+4002b380	_txe_mutex_delete	func	SDK1.3.4 bytes84 call from CyU3PDmaChannelCreate
+4002b3e4	_txe_mutex_get	func	SDK1.3.4 bytes164 call from CyU3PDebugInit
+4002b49c	_txe_mutex_put	func	SDK1.3.4 bytes108 call from CyU3PDebugInit
+4002b51c	_txe_queue_create	func	SDK1.3.4 bytes312 call from CyU3PDebugApplicationDefine
+4002b670	_txe_queue_front_send	func	SDK1.3.4 callref call from CyU3PDmaMsgSend
+4002b6e4	_txe_queue_receive	func	SDK1.3.4 callref call from CyU3PDebugThreadEntry
+4002b758	_txe_queue_send	func	SDK1.3.4 callref call from CyU3PDmaMsgSend
+4002b7cc	_txe_thread_create	func	SDK1.3.4 bytes452 call from CyU3PApplicationDefine
+4002b9ac	_txe_thread_info_get	func	SDK1.3.4 bytes112 call from CyU3PDebugPrint
+4002ba20	_txe_thread_priority_change	func	SDK1.3.4 bytes96 call from CyU3PDmaChannelDiscardBuffer
+4002ba8c	_txe_thread_relinquish	func	SDK1.3.4 bytes36 call from CyU3PDmaChannelGetBuffer
+4002bab8	_txe_thread_resume	func	SDK1.3.4 bytes32 call from CyU3PUibApplicationDefine
+4002badc	_txe_timer_activate	func	SDK1.3.4 callref call from CyU3PUibStatusTimerCb
+4002bb00	_txe_timer_change	func	SDK1.3.4 bytes76 call from CyU3PUibStatusTimerCb
+4002bb58	_txe_timer_create	func	SDK1.3.4 bytes336 call from CyU3PUibApplicationDefine
+4002bcc4	_txe_timer_deactivate	func	SDK1.3.4 callref call from CyU3PUsbHandleEvents
+4002bce8	_tx_byte_allocate	func	SDK1.3.4 bytes488 call from _txe_byte_allocate
+4002bef8	_tx_byte_pool_cleanup	func	SDK1.3.4 bytes164 libcyu3threadx.a:tx_byte_pool_cleanup.o
+4002bfa4	_tx_byte_pool_create	func	SDK1.3.4 bytes444 call from _txe_byte_pool_create
+4002c194	_tx_byte_pool_delete	func	SDK1.3.4 bytes428 call from _txe_byte_pool_delete
+4002c36c	_tx_byte_pool_search	func	SDK1.3.4 bytes376 call from _tx_byte_allocate
+4002c4ec	_tx_byte_release	func	SDK1.3.4 bytes528 call from _txe_byte_release
+4002c728	_tx_event_flags_create	func	SDK1.3.4 bytes364 call from _txe_event_flags_create
+4002c8c0	_tx_event_flags_delete	func	SDK1.3.4 bytes428 call from _txe_event_flags_delete
+4002ca98	_tx_event_flags_get	func	SDK1.3.4 bytes476 call from _txe_event_flags_get
+4002cc9c	_tx_event_flags_set	func	SDK1.3.4 bytes928 call from _txe_event_flags_set
+4002d060	_tx_initialize_high_level	func	SDK1.3.4 bytes76 call from _tx_initialize_kernel_enter
+4002d0b0	_tx_mutex_create	func	SDK1.3.4 bytes372 call from _txe_mutex_create
+4002d250	_tx_mutex_delete	func	SDK1.3.4 bytes516 call from _txe_mutex_delete
+4002d480	_tx_mutex_get	func	SDK1.3.4 bytes596 call from _txe_mutex_get
+4002d6fc	_tx_mutex_priority_change	func	SDK1.3.4 bytes124 call from _tx_mutex_get
+4002d77c	_tx_mutex_put	func	SDK1.3.4 bytes972 call from _txe_mutex_put
+4002db6c	_tx_queue_create	func	SDK1.3.4 bytes412 call from _txe_queue_create
+4002dd34	_tx_queue_front_send	func	SDK1.3.4 bytes656 libcyu3threadx.a:tx_queue_front_send.o
+4002dfec	_tx_queue_receive	func	SDK1.3.4 bytes820 libcyu3threadx.a:tx_queue_receive.o
+4002e348	_tx_queue_send	func	SDK1.3.4 bytes660 libcyu3threadx.a:tx_queue_send.o
+4002e604	_tx_thread_create	func	SDK1.3.4 bytes584 call from _tx_timer_initialize
+4002e888	_tx_thread_info_get	func	SDK1.3.4 bytes324 call from _txe_thread_info_get
+4002e9ec	_tx_thread_priority_change	func	SDK1.3.4 bytes324 call from _txe_thread_priority_change
+4002eb54	_tx_thread_relinquish	func	SDK1.3.4 bytes296 call from _txe_thread_relinquish
+4002ecac	_tx_thread_resume	func	SDK1.3.4 bytes328 call from _txe_thread_resume
+4002ee1c	_tx_thread_shell_entry	func	SDK1.3.4 bytes136 libcyu3threadx.a:tx_thread_shell_entry.o
+4002eeac	_tx_thread_system_preempt_check	func	SDK1.3.4 bytes52 call from _tx_byte_pool_delete
+4002eef0	_tx_thread_system_resume	func	SDK1.3.4 bytes508 call from _tx_byte_pool_cleanup
+4002f124	_tx_thread_time_slice	func	SDK1.3.4 bytes136 call from _tx_timer_interrupt
+4002f1c4	_tx_thread_timeout	func	SDK1.3.4 bytes68 libcyu3threadx.a:tx_thread_timeout.o
+4002f20c	_tx_timer_activate	func	SDK1.3.4 bytes236 libcyu3threadx.a:tx_timer_activate.o
+4002f318	_tx_timer_change	func	SDK1.3.4 bytes216 call from _txe_timer_change
+4002f410	_tx_timer_create	func	SDK1.3.4 bytes388 call from _txe_timer_create
+4002f5c0	_tx_timer_deactivate	func	SDK1.3.4 bytes424 libcyu3threadx.a:tx_timer_deactivate.o
+4002f794	_tx_timer_expiration_process	func	SDK1.3.4 bytes40 call from _tx_timer_interrupt
+4002f7c4	_tx_timer_system_deactivate	func	SDK1.3.4 bytes128 call from _tx_thread_system_resume
+4002f844	_tx_trace_object_register	func	SDK1.3.4 bytes288 call from _tx_byte_pool_create
+4002f970	_tx_trace_object_unregister	func	SDK1.3.4 bytes108 call from _tx_byte_pool_delete
+4002f9e8	_tx_event_flags_cleanup	func	SDK1.3.4 bytes164 libcyu3threadx.a:tx_event_flags_cleanup.o
+4002fa94	_tx_mutex_cleanup	func	SDK1.3.4 bytes164 libcyu3threadx.a:tx_mutex_cleanup.o
+4002fb40	_tx_mutex_prioritize	func	SDK1.3.4 bytes476 call from _tx_mutex_put
+4002fd40	_tx_queue_cleanup	func	SDK1.3.4 bytes176 libcyu3threadx.a:tx_queue_cleanup.o
+40030000	gTransferMode	label	flash 0x3FE000: 1 bulk, 0 iso
+40030001	glCfgAeSpeed	label	AE speed byte in profile/config struct (saved by profile write FUN_40003054)
+40030028	glSsLinkOk	label	cleared on USB3_LNKFAIL / SS_COMP_ENTRY; MUX flip decision
+40030037	gUserProfileDefault	label	default "elFc" profile template
+400300b0	CyCx3GpifRegValue	label	GPIF register value array patched by CyU3PMipicsiGpifLoad
+400301e0	gUserProfile	label	0x78-B "elFc" user profile mirrored at flash 0x3F0000
+4003046c	glUvcHeader	label	12-byte UVC payload header 0C 8C, FID/EOF/STI toggled; PTS/SCR never written
+4003047a	glFrameTimerPeriod	label	ms, initial 200
+40030484	glSerialNumberDscr	label	string 11, default FW06K1A00001, overwritten from flash 0x3E0000 (alt: gSerialStringDesc)
+4003049e	glLedBehaviorTable	label	4-byte entries {id, blink flag, period ms} (alt: gLedTable)
+400304fb	glIsoAltTmpl	label	VS alt 1 + EP 0x83 iso 1024, burst 15, mult 3, 46080 B/interval
+40030533	glSsCfgHeaderTmpl	label	0x87 B: config+IAD+VC(CT,PU,XU,OT)+int EP 0x82+VS alt0 (alt: UsbCfgDescTemplate)
+40030ac6	glSsCfgBulk	label	SS config buffer bulk, single codec
+40030c82	glMjpegFormatTmpl	label	MJPEG format descriptor
+400311b7	glUncompStillColorTmpl	label	still 3840x2160 + colour matching
+40031229	glBulkEpTmpl	label	EP 0x83 bulk 1024 + SS comp burst 16
+4003127a	glSsCfgIso	label	SS config buffer iso, single codec
+400313dd	glUncompFormatTmpl	label	UYVY format descriptor
+400313f8	glSsCfgIsoBoth	label	SS config buffer iso, both codecs
+400315e2	glVsInputHeaderTmpl	label	VS input header 0x0E
+400315f0	glMjpegStillColorTmpl	label	still 4128x3096/4128x2322 + colour matching
+40031bff	glHSConfigDscr	label	USB 2 stub config 0xAF bytes; SetDesc(4)
+40031cd0	glSsCfgBulkBoth	label	SS config buffer bulk, both codecs
+40031ec1	glHidFunctionTmpl	label	IAD + HID interface 2 + EP 0x89
+400320ee	glXuServiceModeTbl	label	cur/min/max/res/def = 0,0,1,1,0
+400321e2	glUvcLastGetInfo	label	last GET_INFO value written by handlers
+400323e8	glMipiCfgTable	label	CyU3PMipicsiCfg_t[ ] 18-byte entries (index = mode pclkcfg)
+400324a6	IspCatRegDescTable	label	8-byte ISP register descriptors {category, byte, wr, rd, .., len}
+40032648	glMjpegModeTable	label	24-byte MJPEG mode entries (6)
+400326d8	glUncompModeTable	label	24-byte mode entries, index = UYVY bFrameIndex-1 (19 modes)
+40032924	glUsbMpllDefault	label	SDK1.3.4 dataref ref from CyU3PUsbHandleEvents
+40032930	glDmaHandleDCache	label	SDK1.3.4 dataref ref from CyU3PDmaMultiChannelCreate
+40032938	glSdk_GpioIsOn	label	SDK1.3.4 dataref ref from __switch$$
+40032944	glDmaSocketCtrl	label	SDK1.3.4 dataref ref from CyU3PDmaMultiChannelCreate
+40032998	glDmaSocketCB	label	SDK1.3.4 dataref ref from CyU3PDmaApplicationDefine
+4003299c	glDmaSocket	label	SDK1.3.4 dataref ref from CyU3PDmaThreadEntry
+400329d4	glUsbForceLPMAccept	label	SDK1.3.4 dataref ref from CyU3PUibApplicationDefine
+400329d8	glUsbSSCDisable	label	SDK1.3.4 dataref ref from CyU3PUibApplicationDefine
+40032a40	glOsTimerInterval	label	SDK1.3.4 dataref ref from CyU3PUsbHandleEvents
+40032a48	glMboxCb	label	SDK1.3.4 dataref ref from CyU3PPibApplicationDefine
+40032a94	_tx_version_id	label	SDK1.3.4 dataref ref from _tx_initialize_low_level
+40032af8	_tx_thread_system_state	label	SDK1.3.4 dataref ref from _tx_thread_context_restore
+40032afc	_tx_thread_system_stack_ptr	label	SDK1.3.4 dataref ref from _tx_initialize_low_level
+40032b00	_tx_thread_current_ptr	label	SDK1.3.4 dataref ref from _tx_thread_context_restore
+40032b04	_tx_thread_execute_ptr	label	SDK1.3.4 dataref ref from _tx_thread_context_restore
+40032b1c	_tx_thread_preempt_disable	label	SDK1.3.4 dataref ref from _tx_thread_context_restore
+40032b20	_tx_build_options	label	SDK1.3.4 dataref ref from _tx_initialize_low_level
+40032b28	_tx_timer_time_slice	label	SDK1.3.4 dataref ref from _tx_thread_context_restore
+40032b2c	_tx_timer_expired_time_slice	label	SDK1.3.4 dataref ref from _tx_timer_interrupt
+40032b30	_tx_timer_list_start	label	SDK1.3.4 dataref ref from _tx_timer_interrupt
+40032b34	_tx_timer_list_end	label	SDK1.3.4 dataref ref from _tx_timer_interrupt
+40032b38	_tx_timer_current_ptr	label	SDK1.3.4 dataref ref from _tx_timer_interrupt
+40032b3c	_tx_timer_expired	label	SDK1.3.4 dataref ref from _tx_timer_interrupt
+40032ba4	gAePriorityTable	label	flash 0x3FE00B (9 B)
+40032bb4	glPlfMode	label	XU sel 28 value
+40032bb5	glVideoModeEnables	label	9 bytes from flash 0x3FE001 (marker + 3 resolution pairs) (alt: gCodecTable)
+40032bc8	gHidFwHeldBytes	label	first 2 image bytes ("CY") held back until 0xFA
+40032bca	gHidSetReportBuf	label	0x102-B SET_REPORT buffer for FW update (cmd at [1])
+40032ccc	gHidFwWriteOffset	label	FW update write offset (0x20100 + n*0x100)
+40032cd0	glUsb3LinkEventSeen	label	set on USB3_LNKFAIL / SS_COMP_ENTRY
+40032cd8	glChHandleUvcStream2	label	second multichannel handle reset in AppStop (inferred unused)
+40032dc4	glDmaResetFlag	label	1 = progress timer/short frame, 2 = frame start timer
+40032dd4	glChHandleVcIntFC	label	MANUAL_OUT CPU -> EP 0x82 (VC interrupt)
+40032e8c	glChHandleVcIntRC	label	MANUAL_OUT CPU -> EP 0x86 (rear-cam VC interrupt, not in descriptors)
+40032f38	glIspReady	label	1 after CyCx3_Isp_Camera_Firmware_Start OK (alt: glIspBootDone)
+40032f59	glLedState	label	LED request 1..5 handled in app thread loop (alt: gLedState)
+40032f5a	glProbeCommitBuf	label	SET_CUR probe/commit receive buffer (0x22)
+40033094	glChHandleUvcStream	label	DMA multichannel MANUAL_MANY_TO_ONE PIB 0/1 -> UIB 3 (EP 0x83)
+4003317c	glStillEvent	label	event 0x80 frame complete (still capture)
+400331a4	glTransferMode	label	1 = bulk, 0 = iso (flash 0x3FE000)
+400331a8	glFwVersion	label	4,9,7,22,22 (version 4.9, build 22/7/22) (alt: gCx3FwVersion)
+400331bc	glProgressTimer	label	frame watchdog timer, period frame interval>>10 ms
+400331e8	glFrameStartTimer	label	1000 ms timer re-armed after DMA reset
+4003322c	gUvcLocked	label	HID B6 UVC lock flag; blocks UVC SET_CUR and HID B1/B3 (alt: glUvcLockFlag)
+40033238	glXuFwVersionBuf	label	41-byte XU sel 16 reply buffer
+4003333a	glUvcRequestErrorCode	label	VC request error code (4 out of range, 6 invalid control, 7 invalid request, 2 wrong state)
+400333ec	gIspFwVersionInfo	label	0x20 B read from ISP mem 0x18001000 (HID CC) (alt: glIspFwVersion)
+40033c10	glUibChHandle	label	SDK1.3.4 dataref ref from CyU3PUibIntHandler
+40033cbc	glUibChHandleOut	label	SDK1.3.4 dataref ref from CyU3PUibIntHandler
+40034ac4	glHidOutEvent	label	bit 4 = HID OUT packet received
+40034aec	glChHandleHidOut	label	MANUAL_IN EP 0x08 -> CPU, 4 x 1024 B (alt: gHidSpiDmaChannel)
+40034ba5	gHidProdPacket	label	64-B copy of vendor HID SET_REPORT for the app thread
+40034be5	gHidReplyBuf	label	GET_REPORT reply [len, status, data...]
+40034c3c	glAppEvent	label	main thread event flags: 1 DMA reset, 2 suspend, 4 HID packet, 8 VC int status, 0x10/0x20/0x40 AE/AWB status
+40034c68	glExpectedFrameSize	label	bytes per frame from mode table
+40034c6c	glFrameByteCount	label	bytes received in current frame
+40034cc0	glIspIntrEvent	label	bit 1 = ISP interrupt (GPIO 44)

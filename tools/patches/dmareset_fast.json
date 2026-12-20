@@ -1,0 +1,15 @@
+{
+ "name": "dmareset_fast",
+ "description": "Shorten the DMA-reset pause after a short/late frame from 100 ms to 5 ms.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x40008af8",
+   "old": "64 00 a0 e3",
+   "new": "05 00 a0 e3",
+   "note": "CyCx3HandleDmaReset: mov r0,#0x64 -> #5 before _tx_thread_sleep",
+   "arm": true
+  }
+ ]
+}

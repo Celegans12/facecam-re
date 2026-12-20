@@ -1,0 +1,15 @@
+{
+ "name": "xu28_setfix",
+ "description": "Fix XU 28 (PLF mode) SET_CUR: read the 2-byte EP0 data stage, range-check against MAX, store, apply.",
+ "base": "FW_Facecam_Base_4.09.bin",
+ "base_sha256": "bf907aa4b70df2a3a7c0dc96ec91ade3663facadd2cfa136b9d55db8907b4a43",
+ "patches": [
+  {
+   "addr": "0x4000d210",
+   "old": "05 20 d4 e5 01 30 d4 e5 02 00 53 e1 0a 00 00 8a 02 30 d4 e5 02 00 53 e1 07 00 00 3a 80 10 9f e5 04 00 a0 e3 60 3f 00 eb 05 00 d4 e5 17 da ff eb 05 30 d4 e5 00 30 c4 e5",
+   "new": "02 00 a0 e3 04 10 8d e2 06 20 8d e2 8d 5c 00 eb 00 00 50 e3 08 00 00 1a 04 00 dd e5 02 30 d4 e5 03 00 50 e1 04 00 00 8a 05 00 c4 e5 00 00 c4 e5 16 da ff eb 00 00 a0 e1",
+   "note": "XU28 SET path rewritten (14 instr, replaces debug print); uses saved-r1 stack slot sp+4..7 as buffer",
+   "arm": true
+  }
+ ]
+}
